@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /archive/
+Disallow: /crossit/
 
 Sitemap: https://promit7473.github.io/sitemap.xml

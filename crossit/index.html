@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="robots" content="noindex" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>CrossIt! — Realtime Two-Player Number Crossing Portal</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body {
+      background: radial-gradient(circle at 15% 15%, #1e1b4b 0%, #0f172a 55%, #090d16 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    button, input, select { touch-action: manipulation; }
+    /* iOS zooms into inputs under 16px — keep form controls at 16px on phones */
+    @media (max-width: 639px) {
+      input, select { font-size: 16px !important; }
+    }
+    #toastContainer {
+      top: calc(env(safe-area-inset-top) + 0.75rem);
+    }
+    @media (max-width: 639px) {
+      #toastContainer { left: 50%; right: auto; transform: translateX(-50%); width: calc(100% - 2rem); max-width: 22rem; }
+    }
+    /* Square board that also fits the phone's height, leaving room for the turn banner */
+    #bingoGridContainer { max-width: min(32rem, 100%, calc(100dvh - 15rem)); min-width: 15rem; }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .cell-btn {
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    /* Only lift on real hover devices; on touch screens hover "sticks" after a tap */
+    @media (hover: hover) {
+      .cell-btn:hover:not(:disabled) {
+        transform: translateY(-2px) scale(1.03);
+      }
+    }
+    .cell-btn:active:not(:disabled) {
+      transform: scale(0.95);
+    }
+    .cell-crossed-me {
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+      border-color: #818cf8 !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
+    }
+    .cell-crossed-friend {
+      background: linear-gradient(135deg, #ec4899 0%, #db2777 100%) !important;
+      border-color: #f472b6 !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 14px rgba(236, 72, 153, 0.4);
+    }
+    .cell-winning {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+      border-color: #fde68a !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.75) !important;
+      animation: pulseWin 1.1s infinite alternate;
+    }
+    .cell-pending-cut {
+      border-color: #f472b6 !important;
+      box-shadow: 0 0 20px rgba(244, 114, 182, 0.85) !important;
+      animation: pulsePending 0.85s infinite alternate;
+    }
+    @keyframes pulseWin {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.06); }
+    }
+    @keyframes pulsePending {
+      0% { transform: scale(1); background-color: rgba(236, 72, 153, 0.24); }
+      100% { transform: scale(1.06); background-color: rgba(236, 72, 153, 0.48); }
+    }
+    .strike-slash {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .strike-slash::after {
+      content: '';
+      width: 72%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 999px;
+      transform: rotate(-28deg);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+    }
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- Top Header -->
+  <header class="border-b border-slate-800/80 bg-slate-900/70 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2" style="padding-top: max(0.625rem, env(safe-area-inset-top));">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 font-black text-lg tracking-tighter">
+          #✕
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base sm:text-lg tracking-tight text-white flex items-center gap-2">
+            CrossIt! <span class="hidden sm:inline text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Realtime Online</span>
+          </h1>
+          <p class="text-[11px] text-slate-400 hidden sm:block">Share link + Room Code on WhatsApp / Messenger for instant realtime sync</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Session Score Pill -->
+        <div id="headerScorePill" class="flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700/70 text-[11px] sm:text-xs font-semibold whitespace-nowrap max-w-[9.5rem] sm:max-w-none overflow-hidden">
+          <span class="text-indigo-400" id="headerMyScore">You: 0</span>
+          <span class="text-slate-600">•</span>
+          <span class="text-pink-400" id="headerFriendScore">Friend: 0</span>
+        </div>
+
+        <!-- Sound Toggle -->
+        <button id="btnSoundToggle" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition" title="Toggle Sound Effects">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel" class="hidden sm:inline">Sound On</span>
+        </button>
+
+        <!-- How to Play Modal Trigger -->
+        <button id="btnRules" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
+          ?<span class="hidden sm:inline"> Rules</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
+    <!-- ==================== VIEW 1: LOBBY / LOGIN WITH CODE ==================== -->
+    <section id="viewLobby" class="space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+          <span>🌐 Live Online Sync Across Phones & Laptops + Voice Call Ready</span>
+        </div>
+        <h2 class="text-2xl sm:text-4xl font-black tracking-tight text-white">
+          Cross Numbers Realtime with Her!
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base">
+          Share this link with her, click <span class="text-indigo-300 font-semibold">Launch New Game</span> to get your 6-character code, and play live in real time while talking on Messenger or WhatsApp!
+        </p>
+      </div>
+
+      <!-- Player Details & Grid Setup Card -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 max-w-3xl mx-auto shadow-2xl space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="inputMyName" class="block text-xs font-bold uppercase tracking-wider text-indigo-300 mb-1.5">Your Name</label>
+            <input id="inputMyName" type="text" maxlength="20" value="Me" placeholder="Enter your name"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white font-semibold text-sm focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div>
+            <label for="inputFriendName" class="block text-xs font-bold uppercase tracking-wider text-pink-300 mb-1.5">Her / Friend's Name</label>
+            <input id="inputFriendName" type="text" maxlength="20" value="Her" placeholder="Enter friend's name"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white font-semibold text-sm focus:outline-none focus:border-pink-500" />
+          </div>
+        </div>
+
+        <!-- Board Size & Win Rule Selector -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-800">
+          <div>
+            <label for="selectGridSize" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">Board Size & Numbers</label>
+            <select id="selectGridSize" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white font-semibold text-sm focus:outline-none focus:border-indigo-500">
+              <option value="6x6" selected>6 × 6 Square (1–36)</option>
+              <option value="6x5">6 × 5 Rectangle (1–30)</option>
+              <option value="5x5">5 × 5 Classic (1–25)</option>
+            </select>
+            <p class="text-[11px] text-slate-400 mt-1" id="gridHintText">Square 6×6 adds numbers 31–36 so corner-to-corner diagonals are 100% symmetrical!</p>
+          </div>
+          <div>
+            <label for="selectLinesToWin" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">When Does Someone Win?</label>
+            <select id="selectLinesToWin" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white font-semibold text-sm focus:outline-none focus:border-indigo-500">
+              <option value="1" selected>1 Line (Row / Col / Diagonal)</option>
+              <option value="2">2 Lines</option>
+              <option value="3">3 Lines</option>
+              <option value="5">5 Lines (Classic B-I-N-G-O)</option>
+            </select>
+            <p class="text-[11px] text-slate-400 mt-1">The host's board size & win rule are used for both players. Instant victory screen + Winners & Losers board on both screens when target is reached.</p>
+          </div>
+        </div>
+
+        <!-- Two Action Columns: Launch New Game vs Join with Code -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3">
+          <!-- Option A: Launch New Game (Host) -->
+          <div class="rounded-2xl bg-gradient-to-b from-indigo-950/70 to-slate-900/90 border border-indigo-500/30 p-4 flex flex-col justify-between space-y-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Step 1 • You (Host)</span>
+                <span class="text-xs px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 font-semibold">Creates Code</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white">Launch a New Game</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Generates a live Room Code. Share the game link + code with her on Messenger or WhatsApp.
+              </p>
+            </div>
+            <button id="btnCreateGame" type="button"
+              class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition flex items-center justify-center gap-2">
+              <span>🚀 Launch New Game & Get Code</span>
+            </button>
+          </div>
+
+          <!-- Option B: Login with Friend's Code -->
+          <div class="rounded-2xl bg-gradient-to-b from-pink-950/60 to-slate-900/90 border border-pink-500/30 p-4 flex flex-col justify-between space-y-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-pink-300">Step 2 • Her (Join)</span>
+                <span class="text-xs px-2 py-0.5 rounded-md bg-pink-500/20 text-pink-300 font-semibold">Enter Code</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white">Login with Game Code</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                She opens the same link, types your 6-letter Room Code here, and connects with you in real time!
+              </p>
+              <div class="pt-1">
+                <input id="inputJoinCode" type="text" maxlength="10" placeholder="e.g. 7K9P2M" autocomplete="off" autocapitalize="characters" spellcheck="false"
+                  class="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-pink-500/40 text-white font-mono font-bold uppercase tracking-widest text-center text-base focus:outline-none focus:border-pink-400" />
+              </div>
+            </div>
+            <button id="btnJoinGame" type="button"
+              class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-pink-500 to-rose-600 hover:from-pink-400 hover:to-rose-500 text-white font-bold text-sm shadow-lg shadow-pink-500/25 transition flex items-center justify-center gap-2">
+              <span>🔗 Login with Code</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Quick Practice / Bot Toggle -->
+        <div class="pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span>Want to test how the realtime portal works right now?</span>
+          <button id="btnStartBotDemo" type="button" class="text-indigo-300 hover:text-indigo-200 font-semibold underline underline-offset-4">
+            🤖 Try a Quick Practice Match vs Simulated Friend
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE GAME PORTAL ==================== -->
+    <section id="viewGame" class="hidden">
+      <!-- On phones the two grids below dissolve (display:contents) so their cards can be re-ordered: turn banner, board, then the rest -->
+      <div class="flex flex-col gap-4 lg:block lg:space-y-5">
+      <!-- Room Code & Connection Bar -->
+      <div class="order-1 lg:order-none glass-card rounded-2xl p-3 sm:p-4 flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <div class="flex items-center gap-2 bg-slate-900/90 border border-indigo-500/40 rounded-xl px-2.5 sm:px-3 py-1">
+            <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Room<span class="hidden sm:inline"> Code</span>:</span>
+            <span id="displayRoomCode" class="font-mono font-black text-base sm:text-lg text-indigo-300 tracking-widest">------</span>
+            <button id="btnCopyCode" type="button" class="ml-1 px-2 py-0.5 rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 text-xs font-semibold transition">
+              Copy
+            </button>
+          </div>
+
+          <button id="btnCopyInviteMsg" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition flex items-center gap-1.5">
+            <span>💬 Invite<span class="hidden sm:inline"> + Code for Her</span></span>
+          </button>
+
+          <!-- Live Sync Status Badge -->
+          <div id="syncStatusBadge" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-xs font-medium text-slate-300">
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span id="syncStatusText">Connecting Realtime Room...</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btnReshuffle" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition">
+            🔀 Shuffle<span class="hidden sm:inline"> My Board</span>
+          </button>
+          <button id="btnLeaveGame" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-950/80 border border-slate-700 hover:border-rose-500/40 text-xs font-semibold text-slate-300 hover:text-rose-200 transition">
+            Exit<span class="hidden sm:inline"> Room</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Turn Banner & "Number Sent / Told to Cut" Notification -->
+      <div class="contents lg:grid lg:grid-cols-12 gap-4 items-stretch">
+        <!-- Turn & Action Banner -->
+        <div class="order-2 lg:order-none lg:col-span-7 glass-card rounded-2xl p-3 sm:p-4 flex flex-col justify-between gap-2 sm:gap-3 border-l-4 border-l-indigo-500" id="turnBannerCard">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span id="turnBadgePill" class="whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-indigo-500 text-white">
+                YOUR TURN
+              </span>
+              <span id="gridSpecBadge" class="text-[11px] sm:text-xs text-slate-400 font-medium leading-tight">6×6 Square (1–36)</span>
+            </div>
+
+            <!-- Toggle Turn Button (helpful during voice call) -->
+            <button id="btnSwitchTurn" type="button" class="whitespace-nowrap shrink-0 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800/90 hover:bg-slate-700 px-2.5 py-1 rounded-lg border border-slate-700 transition">
+              ⇄ Switch Turn
+            </button>
+          </div>
+
+          <div>
+            <h3 id="turnInstructionTitle" class="text-sm sm:text-lg font-extrabold text-white">
+              Tap any uncrossed number on your board to cut it & send to her!
+            </h3>
+            <p id="turnInstructionSub" class="hidden sm:block text-xs text-slate-300 mt-0.5">
+              When she sends a number (or calls it on voice), it glows pink on your board for you to cross off!
+            </p>
+          </div>
+
+          <!-- Live Callout Box (shows last number you told her to cut OR she told you to cut) -->
+          <div id="lastCallBanner" class="rounded-xl bg-slate-900/90 border border-slate-800 p-2.5 sm:p-3 flex items-center justify-between gap-2 sm:gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div id="lastCallNumberCircle" class="w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center font-black text-xl text-slate-300 shrink-0">
+                —
+              </div>
+              <div>
+                <div id="lastCallHeadline" class="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  No numbers crossed yet
+                </div>
+                <div id="lastCallDetail" class="text-xs sm:text-sm font-semibold text-slate-200">
+                  Cross the first number to start the match!
+                </div>
+              </div>
+            </div>
+            <button id="btnConfirmPendingCut" type="button" class="hidden px-3.5 py-2 rounded-xl bg-pink-500 hover:bg-pink-400 text-white font-bold text-xs shadow-lg shadow-pink-500/30 transition shrink-0">
+              ✂️ Cut #-- Now
+            </button>
+          </div>
+        </div>
+
+        <!-- Voice-Call Companion Box: "She Told Me a Number" / "Send Number to Her" -->
+        <div class="order-4 lg:order-none lg:col-span-5 glass-card rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-pink-300 flex items-center gap-1.5">
+              🎙️ Voice Call Quick-Cut Box
+            </span>
+            <span class="text-[11px] text-slate-400">Realtime + Voice Backup</span>
+          </div>
+
+          <p class="text-xs text-slate-300">
+            You can tap numbers directly on the grid, or type a number <span class="font-bold text-pink-300" id="voiceBoxFriendName">Her</span> said on voice call:
+          </p>
+
+          <div class="grid grid-cols-2 sm:flex sm:items-center gap-2">
+            <input id="inputQuickNumber" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="36" placeholder="Number (1–36)"
+              class="col-span-2 w-full min-w-0 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-white font-bold text-sm focus:outline-none focus:border-pink-500" />
+            <button id="btnCutFromFriend" type="button"
+              class="px-3.5 py-2 rounded-xl bg-pink-600 hover:bg-pink-500 text-white font-bold text-xs whitespace-nowrap transition shadow-md shadow-pink-600/20">
+              She Called It ✂️
+            </button>
+            <button id="btnCutFromMe" type="button"
+              class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs whitespace-nowrap transition shadow-md shadow-indigo-600/20">
+              Send & Cut 📢
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-1 pt-1 border-t border-slate-800/80 text-[11px] text-slate-400">
+            <span>Did she complete a line first on voice call?</span>
+            <button id="btnFriendWonVoice" type="button" class="text-pink-300 hover:text-pink-200 font-bold underline underline-offset-2">
+              🏆 She Won This Round!
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Game Area: Grid + Live Progress & Call History -->
+      <div class="contents lg:grid lg:grid-cols-12 gap-5 items-start">
+        <!-- Left/Center: The Interactive Number Grid -->
+        <div class="order-3 lg:order-none lg:col-span-8 glass-card rounded-2xl p-3 sm:p-6 shadow-2xl space-y-3 sm:space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+                <span id="boardOwnerTitle">My Secret Portal Board</span>
+                <span id="nearWinBadge" class="hidden text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 animate-pulse">
+                  🔥 1 NUMBER AWAY FROM WINNING!
+                </span>
+              </h3>
+              <p class="hidden sm:block text-xs text-slate-400">
+                Blue = Cut by You • Pink = Cut by <span id="legendFriendName">Her</span> • Gold = Completed Line
+              </p>
+            </div>
+
+            <!-- Line Progress Counters -->
+            <div class="flex items-center gap-2">
+              <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold">
+                Lines Done: <span id="myLinesCount" class="text-amber-400">0</span> / <span id="targetLinesCount">1</span>
+              </div>
+              <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold">
+                Crossed: <span id="crossedCountText" class="text-indigo-300">0/36</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Bingo Grid Container -->
+          <div id="bingoGridContainer" class="grid gap-1.5 sm:gap-2.5 w-full mx-auto"></div>
+
+          <!-- Undo Last Cut Button -->
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs text-slate-400">
+            <span id="boardStatusHint">Tip: Tap any number to cross it off and send it live.</span>
+            <button id="btnUndoCut" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition disabled:opacity-40" disabled>
+              ↩ Undo
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Line Tracker & Cut History Feed -->
+        <div class="order-5 lg:order-none lg:col-span-4 space-y-4">
+          <!-- Line Completion Radar -->
+          <div class="glass-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Line Completion Radar</h4>
+              <span id="closestLineBadge" class="text-[11px] font-semibold text-indigo-300">Best line: 0/6</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                <div class="text-[11px] text-slate-400 font-medium">Rows</div>
+                <div id="statRowsDone" class="text-base font-black text-white mt-0.5">0</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                <div class="text-[11px] text-slate-400 font-medium">Columns</div>
+                <div id="statColsDone" class="text-base font-black text-white mt-0.5">0</div>
+              </div>
+              <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+                <div class="text-[11px] text-slate-400 font-medium">Diagonals</div>
+                <div id="statDiagsDone" class="text-base font-black text-white mt-0.5">0</div>
+              </div>
+            </div>
+
+            <!-- Progress bar of closest line -->
+            <div class="space-y-1">
+              <div class="flex justify-between text-[11px] text-slate-400">
+                <span id="closestLineLabel">Closest to winning</span>
+                <span id="closestLinePercent">0%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-900 overflow-hidden border border-slate-800">
+                <div id="closestLineBar" class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-amber-400 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sent / Cut Numbers Log -->
+          <div class="glass-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">Realtime Cut Feed</h4>
+              <span id="totalMovesBadge" class="text-[11px] text-slate-400 font-medium">0 moves</span>
+            </div>
+            <div id="moveHistoryList" class="space-y-1.5 max-h-64 overflow-y-auto pr-1 text-xs">
+              <div class="text-slate-500 italic py-4 text-center">No numbers cut yet.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: WINNERS & LOSERS BOARD (END SCREEN) ==================== -->
+    <section id="viewResults" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-4 sm:p-8 max-w-4xl mx-auto shadow-2xl border-2 border-amber-500/40 space-y-6">
+        <div class="text-center space-y-2">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-extrabold uppercase tracking-widest">
+            🏁 Match Complete • Official Winners & Losers Board
+          </div>
+          <h2 id="resultMainHeadline" class="text-2xl sm:text-5xl break-words font-black tracking-tight text-white">
+            🏆 YOU WON THE MATCH!
+          </h2>
+          <p id="resultSubHeadline" class="text-sm sm:text-base text-slate-300">
+            Completed Row 1 in 9 turns!
+          </p>
+        </div>
+
+        <!-- Winners & Losers Side-by-Side Board -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- WINNER CARD -->
+          <div class="rounded-2xl bg-gradient-to-br from-amber-500/25 via-amber-900/20 to-slate-900 border-2 border-amber-400/60 p-5 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider">
+                👑 WINNER
+              </span>
+              <span id="winnerTimeBadge" class="text-xs text-amber-200/80 font-semibold">1st Place</span>
+            </div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-amber-400/20 border border-amber-400/50 flex items-center justify-center text-3xl">
+                🏆
+              </div>
+              <div>
+                <h3 id="winnerNameDisplay" class="text-2xl font-black text-white">Me</h3>
+                <p id="winnerLineDisplay" class="text-xs font-semibold text-amber-300">Completed: Diagonal (Top-Left to Bottom-Right)</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-amber-400/20 text-center">
+              <div>
+                <div class="text-[11px] text-slate-400">Total Cuts</div>
+                <div id="winnerCutsStat" class="text-sm font-black text-white">0</div>
+              </div>
+              <div>
+                <div class="text-[11px] text-slate-400">Lines Won</div>
+                <div id="winnerLinesStat" class="text-sm font-black text-amber-300">1</div>
+              </div>
+              <div>
+                <div class="text-[11px] text-slate-400">Session Wins</div>
+                <div id="winnerTotalWinsStat" class="text-sm font-black text-emerald-400">1</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LOSER CARD -->
+          <div class="rounded-2xl bg-gradient-to-br from-slate-800/90 to-slate-950 border border-slate-700 p-5 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-rose-300 font-black text-xs uppercase tracking-wider">
+                😅 LOSER / RUNNER-UP
+              </span>
+              <span class="text-xs text-slate-400 font-semibold">2nd Place</span>
+            </div>
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-slate-800 border border-slate-700 flex items-center justify-center text-3xl">
+                🎯
+              </div>
+              <div>
+                <h3 id="loserNameDisplay" class="text-2xl font-black text-slate-200">Her</h3>
+                <p id="loserStatusDisplay" class="text-xs font-semibold text-rose-300">So close! Needed 1 more number on best line</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-800 text-center">
+              <div>
+                <div class="text-[11px] text-slate-400">Total Cuts</div>
+                <div id="loserCutsStat" class="text-sm font-black text-slate-200">0</div>
+              </div>
+              <div>
+                <div class="text-[11px] text-slate-400">Lines Won</div>
+                <div id="loserLinesStat" class="text-sm font-black text-slate-300">0</div>
+              </div>
+              <div>
+                <div class="text-[11px] text-slate-400">Session Wins</div>
+                <div id="loserTotalWinsStat" class="text-sm font-black text-slate-300">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Overall Session Scoreboard Table -->
+        <div class="rounded-2xl bg-slate-900/90 border border-slate-800 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-300">📊 Winners & Losers Match History</h4>
+            <span id="sessionRoomLabel" class="text-xs font-mono text-indigo-300">Room: ------</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400">
+                  <th class="py-2 px-2">Round</th>
+                  <th class="py-2 px-2">👑 Winner</th>
+                  <th class="py-2 px-2">😅 Loser</th>
+                  <th class="py-2 px-2">Winning Line</th>
+                  <th class="py-2 px-2 text-right">Moves</th>
+                </tr>
+              </thead>
+              <tbody id="matchHistoryTableBody" class="divide-y divide-slate-800/60 text-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Final Board Snapshot Preview -->
+        <div class="space-y-2">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 text-center">Your Final Portal Board (Winning Line Highlighted in Gold)</h4>
+          <div id="finalBoardSnapshot" class="grid gap-1.5 max-w-xs mx-auto"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <button id="btnPlayAgain" type="button"
+            class="px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-400 hover:to-purple-500 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/30 transition">
+            🔄 Play Next Round (New Random Numbers)
+          </button>
+          <button id="btnShareResult" type="button"
+            class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-sm transition">
+            📋 Copy Scoreboard for Chat
+          </button>
+          <button id="btnBackToLobby" type="button"
+            class="px-4 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-slate-200 font-semibold text-sm transition">
+            Back to Setup
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rules Modal -->
+  <div id="modalRules" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-lg w-full max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-4 border border-slate-700 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">🎮 How to Play Realtime Online</h3>
+        <button id="btnCloseRules" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+      </div>
+      <ol class="space-y-2.5 text-xs sm:text-sm text-slate-300 list-decimal list-inside leading-relaxed">
+        <li><strong class="text-white">Share the Link & Code:</strong> Send her the game link. Then click <em>Launch New Game</em> and send her your 6-letter Room Code.</li>
+        <li><strong class="text-white">Both Login with the Same Code:</strong> She opens the link, enters your code under <em>Login with Game Code</em>, and your two browsers connect live in real time!</li>
+        <li><strong class="text-white">Send & Cut Numbers Live:</strong>
+          <ul class="list-disc list-inside pl-4 mt-1 space-y-1 text-slate-400">
+            <li>On your turn, tap a number on your board. It crosses off in blue and immediately pops up on her screen (<strong class="text-pink-300">"🔔 [Name] sent #XX for you to cut!"</strong>).</li>
+            <li>When she taps that glowing number on her board to cross it off, your screen updates and it becomes her turn to pick the next number!</li>
+          </ul>
+        </li>
+        <li><strong class="text-white">Instant Winners & Losers Board:</strong> As soon as either of you completes a <strong class="text-amber-300">Row, Column, or Diagonal</strong>, both screens celebrate and display the <strong class="text-amber-300">Winners & Losers Board</strong>!</li>
+      </ol>
+      <div class="pt-2 flex justify-end">
+        <button id="btnGotItRules" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs">
+          Got It, Let's Play!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /********************************************************************
+     * WEB AUDIO API SOUND ENGINE (Synthesized, zero external audio files)
+     ********************************************************************/
+    const SoundFX = {
+      ctx: null,
+      enabled: true,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+      playTone(freq, type = 'sine', duration = 0.14, delay = 0, gainVal = 0.14) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(gainVal, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (e) {}
+      },
+      cutMine() {
+        this.playTone(523.25, 'triangle', 0.11, 0, 0.16);
+        this.playTone(659.25, 'triangle', 0.15, 0.06, 0.16);
+      },
+      cutFriend() {
+        this.playTone(440, 'sine', 0.11, 0, 0.16);
+        this.playTone(587.33, 'sine', 0.16, 0.06, 0.16);
+      },
+      incomingAlert() {
+        this.playTone(587.33, 'triangle', 0.12, 0, 0.18);
+        this.playTone(880, 'triangle', 0.22, 0.09, 0.18);
+      },
+      nearWin() {
+        this.playTone(659.25, 'sine', 0.1, 0, 0.14);
+        this.playTone(783.99, 'sine', 0.1, 0.08, 0.14);
+        this.playTone(1046.5, 'sine', 0.2, 0.16, 0.16);
+      },
+      shuffle() {
+        [330, 392, 493.88, 587.33].forEach((f, i) => this.playTone(f, 'sine', 0.07, i * 0.035, 0.1));
+      },
+      winFanfare() {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+        const delays = [0, 0.1, 0.2, 0.32, 0.48, 0.6];
+        const durs = [0.12, 0.12, 0.12, 0.2, 0.14, 0.45];
+        notes.forEach((n, i) => this.playTone(n, 'triangle', durs[i], delays[i], 0.2));
+      }
+    };
+
+    /********************************************************************
+     * CONFETTI ANIMATION ENGINE
+     ********************************************************************/
+    const Confetti = {
+      canvas: null,
+      ctx: null,
+      particles: [],
+      animId: null,
+      init() {
+        this.canvas = document.getElementById('confettiCanvas');
+        this.ctx = this.canvas.getContext('2d');
+        const resize = () => {
+          this.canvas.width = window.innerWidth;
+          this.canvas.height = window.innerHeight;
+        };
+        resize();
+        window.addEventListener('resize', resize);
+      },
+      launch() {
+        this.stop();
+        const colors = ['#6366f1', '#ec4899', '#f59e0b', '#10b981', '#38bdf8', '#a855f7'];
+        this.particles = Array.from({ length: 110 }, () => ({
+          x: Math.random() * this.canvas.width,
+          y: -20 - Math.random() * 180,
+          w: 7 + Math.random() * 6,
+          h: 10 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.5 + Math.random() * 4.5,
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.18
+        }));
+        const step = () => {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          let active = false;
+          for (const p of this.particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            if (p.y < this.canvas.height + 30) active = true;
+            this.ctx.save();
+            this.ctx.translate(p.x, p.y);
+            this.ctx.rotate(p.rot);
+            this.ctx.fillStyle = p.color;
+            this.ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            this.ctx.restore();
+          }
+          if (active) {
+            this.animId = requestAnimationFrame(step);
+          } else {
+            this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+          }
+        };
+        this.animId = requestAnimationFrame(step);
+      },
+      stop() {
+        if (this.animId) cancelAnimationFrame(this.animId);
+        this.animId = null;
+        if (this.ctx && this.canvas) {
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        }
+      }
+    };
+
+    /********************************************************************
+     * GAME STATE & TRIPLE-ENGINE REALTIME SYNC
+     * (1. MQTT over WSS  2. PeerJS WebRTC  3. BroadcastChannel)
+     ********************************************************************/
+    const state = {
+      clientId: 'u_' + Math.random().toString(36).slice(2, 10),
+      myName: 'Me',
+      friendName: 'Her',
+      roomCode: '',
+      isHost: true,
+      isBotMode: false,
+      rows: 6,
+      cols: 6,
+      maxNumber: 36,
+      linesToWin: 1,
+      board: [],
+      botBoard: [],
+      crossed: {},
+      moveOrder: [],
+      myTurn: true,
+      pendingFriendNumber: null,
+      winningCells: new Set(),
+      completedLines: [],
+      gameOver: false,
+      mySessionWins: 0,
+      friendSessionWins: 0,
+      roundNumber: 1,
+      matchHistory: [],
+      partnerConnected: false,
+      peer: null,
+      conn: null,
+      mqttClient: null,
+      mqttTopic: '',
+      bc: null,
+      seenMsgIds: new Set(),
+      // Messages that must reach the partner (calls, wins, new rounds) are
+      // re-sent every few seconds until the partner acknowledges them.
+      reliable: {},
+      resendTimer: null,
+      botTimeout: null
+    };
+
+    const BANNER_BASE = 'order-2 lg:order-none lg:col-span-7 glass-card rounded-2xl p-3 sm:p-4 flex flex-col justify-between gap-2 sm:gap-3 border-l-4 ';
+
+    function showToast(msg, tone = 'indigo') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const borderMap = {
+        indigo: 'border-indigo-500/50 bg-slate-900/95 text-indigo-200',
+        pink: 'border-pink-500/50 bg-slate-900/95 text-pink-200',
+        amber: 'border-amber-500/50 bg-slate-900/95 text-amber-200',
+        emerald: 'border-emerald-500/50 bg-slate-900/95 text-emerald-200'
+      };
+      el.className = `px-4 py-2.5 rounded-xl border shadow-xl text-xs font-semibold transition-all duration-300 ${borderMap[tone] || borderMap.indigo}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      // Keep at most 3 toasts on screen so they don't cover the board on phones
+      while (container.children.length > 3) container.firstChild.remove();
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(() => el.remove(), 280);
+      }, 2800);
+    }
+
+    function copyTextSafe(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg, 'emerald');
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'emerald');
+      } catch (e) {
+        showToast('Code: ' + text, 'indigo');
+      }
+      ta.remove();
+    }
+
+    function generateRoomCode() {
+      const chars = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+      let code = '';
+      for (let i = 0; i < 6; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return code;
+    }
+
+    function applyGridSpec(spec) {
+      if (spec === '6x5') {
+        state.rows = 6;
+        state.cols = 5;
+        state.maxNumber = 30;
+      } else if (spec === '5x5') {
+        state.rows = 5;
+        state.cols = 5;
+        state.maxNumber = 25;
+      } else {
+        state.rows = 6;
+        state.cols = 6;
+        state.maxNumber = 36;
+      }
+      const quickInput = document.getElementById('inputQuickNumber');
+      quickInput.max = String(state.maxNumber);
+      quickInput.placeholder = `Number (1–${state.maxNumber})`;
+    }
+
+    function shuffledNumbers() {
+      const nums = Array.from({ length: state.maxNumber }, (_, i) => i + 1);
+      for (let i = nums.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [nums[i], nums[j]] = [nums[j], nums[i]];
+      }
+      return nums;
+    }
+
+    function generateRandomBoard() {
+      state.board = shuffledNumbers();
+      state.botBoard = shuffledNumbers();
+      state.crossed = {};
+      state.moveOrder = [];
+      state.winningCells = new Set();
+      state.completedLines = [];
+      state.pendingFriendNumber = null;
+      state.gameOver = false;
+    }
+
+    /********************************************************************
+     * WINNING LINE DETECTION (Rows, Columns, and Diagonals)
+     ********************************************************************/
+    function getAllPossibleLines() {
+      const lines = [];
+      const R = state.rows;
+      const C = state.cols;
+
+      for (let r = 0; r < R; r++) {
+        const cells = [];
+        for (let c = 0; c < C; c++) cells.push(r * C + c);
+        lines.push({ kind: 'row', label: `Row ${r + 1}`, cells });
+      }
+
+      for (let c = 0; c < C; c++) {
+        const cells = [];
+        for (let r = 0; r < R; r++) cells.push(r * C + c);
+        lines.push({ kind: 'col', label: `Column ${c + 1}`, cells });
+      }
+
+      if (R === C) {
+        const d1 = [];
+        const d2 = [];
+        for (let i = 0; i < R; i++) {
+          d1.push(i * C + i);
+          d2.push(i * C + (C - 1 - i));
+        }
+        lines.push({ kind: 'diag', label: 'Main Diagonal (↘)', cells: d1 });
+        lines.push({ kind: 'diag', label: 'Anti-Diagonal (↙)', cells: d2 });
+      } else {
+        const d1Top = [], d2Top = [], d1Bot = [], d2Bot = [];
+        for (let i = 0; i < C; i++) {
+          d1Top.push(i * C + i);
+          d2Top.push(i * C + (C - 1 - i));
+          d1Bot.push((i + 1) * C + i);
+          d2Bot.push((i + 1) * C + (C - 1 - i));
+        }
+        lines.push({ kind: 'diag', label: 'Top Diagonal (↘)', cells: d1Top });
+        lines.push({ kind: 'diag', label: 'Top Diagonal (↙)', cells: d2Top });
+        lines.push({ kind: 'diag', label: 'Lower Diagonal (↘)', cells: d1Bot });
+        lines.push({ kind: 'diag', label: 'Lower Diagonal (↙)', cells: d2Bot });
+      }
+
+      return lines;
+    }
+
+    // Every called number is crossed on both players' boards, so any board can
+    // be scored against the shared `state.crossed` set.
+    function completedLinesOn(board) {
+      return getAllPossibleLines().filter(line => line.cells.every(idx => state.crossed[board[idx]]));
+    }
+
+    function evaluateBoardProgress() {
+      const lines = getAllPossibleLines();
+      const completed = [];
+      const winningIdx = new Set();
+      let bestProgress = 0;
+      let bestLen = state.cols;
+      let bestLabel = 'Row 1';
+      let nearWinCount = 0;
+
+      for (const line of lines) {
+        let cutCount = 0;
+        for (const idx of line.cells) {
+          const num = state.board[idx];
+          if (state.crossed[num]) cutCount++;
+        }
+        const len = line.cells.length;
+        if (cutCount === len) {
+          completed.push(line);
+          line.cells.forEach(idx => winningIdx.add(idx));
+        } else {
+          if (cutCount === len - 1) nearWinCount++;
+          if (cutCount / len > bestProgress / bestLen) {
+            bestProgress = cutCount;
+            bestLen = len;
+            bestLabel = line.label;
+          }
+        }
+      }
+
+      state.completedLines = completed;
+      state.winningCells = winningIdx;
+
+      return { completed, nearWinCount, bestProgress, bestLen, bestLabel };
+    }
+
+    /********************************************************************
+     * TRIPLE-ENGINE LIVE ROOM SYNC
+     * 1. MQTT over WebSockets (works across all mobile/Wi-Fi networks)
+     * 2. PeerJS WebRTC P2P
+     * 3. BroadcastChannel (same-browser tabs)
+     ********************************************************************/
+    function updateSyncBadge(status, color = 'amber') {
+      const dot = document.getElementById('syncDot');
+      const text = document.getElementById('syncStatusText');
+      const colors = {
+        emerald: 'bg-emerald-400',
+        amber: 'bg-amber-400 animate-pulse',
+        indigo: 'bg-indigo-400'
+      };
+      dot.className = `w-2 h-2 rounded-full ${colors[color] || colors.amber}`;
+      text.textContent = status;
+    }
+
+    function setupNetworking(code, asHost) {
+      cleanupNetworking();
+
+      // 1. BroadcastChannel for same-device tabs
+      try {
+        if (typeof BroadcastChannel !== 'undefined' && !state.isBotMode) {
+          state.bc = new BroadcastChannel('crossit_room_' + code);
+          state.bc.onmessage = (ev) => handleIncomingMessage(ev.data);
+          sendHelloHandshake();
+        }
+      } catch (e) {}
+
+      if (state.isBotMode) {
+        updateSyncBadge('Practice Bot Active', 'emerald');
+        return;
+      }
+
+      state.resendTimer = setInterval(resendReliable, 3000);
+
+      // 2. MQTT over WebSockets (Primary cross-network realtime relay)
+      if (typeof mqtt !== 'undefined') {
+        try {
+          state.mqttTopic = `crossit/portal/2026/room/${code.toLowerCase()}`;
+          state.mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
+            clientId: 'crossit_' + state.clientId + '_' + Math.floor(Math.random() * 9999),
+            clean: true,
+            connectTimeout: 5000,
+            reconnectPeriod: 2000
+          });
+
+          state.mqttClient.on('connect', () => {
+            state.mqttClient.subscribe(state.mqttTopic, { qos: 0 }, (err) => {
+              if (!err) {
+                if (!state.partnerConnected) {
+                  updateSyncBadge(asHost ? `Room ${code} Online • Waiting for ${state.friendName}` : `Room ${code} Online • Finding host...`, 'amber');
+                }
+                sendHelloHandshake();
+                resendReliable();
+              }
+            });
+          });
+
+          state.mqttClient.on('offline', () => updateSyncBadge('Reconnecting...', 'amber'));
+
+          state.mqttClient.on('message', (topic, messageBuffer) => {
+            try {
+              const payload = JSON.parse(messageBuffer.toString());
+              handleIncomingMessage(payload);
+            } catch (e) {}
+          });
+        } catch (e) {}
+      }
+
+      // 3. PeerJS WebRTC P2P Backup
+      if (typeof Peer !== 'undefined') {
+        try {
+          const hostPeerId = `crossit-portal-2026-${code.toLowerCase()}-host`;
+          const peerId = asHost ? hostPeerId : `crossit-portal-2026-${code.toLowerCase()}-guest-${Math.floor(Math.random() * 9000 + 1000)}`;
+          state.peer = new Peer(peerId);
+
+          state.peer.on('open', () => {
+            if (!asHost) {
+              const conn = state.peer.connect(hostPeerId, { reliable: true });
+              bindPeerConnection(conn);
+            }
+          });
+
+          state.peer.on('connection', (conn) => {
+            bindPeerConnection(conn);
+          });
+
+          // PeerJS is only a backup channel; MQTT keeps working if it fails
+          state.peer.on('error', () => {});
+        } catch (e) {}
+      }
+    }
+
+    function bindPeerConnection(conn) {
+      state.conn = conn;
+      conn.on('open', () => {
+        sendHelloHandshake();
+      });
+      conn.on('data', (data) => handleIncomingMessage(data));
+    }
+
+    function sendHelloHandshake() {
+      sendNetworkMessage({ type: 'HELLO', senderName: state.myName });
+    }
+
+    function sendNetworkMessage(payload) {
+      // Every message carries the sender's role, round and rules so the guest
+      // can always line up with the host, even if earlier messages were lost.
+      const enriched = Object.assign({
+        isHost: state.isHost,
+        round: state.roundNumber,
+        gridSpec: `${state.rows}x${state.cols}`,
+        linesToWin: state.linesToWin
+      }, payload, {
+        msgId: state.clientId + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        senderId: state.clientId
+      });
+      state.seenMsgIds.add(enriched.msgId);
+
+      // Send via MQTT WebSockets
+      try {
+        if (state.mqttClient && state.mqttClient.connected && state.mqttTopic) {
+          state.mqttClient.publish(state.mqttTopic, JSON.stringify(enriched));
+        }
+      } catch (e) {}
+
+      // Send via PeerJS WebRTC
+      try {
+        if (state.conn && state.conn.open) {
+          state.conn.send(enriched);
+        }
+      } catch (e) {}
+
+      // Send via BroadcastChannel
+      try {
+        if (state.bc) {
+          state.bc.postMessage(enriched);
+        }
+      } catch (e) {}
+    }
+
+    function sendReliable(key, payload) {
+      if (state.isBotMode) return;
+      state.reliable[key] = payload;
+      sendNetworkMessage(payload);
+    }
+
+    function resendReliable() {
+      if (state.isBotMode) return;
+      Object.values(state.reliable).forEach(p => sendNetworkMessage(p));
+    }
+
+    // Guest follows the host's board size / win rule, as long as no number has been crossed yet.
+    function adoptHostSettings(msg) {
+      if (state.isHost || !msg.isHost || !msg.gridSpec) return;
+      const lines = Number(msg.linesToWin) || state.linesToWin;
+      const sameSpec = msg.gridSpec === `${state.rows}x${state.cols}`;
+      if (sameSpec && lines === state.linesToWin) return;
+      if (state.moveOrder.length > 0) return;
+
+      state.linesToWin = lines;
+      if (!sameSpec) {
+        const pending = state.pendingFriendNumber;
+        applyGridSpec(msg.gridSpec);
+        generateRandomBoard();
+        if (pending && pending <= state.maxNumber) state.pendingFriendNumber = pending;
+        document.getElementById('selectGridSize').value = msg.gridSpec;
+      }
+      document.getElementById('selectLinesToWin').value = String(lines);
+      renderAll();
+      showToast(`Using host's rules: ${state.rows}×${state.cols} board, ${lines} line${lines > 1 ? 's' : ''} to win.`, 'indigo');
+    }
+
+    function markPartnerConnected(name) {
+      const firstTime = !state.partnerConnected;
+      state.partnerConnected = true;
+      if (name) {
+        state.friendName = name;
+        document.getElementById('inputFriendName').value = name;
+      }
+      updateSyncBadge(`🟢 Connected Live with ${state.friendName}!`, 'emerald');
+      if (firstTime) showToast(`🟢 ${state.friendName} is in Room ${state.roomCode}!`, 'emerald');
+      renderAll();
+    }
+
+    function handleIncomingMessage(msg) {
+      if (!msg || !msg.type) return;
+      if (msg.senderId && msg.senderId === state.clientId) return;
+      if (msg.msgId) {
+        if (state.seenMsgIds.has(msg.msgId)) return;
+        state.seenMsgIds.add(msg.msgId);
+      }
+      // Two hosts (or two guests) in one room can't play each other
+      if (msg.isHost === state.isHost) return;
+
+      adoptHostSettings(msg);
+
+      // Partner is already in a later round (we missed NEW_ROUND) — catch up
+      if (msg.round && msg.round > state.roundNumber && msg.type !== 'ACK_WIN') {
+        goToRound(msg.round);
+        showToast(`🔄 Round ${state.roundNumber} started!`, 'indigo');
+      }
+      const sameRound = !msg.round || msg.round === state.roundNumber;
+
+      if (msg.type === 'HELLO') {
+        markPartnerConnected(msg.senderName);
+        // Reply so both sides see green, then push anything the partner may have missed
+        sendNetworkMessage({ type: 'HELLO_ACK', senderName: state.myName });
+        resendReliable();
+      } else if (msg.type === 'HELLO_ACK') {
+        markPartnerConnected(msg.senderName);
+      } else if (msg.type === 'BYE') {
+        state.partnerConnected = false;
+        updateSyncBadge(`${state.friendName} left the room`, 'amber');
+        showToast(`👋 ${state.friendName} left Room ${state.roomCode}.`, 'amber');
+      } else if (msg.type === 'CUT_NUMBER') {
+        if (!sameRound) return;
+        const num = Number(msg.number);
+        if (!num || num > state.maxNumber) return;
+        // Tell the caller it arrived so they stop re-sending
+        sendNetworkMessage({ type: 'RECV_CUT', number: num });
+        if (!state.partnerConnected) markPartnerConnected(msg.callerName);
+        if (state.gameOver || state.crossed[num] || state.pendingFriendNumber === num) return;
+
+        SoundFX.incomingAlert();
+        state.pendingFriendNumber = num;
+        state.myTurn = false;
+        renderAll();
+        showToast(`🔔 ${state.friendName} told you to cut #${num}! Tap #${num} to cross it.`, 'pink');
+      } else if (msg.type === 'RECV_CUT') {
+        const r = state.reliable.cut;
+        if (r && r.number === Number(msg.number) && sameRound) delete state.reliable.cut;
+      } else if (msg.type === 'ACK_CUT') {
+        if (!sameRound) return;
+        const num = Number(msg.number);
+        showToast(`✅ ${state.friendName} crossed off #${num}! Waiting for her call...`, 'indigo');
+      } else if (msg.type === 'UNDO_CUT') {
+        if (!sameRound || state.gameOver) return;
+        const num = Number(msg.number);
+        const last = state.moveOrder[0];
+        if (state.pendingFriendNumber === num) {
+          state.pendingFriendNumber = null;
+        } else if (last && last.num === num && last.by === 'friend') {
+          state.moveOrder.shift();
+          delete state.crossed[num];
+        } else {
+          return;
+        }
+        state.myTurn = false;
+        renderAll();
+        showToast(`↩ ${state.friendName} took back #${num}.`, 'amber');
+      } else if (msg.type === 'I_WON' || msg.type === 'YOU_WON') {
+        sendNetworkMessage({ type: 'ACK_WIN', ackRound: msg.round });
+        if (!sameRound || state.gameOver) return;
+        if (msg.type === 'I_WON') {
+          triggerGameOver('friend', msg.lineDesc || 'Completed a Line!');
+        } else {
+          triggerGameOver('me', `${state.friendName} confirmed your win`);
+        }
+      } else if (msg.type === 'ACK_WIN') {
+        if (msg.ackRound === state.roundNumber) delete state.reliable.win;
+      } else if (msg.type === 'NEW_ROUND') {
+        // Handled by the round catch-up above; just acknowledge
+        sendNetworkMessage({ type: 'ACK_ROUND' });
+      } else if (msg.type === 'ACK_ROUND') {
+        if (sameRound) delete state.reliable.round;
+      }
+    }
+
+    function cleanupNetworking() {
+      if (state.botTimeout) {
+        clearTimeout(state.botTimeout);
+        state.botTimeout = null;
+      }
+      if (state.resendTimer) {
+        clearInterval(state.resendTimer);
+        state.resendTimer = null;
+      }
+      state.reliable = {};
+      state.partnerConnected = false;
+      try {
+        if (state.mqttClient) state.mqttClient.end(true);
+      } catch (e) {}
+      try {
+        if (state.conn) state.conn.close();
+        if (state.peer) state.peer.destroy();
+        if (state.bc) state.bc.close();
+      } catch (e) {}
+      state.mqttClient = null;
+      state.conn = null;
+      state.peer = null;
+      state.bc = null;
+    }
+
+    function leaveRoom() {
+      if (!state.isBotMode) sendNetworkMessage({ type: 'BYE' });
+      // Close MQTT gracefully so the BYE is flushed before the socket goes away
+      const mq = state.mqttClient;
+      state.mqttClient = null;
+      try { if (mq) mq.end(false); } catch (e) {}
+      cleanupNetworking();
+      Confetti.stop();
+      switchView('lobby');
+    }
+
+    /********************************************************************
+     * PRACTICE BOT (has its own hidden board and can win)
+     ********************************************************************/
+    function botPickNumber() {
+      const remaining = state.botBoard.filter(n => !state.crossed[n]);
+      if (remaining.length === 0) return null;
+      // 30% of the time play randomly so the bot stays beatable
+      if (Math.random() < 0.3) return remaining[Math.floor(Math.random() * remaining.length)];
+
+      const lines = getAllPossibleLines();
+      let best = [], bestScore = -1;
+      for (const n of remaining) {
+        const idx = state.botBoard.indexOf(n);
+        let score = 0;
+        for (const line of lines) {
+          if (!line.cells.includes(idx)) continue;
+          const done = line.cells.filter(i => state.crossed[state.botBoard[i]]).length;
+          score += (done + 1) * (done + 1);
+        }
+        if (score > bestScore) { bestScore = score; best = [n]; }
+        else if (score === bestScore) best.push(n);
+      }
+      return best[Math.floor(Math.random() * best.length)];
+    }
+
+    function checkBotWin() {
+      if (!state.isBotMode || state.gameOver) return false;
+      const done = completedLinesOn(state.botBoard);
+      if (done.length >= state.linesToWin) {
+        triggerGameOver('friend', done.map(l => l.label).join(' + '));
+        return true;
+      }
+      return false;
+    }
+
+    function scheduleBotCall() {
+      if (state.botTimeout) clearTimeout(state.botTimeout);
+      state.botTimeout = setTimeout(() => {
+        state.botTimeout = null;
+        if (!state.isBotMode || state.gameOver || state.myTurn || state.pendingFriendNumber) return;
+        const pick = botPickNumber();
+        if (!pick) return;
+        SoundFX.incomingAlert();
+        state.pendingFriendNumber = pick;
+        renderAll();
+        showToast(`🔔 ${state.friendName} sent #${pick} for you to cut! Tap #${pick} on your board.`, 'pink');
+      }, 1000);
+    }
+
+    /********************************************************************
+     * CORE GAMEPLAY: CROSSING NUMBERS & CHECKING WINNER
+     ********************************************************************/
+    function crossNumber(num, byWho = 'me', broadcast = true) {
+      if (state.gameOver) return;
+      num = Number(num);
+      if (!num || num < 1 || num > state.maxNumber) {
+        showToast(`Please pick a number between 1 and ${state.maxNumber}.`, 'amber');
+        return;
+      }
+      if (state.crossed[num]) {
+        showToast(`Number #${num} is already crossed off!`, 'amber');
+        return;
+      }
+
+      const wasPendingFromFriend = (state.pendingFriendNumber === num);
+      const turnNum = state.moveOrder.length + 1;
+      state.crossed[num] = { by: byWho, turn: turnNum };
+      state.moveOrder.unshift({ num, by: byWho, turn: turnNum });
+      if (byWho === 'friend') state.pendingFriendNumber = null;
+
+      if (wasPendingFromFriend && !state.isBotMode) {
+        sendNetworkMessage({ type: 'ACK_CUT', number: num });
+      }
+
+      if (byWho === 'me') {
+        SoundFX.cutMine();
+        state.myTurn = false;
+        if (broadcast) {
+          sendReliable('cut', { type: 'CUT_NUMBER', number: num, callerName: state.myName });
+        }
+      } else {
+        SoundFX.cutFriend();
+        state.myTurn = true;
+      }
+
+      const progress = evaluateBoardProgress();
+      renderAll(progress);
+
+      // Check if we won!
+      if (progress.completed.length >= state.linesToWin) {
+        const winningLineLabels = progress.completed.map(l => l.label).join(' + ');
+        sendReliable('win', { type: 'I_WON', winnerName: state.myName, lineDesc: winningLineLabels });
+        triggerGameOver('me', winningLineLabels);
+        return;
+      }
+
+      if (checkBotWin()) return;
+
+      if (progress.nearWinCount > 0) {
+        SoundFX.nearWin();
+      }
+
+      if (state.isBotMode && !state.myTurn) scheduleBotCall();
+    }
+
+    function undoLastCut() {
+      if (state.moveOrder.length === 0 || state.gameOver) return;
+      const last = state.moveOrder[0];
+
+      if (last.by === 'me') {
+        if (state.pendingFriendNumber) {
+          showToast(`${state.friendName} already answered — cross #${state.pendingFriendNumber} instead.`, 'amber');
+          return;
+        }
+        state.moveOrder.shift();
+        delete state.crossed[last.num];
+        state.myTurn = true;
+        if (state.botTimeout) { clearTimeout(state.botTimeout); state.botTimeout = null; }
+        if (state.reliable.cut && state.reliable.cut.number === last.num) delete state.reliable.cut;
+        if (!state.isBotMode) sendNetworkMessage({ type: 'UNDO_CUT', number: last.num });
+      } else {
+        // Un-crossing a number she called puts it back as "waiting for you to cut"
+        state.moveOrder.shift();
+        delete state.crossed[last.num];
+        state.pendingFriendNumber = last.num;
+        state.myTurn = false;
+      }
+
+      renderAll();
+      showToast(`Undid cut on #${last.num}`, 'indigo');
+    }
+
+    function triggerGameOver(winnerSide, lineDescription) {
+      state.gameOver = true;
+      if (state.botTimeout) clearTimeout(state.botTimeout);
+      delete state.reliable.cut;
+
+      const myCuts = Object.values(state.crossed).filter(c => c.by === 'me').length;
+      const friendCuts = Object.values(state.crossed).filter(c => c.by === 'friend').length;
+      const totalCuts = state.moveOrder.length;
+      const progress = evaluateBoardProgress();
+
+      let winnerName, loserName;
+      if (winnerSide === 'me') {
+        state.mySessionWins++;
+        winnerName = state.myName;
+        loserName = state.friendName;
+      } else {
+        state.friendSessionWins++;
+        winnerName = state.friendName;
+        loserName = state.myName;
+      }
+
+      state.matchHistory.unshift({
+        round: state.roundNumber,
+        winner: winnerName,
+        loser: loserName,
+        lineDesc: lineDescription,
+        moves: totalCuts
+      });
+
+      renderHeaderScore();
+
+      const headlineEl = document.getElementById('resultMainHeadline');
+      const subEl = document.getElementById('resultSubHeadline');
+      if (winnerSide === 'me') {
+        headlineEl.textContent = `🏆 ${state.myName.toUpperCase()} WON THE MATCH!`;
+        subEl.textContent = `Completed ${lineDescription} in ${totalCuts} total cuts!`;
+      } else {
+        headlineEl.textContent = `🎉 ${state.friendName.toUpperCase()} WON THE MATCH!`;
+        subEl.textContent = `${state.friendName} completed a line first (${lineDescription})!`;
+      }
+
+      document.getElementById('winnerNameDisplay').textContent = winnerName;
+      document.getElementById('winnerLineDisplay').textContent = `Winning Line: ${lineDescription}`;
+      document.getElementById('winnerCutsStat').textContent = String(totalCuts);
+      document.getElementById('winnerLinesStat').textContent = String(winnerSide === 'me' ? Math.max(1, progress.completed.length) : state.linesToWin);
+      document.getElementById('winnerTotalWinsStat').textContent = String(winnerSide === 'me' ? state.mySessionWins : state.friendSessionWins);
+
+      document.getElementById('loserNameDisplay').textContent = loserName;
+      const needed = Math.max(1, progress.bestLen - progress.bestProgress);
+      document.getElementById('loserStatusDisplay').textContent =
+        winnerSide === 'me'
+          ? `Runner-up after ${totalCuts} cuts (${myCuts} called by ${state.myName}, ${friendCuts} by ${state.friendName})`
+          : `Your closest line was ${progress.bestLabel} (${progress.bestProgress}/${progress.bestLen} — needed ${needed} more)`;
+      document.getElementById('loserCutsStat').textContent = String(totalCuts);
+      document.getElementById('loserLinesStat').textContent = String(winnerSide === 'me' ? 0 : progress.completed.length);
+      document.getElementById('loserTotalWinsStat').textContent = String(winnerSide === 'me' ? state.friendSessionWins : state.mySessionWins);
+
+      document.getElementById('sessionRoomLabel').textContent = `Room: ${state.roomCode}`;
+
+      const tbody = document.getElementById('matchHistoryTableBody');
+      tbody.innerHTML = state.matchHistory.map(item => `
+        <tr>
+          <td class="py-2 px-2 font-mono text-slate-400">#${item.round}</td>
+          <td class="py-2 px-2 font-bold text-amber-300">👑 ${escapeHtml(item.winner)}</td>
+          <td class="py-2 px-2 text-rose-300">${escapeHtml(item.loser)}</td>
+          <td class="py-2 px-2 text-slate-300">${escapeHtml(item.lineDesc)}</td>
+          <td class="py-2 px-2 text-right font-mono">${item.moves}</td>
+        </tr>
+      `).join('');
+
+      const snap = document.getElementById('finalBoardSnapshot');
+      snap.style.gridTemplateColumns = `repeat(${state.cols}, minmax(0, 1fr))`;
+      snap.innerHTML = state.board.map((num, idx) => {
+        const isWin = state.winningCells.has(idx);
+        const cut = state.crossed[num];
+        let cls = 'bg-slate-900 border-slate-800 text-slate-400';
+        if (isWin) cls = 'cell-winning';
+        else if (cut && cut.by === 'me') cls = 'cell-crossed-me';
+        else if (cut && cut.by === 'friend') cls = 'cell-crossed-friend';
+        return `<div class="aspect-square rounded-lg border flex items-center justify-center font-bold text-xs ${cls}">${num}</div>`;
+      }).join('');
+
+      SoundFX.winFanfare();
+      Confetti.launch();
+      switchView('results');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    /********************************************************************
+     * RENDERING FUNCTIONS
+     ********************************************************************/
+    function switchView(viewName) {
+      document.getElementById('viewLobby').classList.toggle('hidden', viewName !== 'lobby');
+      document.getElementById('viewGame').classList.toggle('hidden', viewName !== 'game');
+      document.getElementById('viewResults').classList.toggle('hidden', viewName !== 'results');
+    }
+
+    function renderAll(progress) {
+      progress = progress || evaluateBoardProgress();
+      renderBoard();
+      renderGameHeaderAndStatus();
+      renderSidePanels(progress);
+      renderHeaderScore();
+    }
+
+    function renderHeaderScore() {
+      document.getElementById('headerMyScore').textContent = `${state.myName}: ${state.mySessionWins}`;
+      document.getElementById('headerFriendScore').textContent = `${state.friendName}: ${state.friendSessionWins}`;
+    }
+
+    function handleCellTap(num) {
+      if (state.gameOver) return;
+      if (state.crossed[num]) {
+        showToast(`#${num} is already crossed!`, 'amber');
+        return;
+      }
+      if (state.pendingFriendNumber === num) {
+        crossNumber(num, 'friend', false);
+        return;
+      }
+      if (state.pendingFriendNumber) {
+        showToast(`First cross #${state.pendingFriendNumber} (sent by ${state.friendName})!`, 'pink');
+        return;
+      }
+      if (!state.myTurn) {
+        showToast(`Wait for ${state.friendName} to call a number (or use the Voice Call box).`, 'amber');
+        return;
+      }
+      crossNumber(num, 'me', true);
+    }
+
+    function renderBoard() {
+      const container = document.getElementById('bingoGridContainer');
+      container.style.gridTemplateColumns = `repeat(${state.cols}, minmax(0, 1fr))`;
+      container.innerHTML = '';
+
+      state.board.forEach((num, idx) => {
+        const cut = state.crossed[num];
+        const isWin = state.winningCells.has(idx);
+        const isPending = state.pendingFriendNumber === num && !cut;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.number = String(num);
+
+        let stateClasses = 'bg-slate-900/90 hover:bg-slate-800 border-slate-700/80 text-white';
+        if (isWin) {
+          stateClasses = 'cell-winning';
+        } else if (cut && cut.by === 'me') {
+          stateClasses = 'cell-crossed-me';
+        } else if (cut && cut.by === 'friend') {
+          stateClasses = 'cell-crossed-friend';
+        } else if (isPending) {
+          stateClasses = 'cell-pending-cut text-pink-200';
+        }
+
+        btn.className = `cell-btn relative aspect-square rounded-lg sm:rounded-2xl border-2 flex flex-col items-center justify-center font-black text-base sm:text-xl leading-none shadow-md overflow-hidden ${stateClasses}`;
+
+        const numSpan = document.createElement('span');
+        numSpan.textContent = String(num);
+        btn.appendChild(numSpan);
+
+        if (cut) {
+          const slash = document.createElement('div');
+          slash.className = 'strike-slash';
+          btn.appendChild(slash);
+
+          const tag = document.createElement('span');
+          tag.className = 'hidden min-[400px]:block text-[8px] sm:text-[10px] font-bold uppercase tracking-tighter opacity-90 mt-0.5';
+          tag.textContent = cut.by === 'me' ? 'You' : state.friendName.slice(0, 6);
+          btn.appendChild(tag);
+        } else if (isPending) {
+          const tapTag = document.createElement('span');
+          tapTag.className = 'text-[8px] sm:text-[9px] font-extrabold uppercase text-pink-300 mt-0.5';
+          tapTag.textContent = 'CUT ME!';
+          btn.appendChild(tapTag);
+        }
+
+        btn.addEventListener('click', () => handleCellTap(num));
+        container.appendChild(btn);
+      });
+
+      const totalCuts = state.moveOrder.length;
+      document.getElementById('btnReshuffle').disabled = totalCuts > 0;
+      document.getElementById('btnReshuffle').classList.toggle('opacity-40', totalCuts > 0);
+      document.getElementById('btnUndoCut').disabled = totalCuts === 0;
+    }
+
+    function renderGameHeaderAndStatus() {
+      document.getElementById('displayRoomCode').textContent = state.roomCode;
+      document.getElementById('voiceBoxFriendName').textContent = state.friendName;
+      document.getElementById('legendFriendName').textContent = state.friendName;
+      document.getElementById('boardOwnerTitle').textContent = `${state.myName}'s Board`;
+      document.getElementById('targetLinesCount').textContent = String(state.linesToWin);
+      document.getElementById('crossedCountText').textContent = `${state.moveOrder.length}/${state.maxNumber}`;
+
+      document.getElementById('gridSpecBadge').textContent =
+        `${state.rows}×${state.cols} (1–${state.maxNumber}) • Round ${state.roundNumber}`;
+
+      const turnPill = document.getElementById('turnBadgePill');
+      const turnTitle = document.getElementById('turnInstructionTitle');
+      const turnSub = document.getElementById('turnInstructionSub');
+      const turnCard = document.getElementById('turnBannerCard');
+
+      if (state.pendingFriendNumber && !state.crossed[state.pendingFriendNumber]) {
+        turnPill.textContent = `CUT #${state.pendingFriendNumber}!`;
+        turnPill.className = 'whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-pink-500 text-white animate-pulse';
+        turnCard.className = BANNER_BASE + 'border-l-pink-500';
+        turnTitle.textContent = `${state.friendName} told you to cut #${state.pendingFriendNumber}! Tap it on your grid.`;
+        turnSub.textContent = `Once you cross #${state.pendingFriendNumber}, it becomes your turn to pick and send a number!`;
+      } else if (state.myTurn) {
+        turnPill.textContent = 'YOUR TURN';
+        turnPill.className = 'whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-indigo-500 text-white';
+        turnCard.className = BANNER_BASE + 'border-l-indigo-500';
+        turnTitle.textContent = `Tap a number to cross it & send it live to ${state.friendName}!`;
+        turnSub.textContent = `Clicking any number crosses it in blue and pops it up on ${state.friendName}'s screen.`;
+      } else {
+        turnPill.textContent = `${state.friendName.toUpperCase()}'S TURN`;
+        turnPill.className = 'px-2.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-pink-500 text-white truncate max-w-[11rem]';
+        turnCard.className = BANNER_BASE + 'border-l-pink-500';
+        turnTitle.textContent = state.partnerConnected || state.isBotMode
+          ? `Waiting for ${state.friendName} to send a number...`
+          : `Waiting for ${state.friendName} to join Room ${state.roomCode}...`;
+        turnSub.textContent = `When ${state.friendName} picks a number, it will glow pink on your board automatically!`;
+      }
+
+      const circle = document.getElementById('lastCallNumberCircle');
+      const headline = document.getElementById('lastCallHeadline');
+      const detail = document.getElementById('lastCallDetail');
+      const confirmBtn = document.getElementById('btnConfirmPendingCut');
+
+      if (state.pendingFriendNumber && !state.crossed[state.pendingFriendNumber]) {
+        const pNum = state.pendingFriendNumber;
+        circle.textContent = `#${pNum}`;
+        circle.className = 'w-11 h-11 rounded-xl bg-pink-600 border-2 border-pink-300 flex items-center justify-center font-black text-lg text-white shrink-0 shadow-lg shadow-pink-500/40 animate-bounce';
+        headline.textContent = `🔔 ${state.friendName.toUpperCase()} TOLD YOU TO CUT #${pNum}!`;
+        detail.textContent = `Tap #${pNum} glowing on your board (or the button) to cross it off!`;
+        confirmBtn.textContent = `✂️ Cut #${pNum}`;
+        confirmBtn.classList.remove('hidden');
+      } else if (state.moveOrder.length === 0) {
+        confirmBtn.classList.add('hidden');
+        circle.textContent = '—';
+        circle.className = 'w-11 h-11 rounded-xl bg-slate-800 border border-slate-700 flex items-center justify-center font-black text-xl text-slate-300 shrink-0';
+        headline.textContent = 'No numbers crossed yet';
+        detail.textContent = state.myTurn ? 'Tap any number on your board to start the match!' : `${state.friendName} calls the first number this round.`;
+      } else {
+        confirmBtn.classList.add('hidden');
+        const latest = state.moveOrder[0];
+        circle.textContent = `#${latest.num}`;
+        if (latest.by === 'me') {
+          circle.className = 'w-11 h-11 rounded-xl bg-indigo-600 border border-indigo-400 flex items-center justify-center font-black text-lg text-white shrink-0 shadow-lg shadow-indigo-500/30';
+          headline.textContent = `📢 YOU SENT #${latest.num} TO ${state.friendName.toUpperCase()}`;
+          detail.textContent = `Next, ${state.friendName} picks a number for you to cut!`;
+        } else {
+          circle.className = 'w-11 h-11 rounded-xl bg-pink-600 border border-pink-400 flex items-center justify-center font-black text-lg text-white shrink-0 shadow-lg shadow-pink-500/30';
+          headline.textContent = `✂️ YOU CROSSED #${latest.num} (FROM ${state.friendName.toUpperCase()})`;
+          detail.textContent = `Now it's your turn — tap any uncrossed number to send to ${state.friendName}!`;
+        }
+      }
+    }
+
+    function renderSidePanels(progress) {
+      const rowsDone = progress.completed.filter(l => l.kind === 'row').length;
+      const colsDone = progress.completed.filter(l => l.kind === 'col').length;
+      const diagsDone = progress.completed.filter(l => l.kind === 'diag').length;
+
+      document.getElementById('myLinesCount').textContent = String(progress.completed.length);
+      document.getElementById('statRowsDone').textContent = String(rowsDone);
+      document.getElementById('statColsDone').textContent = String(colsDone);
+      document.getElementById('statDiagsDone').textContent = String(diagsDone);
+
+      const pct = Math.round((progress.bestProgress / progress.bestLen) * 100);
+      document.getElementById('closestLineBadge').textContent = `${progress.bestLabel}: ${progress.bestProgress}/${progress.bestLen}`;
+      document.getElementById('closestLineLabel').textContent = `Closest line (${progress.bestLabel})`;
+      document.getElementById('closestLinePercent').textContent = `${pct}%`;
+      document.getElementById('closestLineBar').style.width = `${pct}%`;
+
+      const nearBadge = document.getElementById('nearWinBadge');
+      nearBadge.classList.toggle('hidden', progress.nearWinCount === 0);
+
+      document.getElementById('totalMovesBadge').textContent = `${state.moveOrder.length} moves`;
+      const listEl = document.getElementById('moveHistoryList');
+      if (state.moveOrder.length === 0) {
+        listEl.innerHTML = `<div class="text-slate-500 italic py-4 text-center">No numbers cut yet.</div>`;
+      } else {
+        listEl.innerHTML = state.moveOrder.map(m => {
+          const isMe = m.by === 'me';
+          const pillCls = isMe
+            ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30'
+            : 'bg-pink-500/20 text-pink-300 border-pink-500/30';
+          const desc = isMe
+            ? `You cut & sent to ${escapeHtml(state.friendName)}`
+            : `${escapeHtml(state.friendName)} told you to cut`;
+          return `
+            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900/80 border border-slate-800/80">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md border font-mono font-bold ${pillCls}">#${m.num}</span>
+                <span class="text-slate-300 font-medium">${desc}</span>
+              </div>
+              <span class="text-[10px] font-mono text-slate-500">Turn ${m.turn}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    /********************************************************************
+     * LAUNCH / JOIN / REMATCH WORKFLOWS
+     ********************************************************************/
+    function startPortalSession({ code, asHost, botMode = false }) {
+      SoundFX.init();
+      Confetti.stop();
+
+      const myNameVal = document.getElementById('inputMyName').value.trim() || 'Me';
+      const friendNameVal = document.getElementById('inputFriendName').value.trim() || 'Her';
+      const gridSpec = document.getElementById('selectGridSize').value;
+      const linesGoal = Number(document.getElementById('selectLinesToWin').value) || 1;
+
+      state.myName = myNameVal;
+      state.friendName = botMode ? 'AI Friend' : friendNameVal;
+      state.roomCode = code.toUpperCase();
+      state.isHost = asHost;
+      state.isBotMode = botMode;
+      state.linesToWin = linesGoal;
+      state.myTurn = asHost;
+      state.roundNumber = 1;
+      state.mySessionWins = 0;
+      state.friendSessionWins = 0;
+      state.matchHistory = [];
+
+      applyGridSpec(gridSpec);
+      generateRandomBoard();
+      setupNetworking(state.roomCode, asHost);
+
+      renderAll();
+      switchView('game');
+      window.scrollTo({ top: 0 });
+      SoundFX.shuffle();
+    }
+
+    // Host calls first in odd rounds, guest in even rounds — both sides agree
+    // as long as they agree on the round number.
+    function goToRound(round) {
+      Confetti.stop();
+      if (state.botTimeout) { clearTimeout(state.botTimeout); state.botTimeout = null; }
+      delete state.reliable.cut;
+      delete state.reliable.win;
+      state.roundNumber = round;
+      state.myTurn = (round % 2 === 1) ? state.isHost : !state.isHost;
+      generateRandomBoard();
+      renderAll();
+      switchView('game');
+      SoundFX.shuffle();
+      if (state.isBotMode && !state.myTurn) scheduleBotCall();
+    }
+
+    function startNextRound() {
+      goToRound(state.roundNumber + 1);
+      sendReliable('round', { type: 'NEW_ROUND' });
+      window.scrollTo({ top: 0 });
+    }
+
+    /********************************************************************
+     * EVENT LISTENERS
+     ********************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      Confetti.init();
+
+      document.getElementById('selectGridSize').addEventListener('change', (e) => {
+        const val = e.target.value;
+        const hint = document.getElementById('gridHintText');
+        if (val === '6x6') {
+          hint.textContent = 'Square 6×6 adds numbers 31–36 so corner-to-corner diagonals are 100% symmetrical!';
+        } else if (val === '6x5') {
+          hint.textContent = '6 rows × 5 columns with numbers 1–30. Includes rows, columns, and 5-number diagonals!';
+        } else {
+          hint.textContent = 'Classic 5×5 square with numbers 1–25 for fast rounds!';
+        }
+      });
+
+      document.getElementById('btnSoundToggle').addEventListener('click', () => {
+        SoundFX.enabled = !SoundFX.enabled;
+        document.getElementById('soundIcon').textContent = SoundFX.enabled ? '🔊' : '🔇';
+        document.getElementById('soundLabel').textContent = SoundFX.enabled ? 'Sound On' : 'Muted';
+        if (SoundFX.enabled) SoundFX.cutMine();
+      });
+
+      const rulesModal = document.getElementById('modalRules');
+      document.getElementById('btnRules').addEventListener('click', () => rulesModal.classList.remove('hidden'));
+      document.getElementById('btnCloseRules').addEventListener('click', () => rulesModal.classList.add('hidden'));
+      document.getElementById('btnGotItRules').addEventListener('click', () => rulesModal.classList.add('hidden'));
+      rulesModal.addEventListener('click', (e) => { if (e.target === rulesModal) rulesModal.classList.add('hidden'); });
+
+      document.getElementById('btnCreateGame').addEventListener('click', () => {
+        const code = generateRoomCode();
+        startPortalSession({ code, asHost: true, botMode: false });
+        showToast(`🎉 Room ${code} is live! Share the link & code ${code} with her.`, 'emerald');
+      });
+
+      const joinInput = document.getElementById('inputJoinCode');
+      const joinGame = () => {
+        const rawCode = joinInput.value.replace(/[^a-z0-9]/gi, '').toUpperCase();
+        if (!rawCode || rawCode.length < 3) {
+          showToast('Please enter the Room Code your friend shared with you!', 'amber');
+          joinInput.focus();
+          return;
+        }
+        startPortalSession({ code: rawCode, asHost: false, botMode: false });
+        showToast(`🔗 Joined Room ${rawCode}! Connecting live...`, 'pink');
+      };
+      document.getElementById('btnJoinGame').addEventListener('click', joinGame);
+      joinInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') joinGame(); });
+
+      // Open with ?room=CODE to jump straight to joining
+      const urlRoom = new URLSearchParams(location.search).get('room');
+      if (urlRoom) joinInput.value = urlRoom.toUpperCase();
+
+      document.getElementById('btnStartBotDemo').addEventListener('click', () => {
+        const code = 'BOT' + Math.floor(100 + Math.random() * 900);
+        startPortalSession({ code, asHost: true, botMode: true });
+        showToast('🤖 Practice Match started! Tap any number to cut.', 'indigo');
+      });
+
+      document.getElementById('btnCopyCode').addEventListener('click', () => {
+        copyTextSafe(state.roomCode, `Copied Room Code: ${state.roomCode}`);
+      });
+
+      document.getElementById('btnCopyInviteMsg').addEventListener('click', () => {
+        const link = /^https?:/.test(location.protocol) ? `${location.origin}${location.pathname}?room=${state.roomCode}` : '';
+        const msg = link
+          ? `🎲 Let's play CrossIt! Open ${link} and tap "Login with Code" (Room Code: ${state.roomCode}).`
+          : `🎲 Let's play CrossIt! Open the game link and login with Room Code: ${state.roomCode}.`;
+        copyTextSafe(msg, 'Copied invite message + Room Code!');
+      });
+
+      document.getElementById('btnReshuffle').addEventListener('click', () => {
+        if (state.moveOrder.length > 0) {
+          showToast('You can only shuffle before crossing the first number!', 'amber');
+          return;
+        }
+        // Keep a number she already sent, otherwise the turn would get lost
+        const pending = state.pendingFriendNumber;
+        generateRandomBoard();
+        state.pendingFriendNumber = pending;
+        renderAll();
+        SoundFX.shuffle();
+        showToast('🔀 Your board numbers have been freshly randomized!', 'indigo');
+      });
+
+      document.getElementById('btnLeaveGame').addEventListener('click', leaveRoom);
+
+      document.getElementById('btnSwitchTurn').addEventListener('click', () => {
+        if (state.pendingFriendNumber) {
+          showToast(`Cross #${state.pendingFriendNumber} first.`, 'pink');
+          return;
+        }
+        state.myTurn = !state.myTurn;
+        renderGameHeaderAndStatus();
+        if (state.isBotMode && !state.myTurn) scheduleBotCall();
+      });
+
+      const quickInput = document.getElementById('inputQuickNumber');
+      // Voice-call fallback: she said a number out loud
+      const cutFromFriend = () => {
+        const val = Number(quickInput.value);
+        if (!val) {
+          showToast('Type the number she told you to cut!', 'amber');
+          return;
+        }
+        if (state.pendingFriendNumber && state.pendingFriendNumber !== val) {
+          showToast(`${state.friendName}'s app sent #${state.pendingFriendNumber} — cross that one first.`, 'pink');
+          return;
+        }
+        crossNumber(val, 'friend', false);
+        quickInput.value = '';
+      };
+      const cutFromMe = () => {
+        const val = Number(quickInput.value);
+        if (!val) {
+          showToast('Type the number you are calling!', 'amber');
+          return;
+        }
+        if (state.pendingFriendNumber) {
+          showToast(`First cross #${state.pendingFriendNumber} (sent by ${state.friendName})!`, 'pink');
+          return;
+        }
+        if (!state.myTurn) {
+          showToast(`It's ${state.friendName}'s turn. Use ⇄ Switch Turn if you agreed otherwise on the call.`, 'amber');
+          return;
+        }
+        crossNumber(val, 'me', true);
+        quickInput.value = '';
+      };
+      document.getElementById('btnCutFromFriend').addEventListener('click', cutFromFriend);
+      document.getElementById('btnCutFromMe').addEventListener('click', cutFromMe);
+
+      quickInput.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' || !Number(quickInput.value)) return;
+        if (state.myTurn && !state.pendingFriendNumber) cutFromMe();
+        else cutFromFriend();
+      });
+
+      document.getElementById('btnConfirmPendingCut').addEventListener('click', () => {
+        if (state.pendingFriendNumber) {
+          crossNumber(state.pendingFriendNumber, 'friend', false);
+        }
+      });
+
+      document.getElementById('btnUndoCut').addEventListener('click', undoLastCut);
+
+      document.getElementById('btnFriendWonVoice').addEventListener('click', () => {
+        if (state.gameOver) return;
+        if (!confirm(`End this round and give the win to ${state.friendName}?`)) return;
+        sendReliable('win', { type: 'YOU_WON' });
+        triggerGameOver('friend', `Completed a Line on ${state.friendName}'s Board!`);
+      });
+
+      document.getElementById('btnPlayAgain').addEventListener('click', startNextRound);
+
+      document.getElementById('btnShareResult').addEventListener('click', () => {
+        const latest = state.matchHistory[0];
+        const summary = latest
+          ? `🏆 CrossIt! Room ${state.roomCode} — Round ${latest.round}: 👑 Winner: ${latest.winner} (${latest.lineDesc}) | 😅 Loser: ${latest.loser} | Score: ${state.myName} ${state.mySessionWins} - ${state.friendSessionWins} ${state.friendName}`
+          : `CrossIt! Score: ${state.myName} ${state.mySessionWins} - ${state.friendSessionWins} ${state.friendName}`;
+        copyTextSafe(summary, 'Copied Winners & Losers Scoreboard to clipboard!');
+      });
+
+      document.getElementById('btnBackToLobby').addEventListener('click', leaveRoom);
+    });
+  </script>
+</body>
+</html>

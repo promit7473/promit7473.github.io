@@ -199,12 +199,12 @@
               <option value="6x5">6 × 5 Rectangle (1–30)</option>
               <option value="5x5">5 × 5 Classic (1–25)</option>
             </select>
-            <p class="text-[11px] text-slate-400 mt-1" id="gridHintText">Square 6×6 adds numbers 31–36 so corner-to-corner diagonals are 100% symmetrical!</p>
+            <p class="text-[11px] text-slate-400 mt-1" id="gridHintText">6×6 square with numbers 1–36. Only rows and columns count!</p>
           </div>
           <div>
             <label for="selectLinesToWin" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">When Does Someone Win?</label>
             <select id="selectLinesToWin" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-slate-700 text-white font-semibold text-sm focus:outline-none focus:border-indigo-500">
-              <option value="1" selected>1 Line (Row / Col / Diagonal)</option>
+              <option value="1" selected>1 Line (Row or Column)</option>
               <option value="2">2 Lines</option>
               <option value="3">3 Lines</option>
               <option value="5">5 Lines (Classic B-I-N-G-O)</option>
@@ -434,7 +434,7 @@
               <span id="closestLineBadge" class="text-[11px] font-semibold text-indigo-300">Best line: 0/6</span>
             </div>
 
-            <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="grid grid-cols-2 gap-2 text-center">
               <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
                 <div class="text-[11px] text-slate-400 font-medium">Rows</div>
                 <div id="statRowsDone" class="text-base font-black text-white mt-0.5">0</div>
@@ -442,10 +442,6 @@
               <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
                 <div class="text-[11px] text-slate-400 font-medium">Columns</div>
                 <div id="statColsDone" class="text-base font-black text-white mt-0.5">0</div>
-              </div>
-              <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
-                <div class="text-[11px] text-slate-400 font-medium">Diagonals</div>
-                <div id="statDiagsDone" class="text-base font-black text-white mt-0.5">0</div>
               </div>
             </div>
 
@@ -507,7 +503,7 @@
               </div>
               <div>
                 <h3 id="winnerNameDisplay" class="text-2xl font-black text-white">Me</h3>
-                <p id="winnerLineDisplay" class="text-xs font-semibold text-amber-300">Completed: Diagonal (Top-Left to Bottom-Right)</p>
+                <p id="winnerLineDisplay" class="text-xs font-semibold text-amber-300">Completed: Row 1</p>
               </div>
             </div>
             <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-amber-400/20 text-center">
@@ -623,7 +619,7 @@
             <li>When she taps that glowing number on her board to cross it off, your screen updates and it becomes her turn to pick the next number!</li>
           </ul>
         </li>
-        <li><strong class="text-white">Instant Winners & Losers Board:</strong> As soon as either of you completes a <strong class="text-amber-300">Row, Column, or Diagonal</strong>, both screens celebrate and display the <strong class="text-amber-300">Winners & Losers Board</strong>!</li>
+        <li><strong class="text-white">Instant Winners & Losers Board:</strong> As soon as either of you completes a full <strong class="text-amber-300">Row or Column</strong> (diagonals don't count), both screens celebrate and display the <strong class="text-amber-300">Winners & Losers Board</strong>!</li>
       </ol>
       <div class="pt-2 flex justify-end">
         <button id="btnGotItRules" type="button" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs">
@@ -899,7 +895,7 @@
     }
 
     /********************************************************************
-     * WINNING LINE DETECTION (Rows, Columns, and Diagonals)
+     * WINNING LINE DETECTION (Rows and Columns only — no diagonals)
      ********************************************************************/
     function getAllPossibleLines() {
       const lines = [];
@@ -916,29 +912,6 @@
         const cells = [];
         for (let r = 0; r < R; r++) cells.push(r * C + c);
         lines.push({ kind: 'col', label: `Column ${c + 1}`, cells });
-      }
-
-      if (R === C) {
-        const d1 = [];
-        const d2 = [];
-        for (let i = 0; i < R; i++) {
-          d1.push(i * C + i);
-          d2.push(i * C + (C - 1 - i));
-        }
-        lines.push({ kind: 'diag', label: 'Main Diagonal (↘)', cells: d1 });
-        lines.push({ kind: 'diag', label: 'Anti-Diagonal (↙)', cells: d2 });
-      } else {
-        const d1Top = [], d2Top = [], d1Bot = [], d2Bot = [];
-        for (let i = 0; i < C; i++) {
-          d1Top.push(i * C + i);
-          d2Top.push(i * C + (C - 1 - i));
-          d1Bot.push((i + 1) * C + i);
-          d2Bot.push((i + 1) * C + (C - 1 - i));
-        }
-        lines.push({ kind: 'diag', label: 'Top Diagonal (↘)', cells: d1Top });
-        lines.push({ kind: 'diag', label: 'Top Diagonal (↙)', cells: d2Top });
-        lines.push({ kind: 'diag', label: 'Lower Diagonal (↘)', cells: d1Bot });
-        lines.push({ kind: 'diag', label: 'Lower Diagonal (↙)', cells: d2Bot });
       }
 
       return lines;
@@ -1694,12 +1667,10 @@
     function renderSidePanels(progress) {
       const rowsDone = progress.completed.filter(l => l.kind === 'row').length;
       const colsDone = progress.completed.filter(l => l.kind === 'col').length;
-      const diagsDone = progress.completed.filter(l => l.kind === 'diag').length;
 
       document.getElementById('myLinesCount').textContent = String(progress.completed.length);
       document.getElementById('statRowsDone').textContent = String(rowsDone);
       document.getElementById('statColsDone').textContent = String(colsDone);
-      document.getElementById('statDiagsDone').textContent = String(diagsDone);
 
       const pct = Math.round((progress.bestProgress / progress.bestLen) * 100);
       document.getElementById('closestLineBadge').textContent = `${progress.bestLabel}: ${progress.bestProgress}/${progress.bestLen}`;
@@ -1802,11 +1773,11 @@
         const val = e.target.value;
         const hint = document.getElementById('gridHintText');
         if (val === '6x6') {
-          hint.textContent = 'Square 6×6 adds numbers 31–36 so corner-to-corner diagonals are 100% symmetrical!';
+          hint.textContent = '6×6 square with numbers 1–36. Only rows and columns count!';
         } else if (val === '6x5') {
-          hint.textContent = '6 rows × 5 columns with numbers 1–30. Includes rows, columns, and 5-number diagonals!';
+          hint.textContent = '6 rows × 5 columns with numbers 1–30. Only rows and columns count!';
         } else {
-          hint.textContent = 'Classic 5×5 square with numbers 1–25 for fast rounds!';
+          hint.textContent = 'Classic 5×5 square with numbers 1–25. Only rows and columns count!';
         }
       });
 

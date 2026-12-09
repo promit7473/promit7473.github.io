@@ -1448,3 +1448,7 @@ body.onepage .op-visitors { text-align: center; }
 body.onepage .op-visitors .op-heading { text-align: center; }
 body.onepage .op-map { display: flex; justify-content: center; max-width: 100%; overflow: hidden; }
 body.onepage .op-map img, body.onepage .op-map canvas { max-width: 100%; height: auto; border-radius: 0; }
+/* Visitor map: quiet, site-coloured, left heading like other cards */
+body.onepage .op-visitors { text-align: left; }
+body.onepage .op-visitors .op-heading { text-align: left; }
+body.onepage .op-map { max-width: 680px; margin: 0 auto; }

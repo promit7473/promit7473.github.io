@@ -66,77 +66,65 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-    <link rel="stylesheet" href="styles.css?v=20261209e">
+    <link rel="stylesheet" href="styles.css?v=20261209f">
 </head>
-<body>
+<body class="onepage">
     <div id="nav-placeholder"></div>
 
-    <main class="wrap-wide">
-      <div class="home-shell">
+    <main class="op-wrap">
 
-        <!-- Sticky identity rail -->
-        <aside class="rail">
-            <img src="assets/images/promit.jpg" alt="Meraj Hossain Promit" class="rail-photo">
-            <h1>Meraj Hossain Promit</h1>
-            <div class="role">Robot learning · RL · Sim2Real</div>
-            <div class="affil">Undergraduate Researcher<br>MARVEL Lab, University of Dhaka</div>
-            <div class="seeking">Currently seeking a PhD, MS, or Research Assistant position in robot learning.</div>
-            <div class="links-row">
-                <a class="link-chip" href="mailto:merajhossainpromit@gmail.com"><i class="fas fa-envelope"></i> Email</a>
-                <a class="link-chip" href="cv/Meraj_Hossain_Promit_CV.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> CV</a>
-                <a class="link-chip" href="https://scholar.google.com/citations?user=z-VDe10AAAAJ&hl=en" target="_blank" rel="noopener"><i class="ai ai-google-scholar"></i> Scholar</a>
-                <a class="link-chip" href="https://github.com/promit7473" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-                <a class="link-chip" href="https://linkedin.com/in/mhpromit7473" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                <a class="link-chip" href="https://huggingface.co/mhpromit7473" target="_blank" rel="noopener"><i class="fas fa-book-open"></i> HuggingFace</a>
-                <!-- Add when available:
-                <a class="link-chip" href="ORCID_URL" target="_blank" rel="noopener"><i class="ai ai-orcid"></i> ORCID</a>
-                -->
+        <section class="op-card op-intro" id="about">
+            <div class="op-intro-text">
+                <p class="status-line">Final-year undergraduate, Robotics &amp; Mechatronics, University of Dhaka <span class="sep">·</span> Applying to robotics PhD programs for Fall 2027</p>
+                <div class="prose">
+                                <p>
+                                    I am a final-year Robotics &amp; Mechatronics undergraduate working toward
+                                    <strong>robot learning for locomotion across morphologies</strong>. My current research learns
+                                    recovery policies for a <strong>wheeled</strong> Mars rover trapped in deformable granular terrain:
+                                    mobility when contact is uncertain and no hand-designed escape recipe exists. I also work on
+                                    <strong>safety for humanoids</strong> that use tools near people and furniture, and on
+                                    <strong>GPS-denied localization</strong> for fixed-wing UAVs.
+                                </p>
+                                <p>
+                                    I want to carry that problem from <strong>wheels to quadrupeds to bipeds</strong>, where richer
+                                    contact and stricter balance make model-based controllers fail more sharply. I am drawn to
+                                    <strong>reinforcement learning</strong>, <strong>learning-based control</strong>, and
+                                    <strong>Sim2Real</strong>, and to putting simulation-trained policies on hardware. I am currently
+                                    seeking a <strong>PhD</strong>, <strong>MS</strong>, or <strong>Research Assistant</strong>
+                                    position in robot learning.
+                                </p>
+                            </div>
             </div>
-            <nav class="rail-toc" aria-label="On this page">
-                <a href="#research">Research</a>
-                <a href="#highlights">Research highlights</a>
-                <a href="#publications">Publications</a>
-                <a href="#news">News</a>
-                <a href="#projects">Selected projects</a>
-            </nav>
-        </aside>
-
-        <!-- Main content column -->
-        <div class="home-main">
-
-        <!-- Bio / research -->
-        <section class="section" id="research">
-            <h2 class="section-title">Research</h2>
-            <p class="status-line">Final-year undergraduate, Robotics &amp; Mechatronics, University of Dhaka <span class="sep">·</span> Applying to robotics PhD programs for Fall 2027</p>
-            <div class="prose">
-                <p>
-                    I am a final-year Robotics &amp; Mechatronics undergraduate working toward
-                    <strong>robot learning for locomotion across morphologies</strong>. My current research learns
-                    recovery policies for a <strong>wheeled</strong> Mars rover trapped in deformable granular terrain:
-                    mobility when contact is uncertain and no hand-designed escape recipe exists. I also work on
-                    <strong>safety for humanoids</strong> that use tools near people and furniture, and on
-                    <strong>GPS-denied localization</strong> for fixed-wing UAVs.
-                </p>
-                <p>
-                    I want to carry that problem from <strong>wheels to quadrupeds to bipeds</strong>, where richer
-                    contact and stricter balance make model-based controllers fail more sharply. I am drawn to
-                    <strong>reinforcement learning</strong>, <strong>learning-based control</strong>, and
-                    <strong>Sim2Real</strong>, and to putting simulation-trained policies on hardware. I am currently
-                    seeking a <strong>PhD</strong>, <strong>MS</strong>, or <strong>Research Assistant</strong>
-                    position in robot learning.
-                </p>
-            </div>
-            <div class="affils" aria-label="Affiliations">
-                <span class="affils-label">Affiliations</span>
-                <a class="affil" href="https://www.du.ac.bd/" target="_blank" rel="noopener" title="University of Dhaka"><img src="assets/images/logos/dhaka.png" alt=""><span class="affil-name">University of Dhaka</span></a>
-                <a class="affil" href="https://marvel-lab-du.github.io/" target="_blank" rel="noopener" title="MARVEL Lab, University of Dhaka"><img src="assets/images/logos/marvel.png" alt="MARVEL Lab"></a>
-                <a class="affil" href="https://www.utrgv.edu/" target="_blank" rel="noopener" title="University of Texas Rio Grande Valley"><img src="assets/images/logos/utrgv.png" alt="University of Texas Rio Grande Valley"></a>
-            </div>
+            <aside class="op-profile">
+                <img src="assets/images/promit.jpg" alt="Meraj Hossain Promit" class="op-photo">
+                <h1 class="op-name">Meraj Hossain Promit</h1>
+                <div class="op-role">Robot learning · RL · Sim2Real</div>
+                <div class="op-affil">Undergraduate Researcher, <a href="https://marvel-lab-du.github.io/" target="_blank" rel="noopener">MARVEL Lab</a><br><a href="https://www.du.ac.bd/" target="_blank" rel="noopener">University of Dhaka</a></div>
+                <div class="op-email"><i class="fas fa-envelope"></i> <a href="mailto:merajhossainpromit@gmail.com">merajhossainpromit@gmail.com</a></div>
+                <div class="op-cta">
+                    <a class="op-btn op-btn--primary" href="cv/Meraj_Hossain_Promit_CV.pdf" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> Download CV</a>
+                    <a class="op-btn" href="#contact"><i class="fas fa-paper-plane"></i> Get in touch</a>
+                </div>
+                <div class="op-links">
+                    <a href="https://scholar.google.com/citations?user=z-VDe10AAAAJ&amp;hl=en" target="_blank" rel="noopener">Scholar</a> /
+                    <a href="https://github.com/promit7473" target="_blank" rel="noopener">GitHub</a> /
+                    <a href="https://linkedin.com/in/mhpromit7473" target="_blank" rel="noopener">LinkedIn</a> /
+                    <a href="https://huggingface.co/mhpromit7473" target="_blank" rel="noopener">HuggingFace</a>
+                </div>
+            </aside>
         </section>
 
-        <!-- Research highlights -->
-        <section class="section" id="highlights">
-            <h2 class="section-title">Research highlights</h2>
+        <section class="op-card op-logos" aria-label="Affiliations">
+            <div class="affils" aria-label="Affiliations">
+                            <span class="affils-label">Affiliations</span>
+                            <a class="affil" href="https://www.du.ac.bd/" target="_blank" rel="noopener" title="University of Dhaka"><img src="assets/images/logos/dhaka.png" alt=""><span class="affil-name">University of Dhaka</span></a>
+                            <a class="affil" href="https://marvel-lab-du.github.io/" target="_blank" rel="noopener" title="MARVEL Lab, University of Dhaka"><img src="assets/images/logos/marvel.png" alt="MARVEL Lab"></a>
+                            <a class="affil" href="https://www.utrgv.edu/" target="_blank" rel="noopener" title="University of Texas Rio Grande Valley"><img src="assets/images/logos/utrgv.png" alt="University of Texas Rio Grande Valley"></a>
+                        </div>
+        </section>
+
+        <section class="op-card" id="highlights">
+            <h2 class="op-heading">Research highlights</h2>
             <div class="highlights">
                 <a class="highlight" href="#pub-imagine">
                     <div class="highlight-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/imagine_humanoid_loop.jpg" aria-label="Simulated humanoid hammering at a table"><source src="assets/gifs/imagine_humanoid_loop.mp4" type="video/mp4"></video></div>
@@ -154,11 +142,32 @@
                     <div class="highlight-title">GPS-denied UAV self-localization</div>
                 </a>
             </div>
+
         </section>
 
-        <!-- Publications -->
-        <section class="section" id="publications">
-            <h2 class="section-title">Publications</h2>
+        <section class="op-card" id="news">
+            <h2 class="op-heading">News</h2>
+            <ul class="news">
+                <li><span class="date">Dec 2026</span><span class="item">Submitted <em>TrustLoc: Deciding Which Map Matches to Trust in GPS-Denied UAV Self-Localization</em> to RSS 2027 (under review).</span></li>
+                <li><span class="date">Nov 2026</span><span class="item">Paper <em>Imagine Before You Stop: Onboard Look-Ahead for Safe Humanoid Tool Use</em> accepted as an <strong>oral</strong> and poster at the Trustworthy Humanoid Systems Workshop at IEEE-RAS Humanoids 2026. <a href="https://imagine-before-you-stop.github.io" target="_blank" rel="noopener">Project page</a>.</span></li>
+                <li><span class="date">Sep 2026</span><span class="item">Paper <em>Escape Without a Recipe: Maneuver-Agnostic Mars Rover Recovery from Granular Entrapment</em> accepted (poster) at the <a href="https://space-robots.org/iros2026/#accepted-submissions:~:text=Escape%20Without%20a%20Recipe" target="_blank" rel="noopener">Space Robotics Workshop</a> at IROS 2026. Presented September 27 in Pittsburgh, PA.</span></li>
+                <li><span class="date">Jul 2026</span><span class="item">Joined <strong>Intelis Solution Ltd.</strong> (part-time) as an Embedded Engineer, building STM32-based autonomous drone platforms for maritime monitoring.</span></li>
+                <li><span class="date">Aug 2025</span><span class="item">Started as a remote <strong>Research Assistant</strong> at the University of Texas Rio Grande Valley, building a digital-twin warehouse benchmark for Deep RL navigation.</span></li>
+            </ul>
+            <details class="news-more">
+                <summary>Show older news</summary>
+                <ul class="news">
+                    <li><span class="date">Jun 2025</span><span class="item">Began a ROS development internship at <strong>Karthikesh Robotics</strong> (Chennai, remote).</span></li>
+                    <li><span class="date">May 2025</span><span class="item">Proposed and led the <strong>Mohakashchari</strong> Dhaka University Rover Team.</span></li>
+                    <li><span class="date">Apr 2025</span><span class="item">Joined the <strong>MARVEL Lab</strong> (Dr. Sejuti Rahman) as an Undergraduate Researcher on RL for Mars rover mobility.</span></li>
+                    <li><span class="date">2025</span><span class="item">Elected <strong>Chair</strong> of the IEEE Robotics &amp; Automation Society, University of Dhaka.</span></li>
+                </ul>
+            </details>
+
+        </section>
+
+        <section class="op-card" id="publications">
+            <h2 class="op-heading">Publications</h2>
             <div class="pub" id="pub-imagine" data-reveal>
                 <div class="pub-thumb pub-thumb--swap"><a href="https://imagine-before-you-stop.github.io" target="_blank" rel="noopener" aria-label="Imagine Before You Stop project page">
                     <video autoplay loop muted playsinline preload="metadata" poster="assets/images/imagine_humanoid_loop.jpg" aria-label="Simulated Unitree G1 humanoid hammering at a table"><source src="assets/gifs/imagine_humanoid_loop.mp4" type="video/mp4"></video>
@@ -175,8 +184,8 @@
                         current clearance.
                     </p>
                     <div class="pub-links">
-                        <a href="https://imagine-before-you-stop.github.io" target="_blank" rel="noopener">Project Page</a>
-                        <a href="assets/posters/humanoids2026_imagine_before_you_stop_poster.pdf" target="_blank" rel="noopener">Poster</a>
+                        <a href="https://imagine-before-you-stop.github.io" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Project Page</a>
+                        <a href="assets/posters/humanoids2026_imagine_before_you_stop_poster.pdf" target="_blank" rel="noopener"><i class="fas fa-image"></i> Poster</a>
                     </div>
                 </div>
             </div>
@@ -195,9 +204,9 @@
                         without a prescribed escape recipe.
                     </p>
                     <div class="pub-links">
-                        <a href="https://arxiv.org/abs/2610.24827" target="_blank" rel="noopener">arXiv</a>
-                        <a href="https://openreview.net/pdf?id=5EDD8VMDlE" target="_blank" rel="noopener">OpenReview</a>
-                        <a href="assets/posters/iros2026_escape_without_a_recipe_poster.pdf" target="_blank" rel="noopener">Poster</a>
+                        <a href="https://arxiv.org/abs/2610.24827" target="_blank" rel="noopener"><i class="ai ai-arxiv"></i> arXiv</a>
+                        <a href="https://openreview.net/pdf?id=5EDD8VMDlE" target="_blank" rel="noopener"><i class="fas fa-file-lines"></i> OpenReview</a>
+                        <a href="assets/posters/iros2026_escape_without_a_recipe_poster.pdf" target="_blank" rel="noopener"><i class="fas fa-image"></i> Poster</a>
                     </div>
                 </div>
             </div>
@@ -214,155 +223,589 @@
                     </p>
                 </div>
             </div>
+
         </section>
 
-        <!-- News -->
-        <section class="section" id="news">
-            <h2 class="section-title">News</h2>
-            <ul class="news">
-                <li><span class="date">Dec 2026</span><span class="item">Submitted <em>TrustLoc: Deciding Which Map Matches to Trust in GPS-Denied UAV Self-Localization</em> to RSS 2027 (under review).</span></li>
-                <li><span class="date">Nov 2026</span><span class="item">Paper <em>Imagine Before You Stop: Onboard Look-Ahead for Safe Humanoid Tool Use</em> accepted as an <strong>oral</strong> and poster at the Trustworthy Humanoid Systems Workshop at IEEE-RAS Humanoids 2026. <a href="https://imagine-before-you-stop.github.io" target="_blank" rel="noopener">Project page</a>.</span></li>
-                <li><span class="date">Sep 2026</span><span class="item">Paper <em>Escape Without a Recipe: Maneuver-Agnostic Mars Rover Recovery from Granular Entrapment</em> accepted (poster) at the <a href="https://space-robots.org/iros2026/#accepted-submissions:~:text=Escape%20Without%20a%20Recipe" target="_blank" rel="noopener">Space Robotics Workshop</a> at IROS 2026. Presented September 27 in Pittsburgh, PA.</span></li>
-                <li><span class="date">Jul 2026</span><span class="item">Joined <strong>Intelis Solution Ltd.</strong> (part-time) as an Embedded Engineer, building STM32-based autonomous drone platforms for maritime monitoring.</span></li>
-                <li><span class="date">Aug 2025</span><span class="item">Started as a remote <strong>Research Assistant</strong> at the University of Texas Rio Grande Valley, building a digital-twin warehouse benchmark for Deep RL navigation.</span></li>
-            </ul>
-            <details class="news-more">
-                <summary>Show older news</summary>
-                <ul class="news">
-                    <li><span class="date">Jun 2025</span><span class="item">Began a ROS development internship at <strong>Karthikesh Robotics</strong> (Chennai, remote).</span></li>
-                    <li><span class="date">May 2025</span><span class="item">Proposed and led the <strong>Mohakashchari</strong> Dhaka University Rover Team.</span></li>
-                    <li><span class="date">Apr 2025</span><span class="item">Joined the <strong>MARVEL Lab</strong> (Dr. Sejuti Rahman) as an Undergraduate Researcher on RL for Mars rover mobility.</span></li>
-                    <li><span class="date">2025</span><span class="item">Elected <strong>Chair</strong> of the IEEE Robotics &amp; Automation Society, University of Dhaka.</span></li>
-                </ul>
+        <section class="op-card" id="experience">
+            <h2 class="op-heading">Education &amp; experience</h2>
+            <h3 class="op-subheading">Education</h3>
+            <div class="entry">
+                <div class="when">2022 – 2026</div>
+                <div class="what">
+                    <span class="org-mark"><img src="assets/images/logos/dhaka.png" alt="University of Dhaka logo" loading="lazy"></span>
+                    <h3>B.Sc. in Robotics &amp; Mechatronics Engineering</h3>
+                    <div class="org">University of Dhaka</div>
+                    <p>Fourth year (8th of 8 semesters), ongoing. CGPA 3.50 / 4.00. Expected October 2026.</p>
+                </div>
+            </div>
+            <div class="entry">
+                <div class="when">2019 – 2021</div>
+                <div class="what">
+                    <span class="org-mark org-mark--text" aria-hidden="true" title="Sylhet MC College">MC</span>
+                    <h3>Higher Secondary Certificate</h3>
+                    <div class="org">Sylhet MC College</div>
+                    <p>Sylhet, Bangladesh. Board rank 62 (Sylhet Board, 2021).</p>
+                </div>
+            </div>
+
+            <h3 class="op-subheading">Research experience</h3>
+            <div class="entry">
+                <div class="when">Apr 2025 – Present</div>
+                <div class="what">
+                    <span class="org-mark"><img src="assets/images/logos/marvel_seal.png" alt="MARVEL Lab logo" loading="lazy"></span>
+                    <h3>Undergraduate Researcher: MARVEL Lab</h3>
+                    <div class="org">University of Dhaka &middot; Supervisor: Dr. Sejuti Rahman</div>
+                    <p>
+                        Lead author on DRL controllers that recover rover mobility in deformable Mars regolith. Designed
+                        yaw-projected reward shaping with entrapment-gated slip penalties (a safety-style constraint) and
+                        built large-scale, multi-GPU training and evaluation pipelines. The resulting paper,
+                        <em>Escape Without a Recipe: Maneuver-Agnostic Mars Rover Recovery from Granular Entrapment</em>, was
+                        accepted to the Space Robotics Workshop at IEEE/RSJ IROS 2026 (poster).
+                    </p>
+                </div>
+            </div>
+            <div class="entry">
+                <div class="when">Aug 2025 – Present</div>
+                <div class="what">
+                    <span class="org-mark"><img src="assets/images/logos/utrgv_initials.png" alt="UTRGV logo" loading="lazy"></span>
+                    <h3>Research Assistant (Remote)</h3>
+                    <div class="org">University of Texas Rio Grande Valley</div>
+                    <p>
+                        Building a digital-twin warehouse benchmark to evaluate Deep RL navigation policies (PPO, SAC, TD3)
+                        under realistic perception and localization noise.
+                    </p>
+                </div>
+            </div>
+            <div class="entry">
+                <div class="when">Jan – Dec 2024</div>
+                <div class="what">
+                    <span class="org-mark org-mark--text" aria-hidden="true" title="North South University">NSU</span>
+                    <h3>Undergraduate Research Student</h3>
+                    <div class="org">North South University &middot; Supervisor: Dr. Mahdy Rahman Chowdhury</div>
+                    <p>
+                        Studied melanoma segmentation from pseudo-annotations under limited labels
+                        (weakly-supervised computer vision).
+                    </p>
+                </div>
+            </div>
+
+            <h3 class="op-subheading">Leadership &amp; engineering</h3>
+            <div class="entry">
+                <div class="when">Jul 2026 – Present</div>
+                <div class="what">
+                    <span class="org-mark org-mark--text" aria-hidden="true" title="Intelis Solution">IS</span>
+                    <h3>Embedded Engineer (Part-time)</h3>
+                    <div class="org">Intelis Solution Ltd.</div>
+                    <p>STM32-based autonomous drone platforms for maritime monitoring, robust firmware, hardened telemetry, weather-resistant sensing.</p>
+                </div>
+            </div>
+            <div class="entry">
+                <div class="when">Jun 2025 – Aug 2025</div>
+                <div class="what">
+                    <span class="org-mark org-mark--text" aria-hidden="true" title="Karthikesh Robotics">KR</span>
+                    <h3>ROS Development Intern</h3>
+                    <div class="org">Karthikesh Robotics Pvt. Ltd., Chennai (Remote)</div>
+                    <p>Developed autonomous robots for industrial and educational use with ROS2 navigation and perception stacks.</p>
+                </div>
+            </div>
+            <div class="entry">
+                <div class="when">2025 – 2026</div>
+                <div class="what">
+                    <span class="org-mark"><img src="assets/images/logos/dhaka.png" alt="University of Dhaka logo" loading="lazy"></span>
+                    <h3>Project Lead: Mohakashchari Rover Team</h3>
+                    <div class="org">Dhaka University</div>
+                    <p>Proposed the concept at IEEE SB DU and led design, frame integration, and fundraising for a competition-ready rover platform.</p>
+                </div>
+            </div>
+            <div class="entry">
+                <div class="when">2023 – 2026</div>
+                <div class="what">
+                    <span class="org-mark org-mark--text" aria-hidden="true" title="IEEE RAS">RAS</span>
+                    <h3>Chair, IEEE Robotics &amp; Automation Society</h3>
+                    <div class="org">University of Dhaka (Chair 2025–2026; Student Activity Secretary 2023–2024)</div>
+                    <p>Led chapter activities, events, and research collaborations promoting robotics and automation among students.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="op-card" id="projects">
+            <h2 class="op-heading">Projects</h2>
+            <p class="op-lead">Research systems and simulation studies in robot learning, navigation, and control. Most include open code on <a href="https://github.com/promit7473" target="_blank" rel="noopener">GitHub</a>.</p>
+            <div class="card-grid card-grid-3">
+                <article class="card" data-category="nav control" data-reveal>
+                                <div class="card-media"><img src="assets/gifs/albatross_maritime.gif" alt="ALBATROSS demo" loading="lazy"></div>
+                                <div class="card-body">
+                                    <h3>ALBATROSS: Autonomous Maritime Patrol UAV</h3>
+                                    <p>A software-in-the-loop autonomous maritime-patrol drone for Chattogram port. PX4 SITL and Gazebo render the flight over real satellite terrain while a ROS 2 planner builds exclusion-aware waypoints with an A* search that keeps the aircraft out of every no-fly zone, even when a target is dropped inside one. A browser ground station adds a live 2D and 3D map, a multi-waypoint mission editor with per-waypoint height, and a real-time chase-camera feed rendered from the simulator.</p>
+                                    <div class="tags"><span class="tag">PX4</span><span class="tag">Gazebo</span><span class="tag">ROS2</span><span class="tag">MAVLink</span><span class="tag">Path planning</span><span class="tag">Web GCS</span></div>
+                                    <div class="card-foot"><span></span><a href="https://github.com/promit7473/ALBATROSS" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
+                                </div>
+                            </article>
+                <article class="card" data-category="control" data-reveal>
+                                <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/stm32_flight_controller.mp4" type="video/mp4"></video></div>
+                                <div class="card-body">
+                                    <h3>STM32 Quadcopter Flight Controller</h3>
+                                    <p>A bare-metal flight controller on an STM32F103, closing six control loops at 250 Hz with no RTOS and no flight stack. Gyro, accelerometer, magnetometer, barometer and GPS are fused by a complementary filter into an attitude and position estimate, feeding a rate-PID cascade and motor mixer. Built in 2023 and flown, re-tuned and upgraded across my undergraduate years.</p>
+                                    <div class="tags"><span class="tag">STM32</span><span class="tag">Bare metal</span><span class="tag">Sensor fusion</span><span class="tag">PID</span><span class="tag">Embedded C</span></div>
+                                    <div class="card-foot"><span></span><a href="https://github.com/promit7473/stm32_flight_controller" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
+                                </div>
+                            </article>
+                <article class="card" data-category="manipulation control" data-reveal>
+                                <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/iiwa_kinematics.mp4" type="video/mp4"></video></div>
+                                <div class="card-body">
+                                    <h3>Manipulator Kinematics and Dynamics from Scratch</h3>
+                                    <p>From-scratch kinematics and dynamics in NumPy for two arms, a 6-DOF UR5e and a 7-DOF KUKA iiwa, validated against official URDFs to 1.5e-7. Caught a sign error in the UR5e DH table that left the model 1.998 m off. Numerical IK with damped least squares, Cartesian paths via quintic blending and quaternion slerp. No MoveIt, KDL, or Pinocchio.</p>
+                                    <div class="tags"><span class="tag">ROS2</span><span class="tag">Kinematics</span><span class="tag">Numerical IK</span><span class="tag">Redundancy</span><span class="tag">Dynamics</span><span class="tag">PyBullet</span></div>
+                                    <div class="card-foot"><span></span><a href="https://github.com/promit7473/manipulator_math2sim" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
+                                </div>
+                            </article>
+                <article class="card" data-category="rl" data-reveal>
+                                <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/vizdoom_health_gathering.mp4" type="video/mp4"></video></div>
+                                <div class="card-body">
+                                    <h3>ViZDoom Health Gathering: Vision-Based RL</h3>
+                                    <p>An APPO agent trained with Sample-Factory to survive in a first-person 3D environment, learning to navigate and collect health packs from raw pixel input. Achieved 13.95 mean reward on Health Gathering Supreme.</p>
+                                    <div class="tags"><span class="tag">APPO</span><span class="tag">ViZDoom</span><span class="tag">Sample-Factory</span><span class="tag">Vision RL</span></div>
+                                    <div class="card-foot"><span></span><a href="https://huggingface.co/mhpromit7473/rl_course_vizdoom_health_gathering_supreme" target="_blank" rel="noopener"><i class="fa-brands fa-hugging-face"></i> Hugging Face</a></div>
+                                </div>
+                            </article>
+                <article class="card" data-category="rl nav" data-reveal>
+                                <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/warehouse_benchmark.mp4" type="video/mp4"></video></div>
+                                <div class="card-body">
+                                    <h3>WarehouseBenchmark</h3>
+                                    <p>A 31.8 × 54 m digital-twin warehouse benchmarking PPO, SAC, and TD3 for autonomous navigation on a Clearpath Jackal with realistic LiDAR perception and localization noise. Curriculum learning and domain randomization close the sim-to-real gap.</p>
+                                    <div class="tags"><span class="tag">Deep RL</span><span class="tag">Isaac Lab</span><span class="tag">ROS2</span><span class="tag">PPO/SAC/TD3</span></div>
+                                    <div class="card-foot"><span></span><a href="https://github.com/promit7473/WarehouseBenchmark" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
+                                </div>
+                            </article>
+                <article class="card" data-category="manipulation control" data-reveal>
+                                <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/iiwa_planning.mp4" type="video/mp4"></video></div>
+                                <div class="card-body">
+                                    <h3>RRT* Motion Planning in 7-DOF Configuration Space</h3>
+                                    <p>Asymptotically optimal RRT* for a redundant KUKA iiwa, written from first principles in NumPy. The arm carries a mug past a non-convex mesh obstacle, searching the full 7-D joint space with the payload checked as moving geometry, not just the arm. Converges to within 0.16% of the analytic optimum.</p>
+                                    <div class="tags"><span class="tag">RRT*</span><span class="tag">Motion Planning</span><span class="tag">Redundancy</span><span class="tag">PyBullet</span><span class="tag">7-DOF</span></div>
+                                    <div class="card-foot"><span></span><a href="https://github.com/promit7473/manipulator_motion_planning" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
+                                </div>
+                            </article>
+            </div>
+            <details class="op-more">
+                <summary>Show all 16 projects</summary>
+                <div class="card-grid card-grid-3">
+                    <article class="card" data-category="control" data-reveal>
+                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/intelis_drone_sim.mp4" type="video/mp4"></video></div>
+                                    <div class="card-body">
+                                        <h3>Hexacopter Power and Endurance Model</h3>
+                                        <p>A power and endurance model for a Tarot 680 hexacopter, published as a calculator you can fly in the browser. Momentum theory with Glauert inflow splits the battery-side draw into induced, profile, parasite and avionics terms, so the forward-flight power dip falls out of the physics rather than a curve fit. Anchored to a measured 3.25 A per motor at hover, and it pulls live wind and temperature to recompute range along a chosen track.</p>
+                                        <div class="tags"><span class="tag">Aerodynamics</span><span class="tag">Momentum theory</span><span class="tag">Energy budget</span><span class="tag">Live demo</span><span class="tag">JavaScript</span></div>
+                                        <div class="card-foot"><span></span><a href="https://promit7473.github.io/intelis_drone_sim/" target="_blank" rel="noopener">Live demo →</a><a href="https://github.com/promit7473/intelis_drone_sim" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
+                                    </div>
+                                </article>
+                    <article class="card" data-category="rl" data-reveal>
+                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/lunar_lander.mp4" type="video/mp4"></video></div>
+                                    <div class="card-body">
+                                        <h3>Lunar Lander: Deep RL</h3>
+                                        <p>A PPO agent learning soft-landing control, trained with Stable-Baselines3. The reward curve traces convergence from random exploration to precise, fuel-efficient landings.</p>
+                                        <div class="tags"><span class="tag">PPO</span><span class="tag">Gymnasium</span><span class="tag">SB3</span><span class="tag">PyTorch</span></div>
+                                        <div class="card-foot"><span></span><a href="https://huggingface.co/mhpromit7473/ppo-LunarLander-v2" target="_blank" rel="noopener"><i class="fa-brands fa-hugging-face"></i> Hugging Face</a></div>
+                                    </div>
+                                </article>
+                    <article class="card" data-category="rl" data-reveal>
+                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/space_invaders_dqn.mp4" type="video/mp4"></video></div>
+                                    <div class="card-body">
+                                        <h3>DQN Space Invaders</h3>
+                                        <p>A DQN agent trained with Stable-Baselines3 and the RL Zoo on Space Invaders (NoFrameskip-v4), achieving 527.50 ± 97.42 mean reward. Uses a CNN policy with experience replay and target network updates.</p>
+                                        <div class="tags"><span class="tag">DQN</span><span class="tag">SB3</span><span class="tag">Atari</span><span class="tag">Deep RL</span></div>
+                                        <div class="card-foot"><span></span><a href="https://huggingface.co/mhpromit7473/dqn-SpaceInvadersNoFrameskip-v4" target="_blank" rel="noopener"><i class="fa-brands fa-hugging-face"></i> Hugging Face</a></div>
+                                    </div>
+                                </article>
+                    <article class="card" data-category="swarm" data-reveal>
+                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/swarm_robotics.mp4" type="video/mp4"></video></div>
+                                    <div class="card-body">
+                                        <h3>Reynolds Swarm</h3>
+                                        <p>A vectorised Python flocking simulation implementing Craig Reynolds' boid model with five steering rules — separation, alignment, cohesion, obstacle avoidance, and boundary — plus measured order parameters (polarization, milling, nearest-neighbour distance). Boids are coloured by heading so the order parameter is visible: a disordered flock is a rainbow, an aligned one collapses to a single hue. 94 tests, zero obstacle penetrations.</p>
+                                        <div class="tags"><span class="tag">Swarm</span><span class="tag">Multi-agent</span><span class="tag">Flocking</span><span class="tag">NumPy</span></div>
+                                        <div class="card-foot"><span></span><a href="https://github.com/promit7473/reynolds-swarm" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
+                                    </div>
+                                </article>
+                    <article class="card" data-category="rl locomotion" data-reveal>
+                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/anymal_gait.mp4" type="video/mp4"></video></div>
+                                    <div class="card-body">
+                                        <h3>ANYmal-D Quadruped Locomotion</h3>
+                                        <p>A PPO-trained locomotion policy for the ANYmal-D legged robot in NVIDIA Isaac Lab. A 12-DOF trot gait learned from scratch, traversing flat and rough terrain.</p>
+                                        <div class="tags"><span class="tag">PPO</span><span class="tag">Isaac Lab</span><span class="tag">Legged</span><span class="tag">RSL-RL</span></div>
+                                        <div class="card-foot"><span></span><span class="wip">Work in progress</span></div>
+                                    </div>
+                                </article>
+                    <article class="card" data-category="nav slam" data-reveal>
+                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/lidar_slam.mp4" type="video/mp4"></video></div>
+                                    <div class="card-body">
+                                        <h3>Autonomous Navigation Stack</h3>
+                                        <p>SLAM mapping, AMCL localization, and hybrid A*/DWA planning for dynamic obstacle avoidance, deployed on a real differential-drive robot. Real-time 2D occupancy mapping while exploring an unknown environment.</p>
+                                        <div class="tags"><span class="tag">ROS2</span><span class="tag">Nav2</span><span class="tag">SLAM</span><span class="tag">AMCL</span></div>
+                                        <div class="card-foot"><span></span><span class="wip">Work in progress</span></div>
+                                    </div>
+                                </article>
+                    <article class="card" data-category="slam nav" data-reveal>
+                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/multi_robot_slam.mp4" type="video/mp4"></video></div>
+                                    <div class="card-body">
+                                        <h3>Multi-Robot Collaborative SLAM</h3>
+                                        <p>A two-robot team performing collaborative map merging in ROS2. Each robot builds a local occupancy grid; a merge node fuses them into a unified global map via pose-graph optimization and grid alignment.</p>
+                                        <div class="tags"><span class="tag">ROS2</span><span class="tag">SLAM</span><span class="tag">Map merging</span><span class="tag">Gazebo</span></div>
+                                        <div class="card-foot"><span></span><span class="wip">Work in progress</span></div>
+                                    </div>
+                                </article>
+                    <article class="card" data-category="control" data-reveal>
+                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/pid_trajectory.mp4" type="video/mp4"></video></div>
+                                    <div class="card-body">
+                                        <h3>Custom Quadcopter Flight Controller</h3>
+                                        <p>A from-scratch STM32 flight controller with cascaded PID attitude and rate loops and IMU sensor fusion, achieving stable autonomous flight. Low-level firmware handles motor mixing, failsafes, and real-time telemetry.</p>
+                                        <div class="tags"><span class="tag">STM32</span><span class="tag">Embedded C</span><span class="tag">PID</span><span class="tag">Control</span></div>
+                                        <div class="card-foot"><span></span><span class="wip">Work in progress</span></div>
+                                    </div>
+                                </article>
+                    <article class="card" data-category="nav" data-reveal>
+                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/path_planning.mp4" type="video/mp4"></video></div>
+                                    <div class="card-body">
+                                        <h3>A* Path Planning</h3>
+                                        <p>Heuristic optimal path planning on grid maps with diagonal movement, visualizing the search frontier, shortest-path extraction, and robot traversal in real time.</p>
+                                        <div class="tags"><span class="tag">A*</span><span class="tag">Planning</span><span class="tag">Python</span></div>
+                                        <div class="card-foot"><span></span><span class="wip">Work in progress</span></div>
+                                    </div>
+                                </article>
+                    <article class="card" data-category="nav" data-reveal>
+                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/rrt_star.mp4" type="video/mp4"></video></div>
+                                    <div class="card-body">
+                                        <h3>RRT* vs A*: Optimal Planning</h3>
+                                        <p>A side-by-side comparison of RRT* (asymptotically optimal sampling-based planning) against A* on identical maps, showing path-cost convergence and rewiring as the tree grows.</p>
+                                        <div class="tags"><span class="tag">RRT*</span><span class="tag">A*</span><span class="tag">Python</span></div>
+                                        <div class="card-foot"><span></span><span class="wip">Work in progress</span></div>
+                                    </div>
+                                </article>
+                </div>
             </details>
         </section>
 
-        <!-- Selected projects -->
-        <section class="section" id="projects">
-            <h2 class="section-title">Selected projects</h2>
-            <div class="card-grid">
-                <article class="card" data-reveal>
-                    <div class="card-media">
-                        <video autoplay loop muted playsinline preload="metadata">
-                            <source src="assets/gifs/stm32_flight_controller.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="card-body">
-                        <h3>STM32 Quadcopter Flight Controller</h3>
-                        <p>A bare-metal flight controller on an STM32F103, closing six control loops at 250 Hz with no RTOS and no flight stack. Five sensors fused into an attitude and position estimate, feeding a rate-PID cascade. Built in 2023 and flown and upgraded across my undergraduate years.</p>
-                        <div class="card-foot">
-                            <span class="tag-metric">STM32 · Bare metal · Sensor fusion</span>
-                            <a href="projects.html">Details →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="card" data-reveal>
-                    <div class="card-media">
-                        <video autoplay loop muted playsinline preload="metadata">
-                            <source src="assets/gifs/iiwa_kinematics.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="card-body">
-                        <h3>Manipulator Kinematics and Dynamics from Scratch</h3>
-                        <p>A full kinematics and dynamics stack written from first principles in NumPy, validated against official URDFs for both a UR5e and a 7-DOF KUKA iiwa. Cross-checking exposed a DH sign error worth 1.998 m; corrected, model and URDF agree to 1.5e-7.</p>
-                        <div class="card-foot">
-                            <span class="tag-metric">ROS2 · Numerical IK · PyBullet</span>
-                            <a href="projects.html">Details →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="card" data-reveal>
-                    <div class="card-media">
-                        <img src="assets/gifs/albatross_maritime.gif" alt="ALBATROSS demo" loading="lazy">
-                    </div>
-                    <div class="card-body">
-                        <h3>ALBATROSS: Autonomous Maritime Patrol UAV</h3>
-                        <p>A software-in-the-loop maritime-patrol drone over Chattogram port: PX4 SITL and Gazebo render the flight while a ROS 2 planner routes exclusion-aware waypoints that never enter a no-fly zone, driven from a browser ground station with a live chase-camera feed.</p>
-                        <div class="card-foot">
-                            <span class="tag-metric">PX4 · Gazebo · ROS2 · Web GCS</span>
-                            <a href="projects.html">Details →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="card" data-reveal>
-                    <div class="card-media">
-                        <video autoplay loop muted playsinline preload="metadata">
-                            <source src="assets/gifs/vizdoom_health_gathering.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="card-body">
-                        <h3>ViZDoom Health Gathering: Vision-Based RL</h3>
-                        <p>An APPO agent trained with Sample-Factory to survive in a first-person 3D environment, learning to navigate and collect health packs from raw pixel input.</p>
-                        <div class="card-foot">
-                            <span class="tag-metric">APPO · ViZDoom · Sample-Factory</span>
-                            <a href="projects.html">Details →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="card" data-reveal>
-                    <div class="card-media">
-                        <video autoplay loop muted playsinline preload="metadata">
-                            <source src="assets/gifs/warehouse_benchmark.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="card-body">
-                        <h3>WarehouseBenchmark</h3>
-                        <p>A 31.8 × 54 m digital-twin warehouse benchmarking PPO, SAC, and TD3 for autonomous navigation on a Clearpath Jackal under realistic LiDAR and localization noise.</p>
-                        <div class="card-foot">
-                            <span class="tag-metric">Deep RL · Isaac Lab · ROS2</span>
-                            <a href="projects.html">Details →</a>
-                        </div>
-                    </div>
-                </article>
-                <article class="card" data-reveal>
-                    <div class="card-media">
-                        <video autoplay loop muted playsinline preload="metadata">
-                            <source src="assets/gifs/swarm_robotics.mp4" type="video/mp4">
-                        </video>
-                    </div>
-                    <div class="card-body">
-                        <h3>Reynolds Swarm</h3>
-                        <p>A vectorised Python flocking simulation with five steering rules, measured order parameters, and obstacle avoidance. Boids coloured by heading show alignment as colour convergence — a rainbow collapses to a single hue.</p>
-                        <div class="card-foot">
-                            <span class="tag-metric">Swarm · Flocking · NumPy</span>
-                            <a href="projects.html">Details →</a>
-                        </div>
-                    </div>
-                </article>
+        <section class="op-card" id="skills">
+            <h2 class="op-heading">Skills &amp; awards</h2>
+            <div class="skills-grid">
+                <div class="skill-col">
+                    <h3>Reinforcement &amp; robot learning</h3>
+                    <ul>
+                        <li>PyTorch, NVIDIA Isaac Lab</li>
+                        <li>PPO · SAC · TD3</li>
+                        <li>Reward shaping, domain randomization</li>
+                        <li>Curriculum learning, Sim2Real</li>
+                    </ul>
+                </div>
+                <div class="skill-col">
+                    <h3>Robotics &amp; simulation</h3>
+                    <ul>
+                        <li>ROS2, Gazebo</li>
+                        <li>Nav2, MoveIt</li>
+                        <li>SLAM, OpenCV</li>
+                    </ul>
+                </div>
+                <div class="skill-col">
+                    <h3>Programming &amp; systems</h3>
+                    <ul>
+                        <li>Python, C / C++ (learning CUDA)</li>
+                        <li>Bash, Git</li>
+                        <li>Linux, Ubuntu, Arch, Kali</li>
+                    </ul>
+                </div>
+                <div class="skill-col">
+                    <h3>Hardware &amp; CAD</h3>
+                    <ul>
+                        <li>STM32, Raspberry Pi</li>
+                        <li>Fusion 360, ANSYS</li>
+                        <li>PCB design</li>
+                    </ul>
+                </div>
+                <div class="skill-col">
+                    <h3>Awards</h3>
+                    <ul>
+                        <li>8th place, DU AI Challenge (2025)</li>
+                        <li>4th, BD Astronomy &amp; Astrophysics Olympiad (2021)</li>
+                        <li>Rank 62, HSC 2021 (Sylhet Board)</li>
+                    </ul>
+                </div>
+                <div class="skill-col">
+                    <h3>Selected coursework</h3>
+                    <ul>
+                        <li>Artificial Intelligence; Intelligent Systems &amp; Robotics</li>
+                        <li>Advanced Robotics; Control Systems Design</li>
+                        <li>Robot Vision &amp; Image Processing; DSP</li>
+                        <li>Linear Algebra; Probability &amp; Statistics</li>
+                    </ul>
+                </div>
             </div>
-            <p style="margin-top:22px"><a href="projects.html">See all projects →</a></p>
+
         </section>
 
-        </div><!-- /home-main -->
-      </div><!-- /home-shell -->
+        <section class="op-card" id="notes">
+            <h2 class="op-heading">Notes</h2>
+            <p class="op-lead">Technical write-ups on robot learning, ROS2, reinforcement learning, and perception.</p>
+            <div class="post-list">
+
+
+                <article class="post-item" data-category="tutorials" data-reveal>
+                    <div class="pdate">Jan 2025</div>
+                    <div>
+                        <h3><a href="blog/safe-human-robot-interaction.html">Building Safe Human–Robot Interaction Systems</a></h3>
+                        <p>Safety systems for collaborative robots using depth sensors and predictive collision avoidance.</p>
+                        <div class="tags"><span class="tag">HRI</span><span class="tag">Safety</span><span class="tag">ROS2</span></div>
+                    </div>
+                </article>
+
+                <article class="post-item" data-category="rl" data-reveal>
+                    <div class="pdate">Dec 2024</div>
+                    <div>
+                        <h3><a href="blog/slam-reinforcement-learning.html">Combining SLAM with Reinforcement Learning</a></h3>
+                        <p>Approaches to integrating SLAM with RL for more capable navigation and mapping.</p>
+                        <div class="tags"><span class="tag">SLAM</span><span class="tag">RL</span><span class="tag">Navigation</span></div>
+                    </div>
+                </article>
+
+                <article class="post-item" data-category="tutorials" data-reveal>
+                    <div class="pdate">Oct 2024</div>
+                    <div>
+                        <h3><a href="blog/isaac-sim-getting-started.html">Getting Started with Isaac Sim for Robotics</a></h3>
+                        <p>A step-by-step setup of NVIDIA Isaac Sim and a first robotic simulation environment.</p>
+                        <div class="tags"><span class="tag">Isaac Sim</span><span class="tag">Simulation</span><span class="tag">Tutorial</span></div>
+                    </div>
+                </article>
+
+                <article class="post-item" data-category="cv" data-reveal>
+                    <div class="pdate">Aug 2024</div>
+                    <div>
+                        <h3><a href="blog/yolo-object-detection-robotics.html">Real-time Object Detection for Robotics</a></h3>
+                        <p>Implementing YOLO-based detection for robotic applications with OpenCV and deep learning.</p>
+                        <div class="tags"><span class="tag">YOLO</span><span class="tag">OpenCV</span><span class="tag">Python</span></div>
+                    </div>
+                </article>
+
+                <article class="post-item" data-category="ros" data-reveal>
+                    <div class="pdate">Jun 2024</div>
+                    <div>
+                        <h3><a href="blog/ros2-navigation-guide.html">Mastering ROS2 Navigation: From Theory to Practice</a></h3>
+                        <p>A guide to autonomous navigation with the ROS2 Nav2 stack, mapping, localization, planning.</p>
+                        <div class="tags"><span class="tag">ROS2</span><span class="tag">Nav2</span><span class="tag">SLAM</span></div>
+                    </div>
+                </article>
+
+                <article class="post-item" data-category="rl" data-reveal>
+                    <div class="pdate">Mar 2024</div>
+                    <div>
+                        <h3><a href="blog/deep-rl-ros2-guide.html">Deep Reinforcement Learning in ROS2: A Complete Guide</a></h3>
+                        <p>Integrating deep RL algorithms with ROS2 for intelligent robotic systems, concepts to implementation.</p>
+                        <div class="tags"><span class="tag">ROS2</span><span class="tag">Deep RL</span><span class="tag">PyTorch</span></div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section class="op-card" id="reading">
+            <h2 class="op-heading">Reading</h2>
+            <p class="op-lead">Textbooks and references that have shaped how I think about robotics, learning, and control.</p>
+            <div class="book-grid">
+
+
+                <div class="book" data-category="ai" data-reveal>
+                    <img class="book-cover" src="assets/images/books/deep-learning.jpg" alt="Deep Learning">
+                    <h3>Deep Learning</h3>
+                    <div class="author">Goodfellow, Bengio &amp; Courville</div>
+                </div>
+
+                <div class="book" data-category="ml" data-reveal>
+                    <img class="book-cover" src="assets/images/books/reinforcement-learning-an-introduction.jpg" alt="Reinforcement Learning: An Introduction">
+                    <h3>Reinforcement Learning</h3>
+                    <div class="author">Sutton &amp; Barto</div>
+                </div>
+
+                <div class="book" data-category="robotics" data-reveal>
+                    <img class="book-cover" src="assets/images/books/probabilistic-robotics.jpg" alt="Probabilistic Robotics">
+                    <h3>Probabilistic Robotics</h3>
+                    <div class="author">Thrun, Burgard &amp; Fox</div>
+                </div>
+
+                <div class="book" data-category="ai" data-reveal>
+                    <img class="book-cover" src="assets/images/books/artificial-intelligence-a-modern-approach.jpg" alt="Artificial Intelligence: A Modern Approach">
+                    <h3>AI: A Modern Approach</h3>
+                    <div class="author">Russell &amp; Norvig</div>
+                </div>
+
+                <div class="book" data-category="robotics" data-reveal>
+                    <img class="book-cover" src="assets/images/books/modern-robotics.jpg" alt="Modern Robotics">
+                    <h3>Modern Robotics</h3>
+                    <div class="author">Lynch &amp; Park</div>
+                </div>
+
+                <div class="book" data-category="ml" data-reveal>
+                    <img class="book-cover" src="assets/images/books/pattern-recognition-and-machine-learning.jpg" alt="Pattern Recognition and Machine Learning">
+                    <h3>Pattern Recognition &amp; ML</h3>
+                    <div class="author">Christopher Bishop</div>
+                </div>
+
+                <div class="book" data-category="robotics" data-reveal>
+                    <img class="book-cover" src="assets/images/books/introduction-to-autonomous-mobile-robots.jpg" alt="Introduction to Autonomous Mobile Robots">
+                    <h3>Autonomous Mobile Robots</h3>
+                    <div class="author">Siegwart, Nourbakhsh &amp; Scaramuzza</div>
+                </div>
+
+                <div class="book" data-category="control" data-reveal>
+                    <img class="book-cover" src="assets/images/books/programming-robots-with-ros.jpg" alt="Programming Robots with ROS">
+                    <h3>Programming Robots with ROS</h3>
+                    <div class="author">Quigley, Gerkey &amp; Smart</div>
+                </div>
+
+                <div class="book" data-category="robotics" data-reveal>
+                    <img class="book-cover" src="assets/images/books/ros-robot-programming.jpg" alt="ROS Robot Programming">
+                    <h3>ROS Robot Programming</h3>
+                    <div class="author">YoonSeok Pyo et al. (ROBOTIS)</div>
+                </div>
+
+                <div class="book" data-category="ml" data-reveal>
+                    <img class="book-cover" src="assets/images/books/grokking-deep-reinforcement-learning.jpg" alt="Grokking Deep Reinforcement Learning">
+                    <h3>Grokking Deep RL</h3>
+                    <div class="author">Miguel Morales</div>
+                </div>
+
+                <div class="book" data-category="control" data-reveal>
+                    <img class="book-cover" src="assets/images/books/a-concise-introduction-to-robot-programming-with.jpg" alt="A Concise Introduction to Robot Programming with ROS2">
+                    <h3>Robot Programming with ROS2</h3>
+                    <div class="author">Francisco Martín Rico</div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="op-card" id="contact">
+            <h2 class="op-heading">Contact</h2>
+            <p class="op-lead">I am always glad to hear from prospective advisors, collaborators, and students.</p>
+            <div class="contact-grid">
+
+
+                <!-- Direct channels -->
+                <div>
+                    <h2 class="section-title">Reach me</h2>
+
+                    <div class="contact-item">
+                        <div class="ic"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <div class="label">Email</div>
+                            <div class="val"><a href="mailto:merajhossainpromit@gmail.com">merajhossainpromit@gmail.com</a></div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="ic"><i class="fas fa-file-lines"></i></div>
+                        <div>
+                            <div class="label">Curriculum Vitae</div>
+                            <div class="val"><a href="cv/Meraj_Hossain_Promit_CV.pdf" target="_blank" rel="noopener">Meraj_Hossain_Promit_CV.pdf</a></div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="ic"><i class="fab fa-github"></i></div>
+                        <div>
+                            <div class="label">GitHub</div>
+                            <div class="val"><a href="https://github.com/promit7473" target="_blank" rel="noopener">github.com/promit7473</a></div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="ic"><i class="fab fa-linkedin"></i></div>
+                        <div>
+                            <div class="label">LinkedIn</div>
+                            <div class="val"><a href="https://linkedin.com/in/mhpromit7473" target="_blank" rel="noopener">linkedin.com/in/mhpromit7473</a></div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="ic"><i class="fas fa-location-dot"></i></div>
+                        <div>
+                            <div class="label">Location</div>
+                            <div class="val muted">Dhaka, Bangladesh, open to relocation</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Message -->
+                <div>
+                    <h2 class="section-title">Send a message</h2>
+                    <form id="contact-form">
+                        <div class="field">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Your name">
+                        </div>
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="you@university.edu">
+                        </div>
+                        <div class="field">
+                            <label for="subject">Subject</label>
+                            <select id="subject" name="subject" required>
+                                <option value="">Select a topic</option>
+                                <option value="PhD / MS / Research Assistant">PhD, MS, or Research Assistant</option>
+                                <option value="Research collaboration">Research collaboration</option>
+                                <option value="Question about my work">Question about my work</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="6" required placeholder="A few lines about what you'd like to discuss…"></textarea>
+                        </div>
+                        <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Send</button>
+                        <div id="form-message" class="small muted" style="margin-top:12px"></div>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
     </main>
 
     <div id="footer-placeholder"></div>
     <script src="components.js"></script>
     <script src="script.js"></script>
     <script>
-    // Highlight the "On this page" link for the section in view
-    (function () {
-        var links = document.querySelectorAll('.rail-toc a');
+    // Highlight the nav link for the section in view
+    document.addEventListener('DOMContentLoaded', function () {
+        var links = document.querySelectorAll('.nav-links a[href^="#"], #mobile-menu a[href^="#"]');
         if (!links.length || !('IntersectionObserver' in window)) return;
-        var byId = {};
-        links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
                 if (!e.isIntersecting) return;
-                links.forEach(function (a) { a.classList.remove('active'); });
-                if (byId[e.target.id]) byId[e.target.id].classList.add('active');
+                links.forEach(function (a) {
+                    a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id);
+                });
             });
-        }, { rootMargin: '-30% 0px -60% 0px' });
-        Object.keys(byId).forEach(function (id) {
-            var el = document.getElementById(id);
-            if (el) io.observe(el);
+        }, { rootMargin: '-35% 0px -60% 0px' });
+        document.querySelectorAll('main > section[id]').forEach(function (s) { io.observe(s); });
+    });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const form = document.getElementById('contact-form');
+            const msg  = document.getElementById('form-message');
+            if (!form) return;
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value.trim();
+                const body = 'From: ' + name + ' (' + email + ')\n\n' + message;
+                const mailto = 'mailto:merajhossainpromit@gmail.com'
+                    + '?subject=' + encodeURIComponent(subject + ', ' + name)
+                    + '&body=' + encodeURIComponent(body);
+                window.location.href = mailto;
+                msg.textContent = "Opening your email client… if nothing happens, email merajhossainpromit@gmail.com directly.";
+            });
         });
-    })();
+    
     </script>
 </body>
 </html>

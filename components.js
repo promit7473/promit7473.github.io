@@ -29,20 +29,24 @@
         const sub = /\/blog\//.test(window.location.pathname) ? '../' : '';
 
         const links = [
-            ['index.html',    'Home',     'home'],
-            ['about.html',    'About',    'about'],
-            ['projects.html', 'Projects', 'projects'],
-            ['blog.html',     'Notes',    'blog'],
-            ['books.html',    'Reading',  'books'],
-            ['contact.html',  'Contact',  'contact'],
+            ['index.html#about',        'About',        'about'],
+            ['index.html#publications', 'Publications', 'publications'],
+            ['index.html#news',         'News',         'news'],
+            ['index.html#experience',   'Experience',   'experience'],
+            ['index.html#projects',     'Projects',     'projects'],
+            ['index.html#notes',        'Notes',        'blog'],
+            ['index.html#contact',      'Contact',      'contact'],
         ];
 
+        // On the home page, jump within the page; elsewhere, go to the home page section.
+        const resolve = (href) => active === 'home' ? href.replace('index.html', '') : sub + href;
+
         const desktop = links
-            .map(([href, label, key]) => navLink(sub + href, label, active, key))
+            .map(([href, label, key]) => navLink(resolve(href), label, active, key))
             .join('\n                ');
 
         const mobile = links
-            .map(([href, label, key]) => navLink(sub + href, label, active, key))
+            .map(([href, label, key]) => navLink(resolve(href), label, active, key))
             .join('\n            ');
 
         const nav = `

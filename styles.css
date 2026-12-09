@@ -1018,3 +1018,118 @@ footer {
 .muted { color: var(--text-muted); }
 .small { font-size: 0.88rem; }
 .mt-0 { margin-top: 0; }
+
+/* =========================================================
+   One-page layout (index.html): white cards on a grey page
+   ========================================================= */
+body.onepage { background: #f1f1ef; }
+:root[data-theme="dark"] body.onepage { background: #0b0d10; }
+body.onepage main { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+
+.op-wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px clamp(14px, 3vw, 28px) 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.op-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    padding: clamp(22px, 3.4vw, 38px);
+    scroll-margin-top: 76px;
+}
+.op-heading {
+    font-family: var(--font-sans);
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 18px;
+    color: var(--text);
+}
+.op-subheading {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin: 26px 0 4px;
+}
+.op-subheading:first-of-type { margin-top: 0; }
+.op-lead { color: var(--text-muted); margin-bottom: 20px; max-width: 70ch; }
+
+/* Intro card: bio left, profile right */
+.op-intro { display: grid; grid-template-columns: 1fr 280px; gap: clamp(24px, 4vw, 48px); align-items: start; }
+.op-intro .prose { max-width: none; }
+.op-intro .prose p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; font-size: 1.02rem; }
+.op-intro .status-line { margin: 0 0 16px; }
+.op-profile { text-align: center; }
+.op-photo {
+    width: 200px; height: 200px; object-fit: cover;
+    border-radius: 14px; border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 14px;
+}
+.op-name { font-family: var(--font-sans); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+.op-role { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); margin-bottom: 8px; }
+.op-affil { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 8px; }
+.op-email { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; word-break: break-all; }
+.op-email i { color: var(--text-faint); margin-right: 4px; }
+.op-cta { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.op-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 9px 14px; border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    font-size: 0.88rem; font-weight: 600;
+    color: var(--text); background: var(--surface);
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.op-btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.op-btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.op-btn--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
+:root[data-theme="dark"] .op-btn--primary, :root[data-theme="dark"] .op-btn--primary:hover { color: #0f1216; }
+.op-links { font-size: 0.88rem; color: var(--text-faint); }
+.op-links a { font-weight: 600; }
+
+/* Logo strip card */
+.op-logos { padding-top: 18px; padding-bottom: 18px; }
+.op-logos .affils { justify-content: center; margin-top: 0; gap: 18px; }
+.op-logos .affils-label { display: none; }
+
+/* Publications: big media like robotics lab pages */
+body.onepage .pub { grid-template-columns: minmax(0, 40%) 1fr; gap: 28px; padding: 26px 0; }
+body.onepage .pub:first-child { padding-top: 4px; }
+body.onepage .pub-thumb { width: 100%; }
+body.onepage .pub-title { font-size: 1.15rem; }
+body.onepage .pub-links a { border-radius: 999px; padding: 3px 11px; }
+body.onepage .pub-links a i { margin-right: 3px; }
+
+/* Experience entries inside a card: no outer section rules */
+body.onepage .entry:last-of-type { border-bottom: none; }
+
+/* "Show all" toggles */
+.op-more { margin-top: 18px; }
+.op-more > summary {
+    cursor: pointer; list-style: none;
+    font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent);
+    padding: 8px 0;
+}
+.op-more > summary::-webkit-details-marker { display: none; }
+.op-more > summary::before { content: "+ "; }
+.op-more[open] > summary::before { content: "− "; }
+.op-more[open] > summary { margin-bottom: 14px; }
+
+/* Contact inner headings */
+body.onepage .contact-grid .section-title { margin-bottom: 14px; }
+
+@media (max-width: 820px) {
+    .op-intro { grid-template-columns: 1fr; }
+    .op-profile { order: -1; }
+    .op-intro .prose p { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+    body.onepage .pub { grid-template-columns: 1fr; gap: 14px; }
+    body.onepage .pub-thumb { max-width: 420px; }
+}

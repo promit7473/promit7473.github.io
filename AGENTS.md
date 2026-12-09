@@ -2,15 +2,19 @@
 
 Static GitHub Pages personal site (promit7473.github.io). Hand-written HTML/CSS/JS served from the root of `main`. No package.json, no build step, no tests, no CI — push to `main` deploys.
 
+## Layout
+
+The site is a single page: `index.html` holds every section as a white card (`.op-card`) on a grey page (`body.onepage`): About, logos, Research highlights, News, Publications, Education & experience, Projects, Skills, Notes, Reading, Contact. `about.html`, `projects.html`, `blog.html`, `books.html` and `contact.html` are redirect stubs to their `index.html#section`; do not add content to them. Blog posts in `blog/` remain separate pages.
+
 ## Critical gotchas
 
-- **Cache-bust `styles.css`**: every page links it with a version query (`styles.css?v=20260731b`, blog posts use `../styles.css?v=20260731b`). After editing `styles.css`, bump `?v=` in **all 12 HTML files** (6 top-level + 6 under `blog/`), or visitors keep seeing stale CSS.
-- **Shared nav/footer**: pages contain empty `<div id="nav-placeholder">`; `components.js` injects the nav, footer, mobile menu, and dark-mode toggle client-side. Edit `components.js` to change the nav, footer, or CV link — never edit individual pages. The CV filename is the `CV_PATH` constant in `components.js`.
+- **Cache-bust `styles.css`**: every page links it with a version query (`styles.css?v=20260731b`, blog posts use `../styles.css?v=20260731b`). After editing `styles.css`, bump `?v=` in `index.html` and the 6 posts under `blog/`, or visitors keep seeing stale CSS.
+- **Shared nav/footer**: pages contain empty `<div id="nav-placeholder">`; `components.js` injects the nav, footer, mobile menu, and dark-mode toggle client-side. Edit `components.js` to change the nav, footer, or CV link; never edit individual pages. Nav links are section anchors (`index.html#...`), rewritten to bare `#...` on the home page. The CV filename is the `CV_PATH` constant in `components.js`.
 - **`archive/` is dead**: stale snapshot of the old Tailwind-based design, referenced by nothing live. Do not edit it or copy from it.
 
 ## Adding a page or blog post
 
-Every page head must include: the inline theme script (sets `data-theme` from localStorage/prefers-color-scheme before first paint), IBM Plex + Font Awesome + Academicons CDN links, and the nav/footer placeholders. Blog posts go in `blog/` and use `../`-prefixed asset links; `components.js` auto-detects the `blog/` path prefix. Add new posts to the list in `blog.html`.
+Every page head must include: the inline theme script (sets `data-theme` from localStorage/prefers-color-scheme before first paint), IBM Plex + Font Awesome + Academicons CDN links, and the nav/footer placeholders. Blog posts go in `blog/` and use `../`-prefixed asset links; `components.js` auto-detects the `blog/` path prefix. Add new posts to the Notes card (`#notes`) in `index.html`.
 
 ## Conventions
 

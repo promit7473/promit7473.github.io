@@ -1212,3 +1212,191 @@ a:hover, a:focus { color: #f09228; }
 
 /* Profile photo: full 3:4 portrait so the drone overhead stays in frame */
 .op-photo { width: 240px; height: 320px; object-fit: cover; object-position: center; }
+
+/* =========================================================
+   tx-leo style for the one-page home: Arial, plain bullets,
+   slash-separated links, big logos, no top nav
+   ========================================================= */
+body.onepage {
+    font-family: Arial, 'Lato', 'Helvetica Neue', Helvetica, sans-serif;
+    color: #333;
+    font-size: 16px;
+    line-height: 1.6;
+}
+body.onepage #navbar { display: none; }
+body.onepage .op-wrap { max-width: 1120px; padding-top: 22px; gap: 20px; }
+body.onepage .op-card { padding: 28px 32px; }
+body.onepage .op-heading {
+    font-family: Arial, 'Lato', sans-serif;
+    font-size: 2rem; font-weight: 500; letter-spacing: 0; color: #222;
+    margin-bottom: 14px;
+}
+body.onepage b, body.onepage strong { font-weight: 700; color: #222; }
+
+/* Every former monospace label goes back to the body font */
+body.onepage .status-line, body.onepage .op-role, body.onepage .op-subheading,
+body.onepage .news .date, body.onepage .tag, body.onepage .entry .when,
+body.onepage .news-more summary, body.onepage .op-more > summary,
+body.onepage .pdate, body.onepage .badge, body.onepage .contact-item .label,
+body.onepage .section-title {
+    font-family: Arial, 'Lato', sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* Links inside prose: orange institutions, blue people */
+body.onepage a.org-link { color: #C45A0E; font-weight: 700; }
+body.onepage a.person-link { color: #1772d0; font-weight: 700; }
+body.onepage a.org-link:hover, body.onepage a.person-link:hover { color: #f09228; }
+
+/* Intro */
+body.onepage .op-intro { grid-template-columns: 1fr 300px; gap: 40px; align-items: start; }
+body.onepage .op-intro-text { padding: 6px 0 0 24px; }
+body.onepage .op-intro-text p { font-size: 1.06rem; line-height: 1.6; margin: 0 0 14px; text-align: left; }
+body.onepage .op-intro-text .op-links { text-align: center; margin-top: 18px; font-size: 1rem; }
+body.onepage .op-links a { color: #1772d0; font-weight: 700; }
+body.onepage .op-links a:hover { color: #f09228; }
+body.onepage .op-profile { text-align: center; }
+body.onepage .op-photo { width: 220px; height: 293px; border-radius: 12px; box-shadow: none; border: none; margin-bottom: 8px; }
+body.onepage .op-name { font-family: Arial, 'Lato', sans-serif; font-size: 1.55rem; font-weight: 500; color: #222; margin: 2px 0 6px; }
+body.onepage .op-role { font-size: 1rem; font-weight: 700; color: #333; margin-bottom: 4px; }
+body.onepage .op-affil { font-size: 0.8rem; font-weight: 700; color: #333; margin-bottom: 4px; }
+body.onepage .op-email { font-size: 0.85rem; color: #333; margin-bottom: 14px; }
+body.onepage .op-email i { display: none; }
+
+/* Pill buttons: icon square, title + small caps subtitle, arrow */
+body.onepage .op-cta { gap: 10px; margin: 0 auto 8px; max-width: 250px; }
+body.onepage .op-btn {
+    display: flex; align-items: center; gap: 10px; justify-content: flex-start;
+    padding: 6px 14px 6px 6px; border-radius: 999px; border: none;
+    color: #fff; text-align: left; font-weight: 400;
+    box-shadow: 0 4px 12px rgba(20, 26, 30, 0.18);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+body.onepage .op-btn:hover { color: #fff; transform: translateY(-1px); filter: brightness(1.06); }
+body.onepage .op-btn--dark { background: linear-gradient(180deg, #3a4048, #24292f); }
+body.onepage .op-btn--orange { background: linear-gradient(180deg, #d96d20, #C45A0E); }
+body.onepage .op-btn-ic {
+    width: 30px; height: 30px; flex: none; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, 0.16); font-size: 0.8rem;
+}
+body.onepage .op-btn-txt { display: flex; flex-direction: column; line-height: 1.15; flex: 1; }
+body.onepage .op-btn-title { font-size: 0.82rem; font-weight: 700; }
+body.onepage .op-btn-sub { font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+body.onepage .op-btn-arrow { opacity: 0.75; font-size: 0.85rem; }
+body.onepage .op-note { font-size: 0.72rem; color: #777; max-width: 230px; margin: 6px auto 0; line-height: 1.45; }
+
+/* Logo strip */
+body.onepage .op-logos { padding: 20px 32px; }
+body.onepage .op-logos .affils { justify-content: space-around; }
+body.onepage .op-logos .affil { height: 64px; }
+body.onepage .op-logos .affil img { max-width: 190px; border-radius: 0; }
+
+/* Updates: plain bullet list, bold date inline */
+body.onepage .news { list-style: disc; padding-left: 22px; }
+body.onepage .news li {
+    display: list-item; padding: 1px 0; font-size: 0.9rem; line-height: 1.55;
+    grid-template-columns: none;
+}
+body.onepage .news .date { display: inline; font-size: inherit; font-weight: 700; color: #222; padding: 0; }
+body.onepage .news .date::after { content: ", "; }
+body.onepage .news .item { display: inline; }
+body.onepage .news-more summary { font-size: 0.85rem; padding: 6px 0 0; }
+
+/* Publications */
+body.onepage .pub { grid-template-columns: minmax(0, 38%) 1fr; gap: 30px; padding: 22px 0; border-bottom: none; align-items: center; }
+body.onepage .pub-thumb { border: none; border-radius: 12px; background: none; }
+body.onepage .pub-title { font-family: Arial, 'Lato', sans-serif; font-size: 1.12rem; font-weight: 700; color: #000; margin-bottom: 4px; line-height: 1.4; }
+body.onepage .pub-title .hl { color: #C45A0E; }
+body.onepage .pub-authors { font-size: 0.88rem; color: #333; margin-bottom: 6px; }
+body.onepage .pub-authors .me { color: #000; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+body.onepage .pub-venue { margin-bottom: 6px; font-size: 0.85rem; }
+body.onepage .venue-chip {
+    display: inline-block; font-size: 0.72rem; font-weight: 700; color: #24292f;
+    background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 4px; padding: 1px 8px;
+}
+body.onepage .status-red { color: red; font-weight: 700; font-size: 0.85rem; }
+body.onepage .award-bar {
+    display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 6px;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: #3B2C06; padding: 3px 10px; border-radius: 4px;
+    background: linear-gradient(100deg, #C9A33D 0%, #E4C972 34%, #F6EBBF 50%, #E4C972 66%, #C9A33D 100%);
+    border: 1px solid #B2902E;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 1px 2px rgba(90, 70, 15, 0.18);
+}
+body.onepage .pub-links { gap: 0; margin-bottom: 6px; font-size: 0.88rem; }
+body.onepage .pub-links a {
+    border: none; background: none; padding: 0; border-radius: 0;
+    color: #1772d0; font-weight: 700; font-size: 0.88rem;
+}
+body.onepage .pub-links a:hover { color: #f09228; }
+body.onepage .pub-links a + a::before { content: "/"; color: #333; font-weight: 400; margin: 0 6px; }
+body.onepage .pub-summary { font-size: 0.86rem; color: #777; line-height: 1.55; margin: 0; }
+
+/* Experience: big logo left, text right */
+body.onepage .op-subheading { font-size: 1.2rem; font-weight: 700; color: #222; margin: 22px 0 8px; }
+body.onepage .entry { display: flex; align-items: center; gap: 28px; padding: 14px 0; border-bottom: none; }
+body.onepage .entry .org-mark {
+    width: 84px; height: 84px; flex: none; border-radius: 16px;
+    border: none; background: #fff; padding: 6px;
+}
+body.onepage .entry .org-mark--text { background: #f6f8fa; color: #C45A0E; font-size: 1rem; font-weight: 700; border: 1px solid #d0d7de; }
+body.onepage .entry .what { display: block; }
+body.onepage .entry .what h3 { font-family: Arial, 'Lato', sans-serif; font-size: 1rem; font-weight: 700; color: #000; }
+body.onepage .entry .what .org { color: #C45A0E; font-weight: 700; font-size: 0.92rem; }
+body.onepage .entry .when { color: #333; font-size: 0.85rem; padding: 0; }
+body.onepage .entry .what p { color: #555; font-size: 0.88rem; margin-top: 4px; }
+
+/* Projects, notes, reading, contact: body font, flatter cards */
+body.onepage .card { border-radius: 12px; box-shadow: none; }
+body.onepage .card-body h3, body.onepage .post-item h3, body.onepage .book h3 { font-family: Arial, 'Lato', sans-serif; }
+body.onepage .op-lead { color: #555; }
+
+@media (max-width: 820px) {
+    body.onepage .op-intro { grid-template-columns: 1fr; }
+    body.onepage .op-intro-text { padding: 0; }
+    body.onepage .pub { grid-template-columns: 1fr; }
+    body.onepage .entry { gap: 16px; }
+    body.onepage .entry .org-mark { width: 60px; height: 60px; }
+}
+
+/* Section review fixes */
+body.onepage .op-profile h1.op-name { text-align: center; }
+body.onepage .org-text { color: #C45A0E; }
+body.onepage .entry .org-mark--text { font-family: Arial, "Lato", sans-serif; letter-spacing: 0.02em; }
+body.onepage .card-body h3 { font-size: 1rem; font-weight: 700; color: #000; line-height: 1.35; }
+body.onepage .card-body p {
+    font-size: 0.86rem; color: #555; line-height: 1.55;
+    display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+}
+body.onepage .card-body { padding: 16px 18px; }
+body.onepage .card-foot a { font-weight: 700; color: #1772d0; }
+body.onepage .card-foot a:hover { color: #f09228; }
+body.onepage .tag { font-size: 0.72rem; }
+body.onepage .post-item { grid-template-columns: 90px 1fr; gap: 16px; padding: 10px 0; border-bottom: none; }
+body.onepage .post-item h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 1px; }
+body.onepage .post-item p { font-size: 0.86rem; color: #555; margin-bottom: 4px; }
+body.onepage .post-item .pdate { font-size: 0.85rem; color: #333; font-weight: 700; padding-top: 2px; }
+body.onepage .post-item .tags { display: none; }
+body.onepage .skill-col h3 { font-family: Arial, 'Lato', sans-serif; font-size: 0.98rem; font-weight: 700; color: #000; }
+body.onepage .skill-col li { font-size: 0.88rem; color: #444; }
+body.onepage .contact-grid .section-title { font-size: 1.15rem; font-weight: 700; color: #222; }
+body.onepage .contact-grid .section-title::before { display: none; }
+body.onepage .contact-item .label { font-weight: 700; color: #222; }
+body.onepage input, body.onepage select, body.onepage textarea, body.onepage button { font-family: Arial, 'Lato', sans-serif; }
+body.onepage #contact-form .btn {
+    background: linear-gradient(180deg, #d96d20, #C45A0E); border: none; border-radius: 999px;
+    color: #fff; padding: 9px 22px; font-weight: 700;
+    box-shadow: 0 4px 12px rgba(20, 26, 30, 0.18);
+}
+body.onepage #contact-form .btn:hover { filter: brightness(1.06); color: #fff; }
+body.onepage .contact-item .ic { background: #fff7f0; color: #C45A0E; }
+/* Footer: dark slate band like tx-leo */
+body.onepage footer { background: #35424a; border-top: none; color: #fff; padding: 26px 0 18px; margin-top: 12px; font-family: Arial, 'Lato', sans-serif; }
+body.onepage .footer-brand { font-family: Arial, 'Lato', sans-serif; font-weight: 700; color: #fff; }
+body.onepage .footer-tag { color: rgba(255, 255, 255, 0.75); }
+body.onepage .footer-social a { color: rgba(255, 255, 255, 0.85); }
+body.onepage .footer-social a:hover { color: #f09228; }
+body.onepage .footer-meta { border-top-color: rgba(255, 255, 255, 0.15); color: rgba(255, 255, 255, 0.65); font-family: Arial, 'Lato', sans-serif; }
+body.onepage .footer-meta * { font-family: inherit; color: inherit; }

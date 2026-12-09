@@ -1441,3 +1441,5 @@ body.onepage .op-affil { font-size: 0.78rem; line-height: 1.5; margin-bottom: 2p
 body.onepage .op-email { margin-top: 6px; }
 @media (max-width: 820px) { body.onepage .op-affil { white-space: normal; } }
 body.onepage a.venue-link { font-weight: 400; }
+body.onepage .op-intro { align-items: start; }
+body.onepage .op-intro-text { padding-top: 4px; }

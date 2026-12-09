@@ -395,6 +395,20 @@ section { padding: 0; }
     color: var(--text-muted);
     font-size: 0.95rem;
 }
+/* Thumbnail that loops a robot clip and crossfades to the poster on hover */
+.pub-thumb--swap { position: relative; aspect-ratio: 4 / 3; align-self: start; }
+.pub-thumb--swap > a { display: block; width: 100%; height: 100%; }
+.pub-thumb--swap .pub-thumb-alt {
+    position: absolute; inset: 0;
+    object-fit: contain; background: var(--bg-soft);
+    opacity: 0; transition: opacity 0.25s ease;
+}
+.pub-thumb--swap:hover .pub-thumb-alt,
+.pub-thumb--swap:focus-within .pub-thumb-alt { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+    .pub-thumb--swap video { visibility: hidden; }
+    .pub-thumb--swap .pub-thumb-alt { opacity: 1; transition: none; }
+}
 @media (max-width: 640px) {
     .pub { grid-template-columns: 1fr; gap: 12px; }
     .pub-thumb { width: 100%; max-width: 260px; }

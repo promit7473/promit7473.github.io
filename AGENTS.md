@@ -4,7 +4,7 @@ Static GitHub Pages personal site (promit7473.github.io). Hand-written HTML/CSS/
 
 ## Layout
 
-The site is a single page: `index.html` holds every section as a white card (`.op-card`) on a grey page (`body.onepage`): About, logos, News, Publications, Education & experience, Projects, Skills, Honors & awards, Notes, Contact. `about.html`, `projects.html`, `blog.html`, `books.html` (Reading was removed) and `contact.html` are redirect stubs to their `index.html#section`; do not add content to them. Blog posts in `blog/` remain separate pages.
+The site is a single page: `index.html` holds every section as a white card (`.op-card`) on a grey page (`body.onepage`): About, logos, News, Publications, Education & experience, Projects, Skills, Honors & awards, Notes, Contact, Visitors (MapMyVisitors map, account 1c9zj). `about.html`, `projects.html`, `blog.html`, `books.html` (Reading was removed) and `contact.html` are redirect stubs to their `index.html#section`; do not add content to them. Blog posts in `blog/` remain separate pages.
 
 ## Critical gotchas
 

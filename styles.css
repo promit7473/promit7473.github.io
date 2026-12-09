@@ -1443,3 +1443,8 @@ body.onepage .op-email { margin-top: 6px; }
 body.onepage a.venue-link { font-weight: 400; }
 body.onepage .op-intro { align-items: start; }
 body.onepage .op-intro-text { padding-top: 4px; }
+/* Visitor map card */
+body.onepage .op-visitors { text-align: center; }
+body.onepage .op-visitors .op-heading { text-align: center; }
+body.onepage .op-map { display: flex; justify-content: center; max-width: 100%; overflow: hidden; }
+body.onepage .op-map img, body.onepage .op-map canvas { max-width: 100%; height: auto; border-radius: 0; }

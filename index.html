@@ -66,7 +66,7 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-    <link rel="stylesheet" href="styles.css?v=20261209a">
+    <link rel="stylesheet" href="styles.css?v=20261209b">
 </head>
 <body>
     <div id="nav-placeholder"></div>
@@ -100,12 +100,15 @@
         <!-- Bio / research -->
         <section class="section">
             <h2 class="section-title">Research</h2>
+            <p class="status-line">Final-year undergraduate, Robotics &amp; Mechatronics, University of Dhaka <span class="sep">·</span> Applying to robotics PhD programs for Fall 2027</p>
             <div class="prose">
                 <p>
                     I am a final-year Robotics &amp; Mechatronics undergraduate working toward
                     <strong>robot learning for locomotion across morphologies</strong>. My current research learns
                     recovery policies for a <strong>wheeled</strong> Mars rover trapped in deformable granular terrain:
-                    mobility when contact is uncertain and no hand-designed escape recipe exists.
+                    mobility when contact is uncertain and no hand-designed escape recipe exists. I also work on
+                    <strong>safety for humanoids</strong> that use tools near people and furniture, and on
+                    <strong>GPS-denied localization</strong> for fixed-wing UAVs.
                 </p>
                 <p>
                     I want to carry that problem from <strong>wheels to quadrupeds to bipeds</strong>, where richer
@@ -118,10 +121,32 @@
             </div>
         </section>
 
+        <!-- Research highlights -->
+        <section class="section">
+            <h2 class="section-title">Research highlights</h2>
+            <div class="highlights">
+                <a class="highlight" href="#pub-imagine">
+                    <div class="highlight-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/imagine_humanoid_loop.jpg" aria-label="Simulated humanoid hammering at a table"><source src="assets/gifs/imagine_humanoid_loop.mp4" type="video/mp4"></video></div>
+                    <div class="highlight-tag">Humanoid safety</div>
+                    <div class="highlight-title">Look-ahead monitor for humanoid tool use</div>
+                </a>
+                <a class="highlight" href="#pub-rover">
+                    <div class="highlight-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/rover_escape_loop.jpg" aria-label="Simulated Mars rover escaping granular entrapment"><source src="assets/gifs/rover_escape_loop.mp4" type="video/mp4"></video></div>
+                    <div class="highlight-tag">Planetary mobility</div>
+                    <div class="highlight-title">Learned rover escape from loose regolith</div>
+                </a>
+                <a class="highlight" href="#pub-trustloc">
+                    <div class="highlight-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/trustloc_flight_pan.jpg" aria-label="Pan along a fixed-wing flight path with the TrustLoc estimate"><source src="assets/gifs/trustloc_flight_pan.mp4" type="video/mp4"></video></div>
+                    <div class="highlight-tag">Aerial autonomy</div>
+                    <div class="highlight-title">GPS-denied UAV self-localization</div>
+                </a>
+            </div>
+        </section>
+
         <!-- Publications -->
         <section class="section">
             <h2 class="section-title">Publications</h2>
-            <div class="pub" data-reveal>
+            <div class="pub" id="pub-imagine" data-reveal>
                 <div class="pub-thumb pub-thumb--swap"><a href="https://imagine-before-you-stop.github.io" target="_blank" rel="noopener" aria-label="Imagine Before You Stop project page">
                     <video autoplay loop muted playsinline preload="metadata" poster="assets/images/imagine_humanoid_loop.jpg" aria-label="Simulated Unitree G1 humanoid hammering at a table"><source src="assets/gifs/imagine_humanoid_loop.mp4" type="video/mp4"></video>
                     <img class="pub-thumb-alt" src="assets/images/humanoids2026_poster.jpg" alt="Poster for Imagine Before You Stop, Humanoids 2026 workshop" loading="lazy">
@@ -142,7 +167,7 @@
                     </div>
                 </div>
             </div>
-            <div class="pub" data-reveal>
+            <div class="pub" id="pub-rover" data-reveal>
                 <div class="pub-thumb pub-thumb--swap"><a href="https://arxiv.org/abs/2610.24827" target="_blank" rel="noopener" aria-label="Escape Without a Recipe on arXiv">
                     <video autoplay loop muted playsinline preload="metadata" poster="assets/images/rover_escape_loop.jpg" aria-label="Simulated Mars rover escaping entrapment in granular regolith"><source src="assets/gifs/rover_escape_loop.mp4" type="video/mp4"></video>
                     <img class="pub-thumb-alt" src="assets/images/iros2026_poster.jpg" alt="Poster for Escape Without a Recipe, IROS 2026 Space Robotics Workshop" loading="lazy">
@@ -163,7 +188,7 @@
                     </div>
                 </div>
             </div>
-            <div class="pub" data-reveal>
+            <div class="pub" id="pub-trustloc" data-reveal>
                 <div class="pub-thumb" style="aspect-ratio:4 / 3; align-self:start"><img src="assets/images/trustloc_teaser.jpg" alt="TrustLoc localizing a fixed-wing flight against a terrain map after GPS is withheld" loading="lazy"></div>
                 <div>
                     <div class="pub-title">TrustLoc: Deciding Which Map Matches to Trust in GPS-Denied UAV Self-Localization</div>

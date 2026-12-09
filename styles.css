@@ -1400,3 +1400,16 @@ body.onepage .footer-social a { color: rgba(255, 255, 255, 0.85); }
 body.onepage .footer-social a:hover { color: #f09228; }
 body.onepage .footer-meta { border-top-color: rgba(255, 255, 255, 0.15); color: rgba(255, 255, 255, 0.65); font-family: Arial, 'Lato', sans-serif; }
 body.onepage .footer-meta * { font-family: inherit; color: inherit; }
+/* Polish: project cards like tx-leo's repo cards (no tag clutter, one quiet border) */
+body.onepage .card { border: 1px solid rgba(0, 0, 0, 0.08); box-shadow: none; transition: box-shadow 0.18s ease, transform 0.18s ease; }
+body.onepage .card:hover { box-shadow: 0 10px 30px rgba(20, 26, 30, 0.10); transform: translateY(-2px); border-color: rgba(0, 0, 0, 0.08); }
+body.onepage .card .tags { display: none; }
+body.onepage .card-media { aspect-ratio: 16 / 10; }
+body.onepage .card-foot { justify-content: flex-start; gap: 12px; padding-top: 4px; }
+body.onepage .card-foot > span:empty { display: none; }
+body.onepage .card-foot .wip { color: #C45A0E; font-weight: 700; font-size: 0.82rem; }
+/* Initials tiles read as logos, not form boxes */
+body.onepage .entry .org-mark--text {
+    background: #f4f4f4; border: none; border-radius: 50%;
+    color: #555; font-size: 1.15rem; font-weight: 700;
+}

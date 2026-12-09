@@ -1209,3 +1209,6 @@ a:hover, a:focus { color: #f09228; }
 #navbar { background: rgba(255, 255, 255, 0.92); }
 .nav-links a.active { color: #C45A0E; }
 .nav-links a:hover { color: #f09228; }
+
+/* Profile photo: full 3:4 portrait so the drone overhead stays in frame */
+.op-photo { width: 210px; height: 280px; object-fit: cover; object-position: center top; }

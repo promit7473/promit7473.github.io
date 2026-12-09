@@ -70,7 +70,7 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-    <link rel="stylesheet" href="styles.css?v=20261210l">
+    <link rel="stylesheet" href="styles.css?v=20261210m">
 </head>
 <body class="onepage">
     <div id="nav-placeholder"></div>
@@ -131,6 +131,7 @@
             <ul class="news">
                 <li><span class="date">Dec 2026</span><span class="item">Our paper <a class="org-link" href="#pub-trustloc">TrustLoc</a> was submitted to <span class="org-text">RSS 2027</span> and is under review.</span></li>
                 <li><span class="date">Nov 2026</span><span class="item"><a class="org-link" href="https://imagine-before-you-stop.github.io" target="_blank" rel="noopener">Imagine Before You Stop</a> was accepted as an <b>oral</b> and poster at the <span class="org-text">Trustworthy Humanoid Systems Workshop</span> at <span class="org-text">Humanoids 2026</span>.</span></li>
+                <li><span class="date">Oct 2026</span><span class="item"><a class="org-link" href="#projects">SkyLock</a>, my person-tracking system, followed a walking person on a <b>real PX4 drone</b> for the first time.</span></li>
                 <li><span class="date">Sep 2026</span><span class="item"><a class="org-link" href="https://arxiv.org/abs/2610.24827" target="_blank" rel="noopener">Escape Without a Recipe</a> was accepted at the <a class="org-link" href="https://space-robots.org/iros2026/#accepted-submissions:~:text=Escape%20Without%20a%20Recipe" target="_blank" rel="noopener">Space Robotics Workshop</a> at <span class="org-text">IROS 2026</span>. I presented it on September 27 in Pittsburgh.</span></li>
                 <li><span class="date">Jul 2026</span><span class="item">I joined <a class="org-link" href="https://intelissolution.com/" target="_blank" rel="noopener">Intelis Solution</a> as an embedded systems engineer and drone pilot.</span></li>
                 <li><span class="date">Aug 2025</span><span class="item">I started as a remote research assistant at the <a class="org-link" href="https://www.utrgv.edu/" target="_blank" rel="noopener">University of Texas Rio Grande Valley</a>.</span></li>
@@ -326,6 +327,16 @@
             <h2 class="op-heading">Projects</h2>
             <p class="op-lead">Research systems and simulation studies in robot learning, navigation, and control. Most include open code on <a href="https://github.com/promit7473" target="_blank" rel="noopener">GitHub</a>.</p>
             <div class="card-grid card-grid-3">
+                <article class="card" data-category="rl nav control" data-reveal>
+                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/skylock_real_flight.jpg" aria-label="Real drone following a locked person, operator console view"><source src="assets/gifs/skylock_real_flight.mp4" type="video/mp4"></video></div>
+                    <div class="card-body">
+                        <h3>SkyLock: Real-Time Drone Person Tracking</h3>
+                        <p>Click a person in the drone's video and the drone follows them, on a real PX4 quadcopter. YOLO11-L, camera-motion compensation and ByteTrack with colour re-ID run at about 40 Hz on an RTX 5060 Ti (36 to 38 Hz in flight); a Kalman target filter and behind/orbit guidance fly PX4 in Offboard through a safety filter.</p>
+                        <div class="tags"><span class="tag">ROS 2</span><span class="tag">PX4</span><span class="tag">YOLO11</span><span class="tag">ByteTrack</span><span class="tag">Real flight</span></div>
+                        <div class="card-foot"><span></span><a href="https://github.com/promit7473/skylock" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
+                    </div>
+                </article>
+
                 <article class="card" data-category="nav control" data-reveal>
                                 <div class="card-media"><img src="assets/gifs/albatross_maritime.gif" alt="ALBATROSS demo" loading="lazy"></div>
                                 <div class="card-body">
@@ -353,15 +364,6 @@
                                     <div class="card-foot"><span></span><a href="https://github.com/promit7473/manipulator_math2sim" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                                 </div>
                             </article>
-                <article class="card" data-category="rl" data-reveal>
-                                <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/vizdoom_health_gathering.mp4" type="video/mp4"></video></div>
-                                <div class="card-body">
-                                    <h3>ViZDoom Health Gathering: Vision-Based RL</h3>
-                                    <p>An APPO agent trained with Sample-Factory to survive in a first-person 3D environment, learning to navigate and collect health packs from raw pixel input. Achieved 13.95 mean reward on Health Gathering Supreme.</p>
-                                    <div class="tags"><span class="tag">APPO</span><span class="tag">ViZDoom</span><span class="tag">Sample-Factory</span><span class="tag">Vision RL</span></div>
-                                    <div class="card-foot"><span></span><a href="https://huggingface.co/mhpromit7473/rl_course_vizdoom_health_gathering_supreme" target="_blank" rel="noopener"><i class="fa-brands fa-hugging-face"></i> Hugging Face</a></div>
-                                </div>
-                            </article>
                 <article class="card" data-category="rl nav" data-reveal>
                                 <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/warehouse_benchmark.mp4" type="video/mp4"></video></div>
                                 <div class="card-body">
@@ -382,7 +384,7 @@
                             </article>
             </div>
             <details class="op-more">
-                <summary>Show all 15 projects</summary>
+                <summary>Show all 8 projects</summary>
                 <div class="card-grid card-grid-3">
                     <article class="card" data-category="control" data-reveal>
                                     <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/intelis_drone_sim.mp4" type="video/mp4"></video></div>
@@ -393,24 +395,6 @@
                                         <div class="card-foot"><span></span><a href="https://promit7473.github.io/intelis_drone_sim/" target="_blank" rel="noopener">Live demo →</a><a href="https://github.com/promit7473/intelis_drone_sim" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                                     </div>
                                 </article>
-                    <article class="card" data-category="rl" data-reveal>
-                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/lunar_lander.mp4" type="video/mp4"></video></div>
-                                    <div class="card-body">
-                                        <h3>Lunar Lander: Deep RL</h3>
-                                        <p>A PPO agent learning soft-landing control, trained with Stable-Baselines3. The reward curve traces convergence from random exploration to precise, fuel-efficient landings.</p>
-                                        <div class="tags"><span class="tag">PPO</span><span class="tag">Gymnasium</span><span class="tag">SB3</span><span class="tag">PyTorch</span></div>
-                                        <div class="card-foot"><span></span><a href="https://huggingface.co/mhpromit7473/ppo-LunarLander-v2" target="_blank" rel="noopener"><i class="fa-brands fa-hugging-face"></i> Hugging Face</a></div>
-                                    </div>
-                                </article>
-                    <article class="card" data-category="rl" data-reveal>
-                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/space_invaders_dqn.mp4" type="video/mp4"></video></div>
-                                    <div class="card-body">
-                                        <h3>DQN Space Invaders</h3>
-                                        <p>A DQN agent trained with Stable-Baselines3 and the RL Zoo on Space Invaders (NoFrameskip-v4), achieving 527.50 ± 97.42 mean reward. Uses a CNN policy with experience replay and target network updates.</p>
-                                        <div class="tags"><span class="tag">DQN</span><span class="tag">SB3</span><span class="tag">Atari</span><span class="tag">Deep RL</span></div>
-                                        <div class="card-foot"><span></span><a href="https://huggingface.co/mhpromit7473/dqn-SpaceInvadersNoFrameskip-v4" target="_blank" rel="noopener"><i class="fa-brands fa-hugging-face"></i> Hugging Face</a></div>
-                                    </div>
-                                </article>
                     <article class="card" data-category="swarm" data-reveal>
                                     <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/swarm_robotics.mp4" type="video/mp4"></video></div>
                                     <div class="card-body">
@@ -418,51 +402,6 @@
                                         <p>A vectorised Python flocking simulation implementing Craig Reynolds' boid model with five steering rules — separation, alignment, cohesion, obstacle avoidance, and boundary — plus measured order parameters (polarization, milling, nearest-neighbour distance). Boids are coloured by heading so the order parameter is visible: a disordered flock is a rainbow, an aligned one collapses to a single hue. 94 tests, zero obstacle penetrations.</p>
                                         <div class="tags"><span class="tag">Swarm</span><span class="tag">Multi-agent</span><span class="tag">Flocking</span><span class="tag">NumPy</span></div>
                                         <div class="card-foot"><span></span><a href="https://github.com/promit7473/reynolds-swarm" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
-                                    </div>
-                                </article>
-                    <article class="card" data-category="rl locomotion" data-reveal>
-                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/anymal_gait.mp4" type="video/mp4"></video></div>
-                                    <div class="card-body">
-                                        <h3>ANYmal-D Quadruped Locomotion</h3>
-                                        <p>A PPO-trained locomotion policy for the ANYmal-D legged robot in NVIDIA Isaac Lab. A 12-DOF trot gait learned from scratch, traversing flat and rough terrain.</p>
-                                        <div class="tags"><span class="tag">PPO</span><span class="tag">Isaac Lab</span><span class="tag">Legged</span><span class="tag">RSL-RL</span></div>
-                                        <div class="card-foot"><span></span><span class="wip">Work in progress</span></div>
-                                    </div>
-                                </article>
-                    <article class="card" data-category="nav slam" data-reveal>
-                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/lidar_slam.mp4" type="video/mp4"></video></div>
-                                    <div class="card-body">
-                                        <h3>Autonomous Navigation Stack</h3>
-                                        <p>SLAM mapping, AMCL localization, and hybrid A*/DWA planning for dynamic obstacle avoidance, deployed on a real differential-drive robot. Real-time 2D occupancy mapping while exploring an unknown environment.</p>
-                                        <div class="tags"><span class="tag">ROS2</span><span class="tag">Nav2</span><span class="tag">SLAM</span><span class="tag">AMCL</span></div>
-                                        <div class="card-foot"><span></span><span class="wip">Work in progress</span></div>
-                                    </div>
-                                </article>
-                    <article class="card" data-category="slam nav" data-reveal>
-                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/multi_robot_slam.mp4" type="video/mp4"></video></div>
-                                    <div class="card-body">
-                                        <h3>Multi-Robot Collaborative SLAM</h3>
-                                        <p>A two-robot team performing collaborative map merging in ROS2. Each robot builds a local occupancy grid; a merge node fuses them into a unified global map via pose-graph optimization and grid alignment.</p>
-                                        <div class="tags"><span class="tag">ROS2</span><span class="tag">SLAM</span><span class="tag">Map merging</span><span class="tag">Gazebo</span></div>
-                                        <div class="card-foot"><span></span><span class="wip">Work in progress</span></div>
-                                    </div>
-                                </article>
-                    <article class="card" data-category="nav" data-reveal>
-                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/path_planning.mp4" type="video/mp4"></video></div>
-                                    <div class="card-body">
-                                        <h3>A* Path Planning</h3>
-                                        <p>Heuristic optimal path planning on grid maps with diagonal movement, visualizing the search frontier, shortest-path extraction, and robot traversal in real time.</p>
-                                        <div class="tags"><span class="tag">A*</span><span class="tag">Planning</span><span class="tag">Python</span></div>
-                                        <div class="card-foot"><span></span><span class="wip">Work in progress</span></div>
-                                    </div>
-                                </article>
-                    <article class="card" data-category="nav" data-reveal>
-                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/rrt_star.mp4" type="video/mp4"></video></div>
-                                    <div class="card-body">
-                                        <h3>RRT* vs A*: Optimal Planning</h3>
-                                        <p>A side-by-side comparison of RRT* (asymptotically optimal sampling-based planning) against A* on identical maps, showing path-cost convergence and rewiring as the tree grows.</p>
-                                        <div class="tags"><span class="tag">RRT*</span><span class="tag">A*</span><span class="tag">Python</span></div>
-                                        <div class="card-foot"><span></span><span class="wip">Work in progress</span></div>
                                     </div>
                                 </article>
                 </div>
@@ -488,69 +427,6 @@
                 <li><span class="date">2021</span><span class="item"><span class="org-text">4th place</span>, Bangladesh Olympiad on Astronomy &amp; Astrophysics.</span></li>
                 <li><span class="date">2021</span><span class="item"><span class="org-text">Rank 62</span>, HSC examination, Sylhet Board.</span></li>
             </ul>
-        </section>
-
-        <section class="op-card" id="notes">
-            <h2 class="op-heading">Notes</h2>
-            <p class="op-lead">Technical write-ups on robot learning, ROS2, reinforcement learning, and perception.</p>
-            <div class="post-list">
-
-
-                <article class="post-item" data-category="tutorials" data-reveal>
-                    <div class="pdate">Jan 2025</div>
-                    <div>
-                        <h3><a href="blog/safe-human-robot-interaction.html">Building Safe Human–Robot Interaction Systems</a></h3>
-                        <p>Safety systems for collaborative robots using depth sensors and predictive collision avoidance.</p>
-                        <div class="tags"><span class="tag">HRI</span><span class="tag">Safety</span><span class="tag">ROS2</span></div>
-                    </div>
-                </article>
-
-                <article class="post-item" data-category="rl" data-reveal>
-                    <div class="pdate">Dec 2024</div>
-                    <div>
-                        <h3><a href="blog/slam-reinforcement-learning.html">Combining SLAM with Reinforcement Learning</a></h3>
-                        <p>Approaches to integrating SLAM with RL for more capable navigation and mapping.</p>
-                        <div class="tags"><span class="tag">SLAM</span><span class="tag">RL</span><span class="tag">Navigation</span></div>
-                    </div>
-                </article>
-
-                <article class="post-item" data-category="tutorials" data-reveal>
-                    <div class="pdate">Oct 2024</div>
-                    <div>
-                        <h3><a href="blog/isaac-sim-getting-started.html">Getting Started with Isaac Sim for Robotics</a></h3>
-                        <p>A step-by-step setup of NVIDIA Isaac Sim and a first robotic simulation environment.</p>
-                        <div class="tags"><span class="tag">Isaac Sim</span><span class="tag">Simulation</span><span class="tag">Tutorial</span></div>
-                    </div>
-                </article>
-
-                <article class="post-item" data-category="cv" data-reveal>
-                    <div class="pdate">Aug 2024</div>
-                    <div>
-                        <h3><a href="blog/yolo-object-detection-robotics.html">Real-time Object Detection for Robotics</a></h3>
-                        <p>Implementing YOLO-based detection for robotic applications with OpenCV and deep learning.</p>
-                        <div class="tags"><span class="tag">YOLO</span><span class="tag">OpenCV</span><span class="tag">Python</span></div>
-                    </div>
-                </article>
-
-                <article class="post-item" data-category="ros" data-reveal>
-                    <div class="pdate">Jun 2024</div>
-                    <div>
-                        <h3><a href="blog/ros2-navigation-guide.html">Mastering ROS2 Navigation: From Theory to Practice</a></h3>
-                        <p>A guide to autonomous navigation with the ROS2 Nav2 stack, mapping, localization, planning.</p>
-                        <div class="tags"><span class="tag">ROS2</span><span class="tag">Nav2</span><span class="tag">SLAM</span></div>
-                    </div>
-                </article>
-
-                <article class="post-item" data-category="rl" data-reveal>
-                    <div class="pdate">Mar 2024</div>
-                    <div>
-                        <h3><a href="blog/deep-rl-ros2-guide.html">Deep Reinforcement Learning in ROS2: A Complete Guide</a></h3>
-                        <p>Integrating deep RL algorithms with ROS2 for intelligent robotic systems, concepts to implementation.</p>
-                        <div class="tags"><span class="tag">ROS2</span><span class="tag">Deep RL</span><span class="tag">PyTorch</span></div>
-                    </div>
-                </article>
-
-            </div>
         </section>
 
         <section class="op-card op-contact" id="contact">

@@ -34,7 +34,6 @@
             ['index.html#news',         'News',         'news'],
             ['index.html#experience',   'Experience',   'experience'],
             ['index.html#projects',     'Projects',     'projects'],
-            ['index.html#notes',        'Notes',        'blog'],
             ['index.html#contact',      'Contact',      'contact'],
         ];
 

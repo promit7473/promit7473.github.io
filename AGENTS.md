@@ -4,7 +4,7 @@ Static GitHub Pages personal site (promit7473.github.io). Hand-written HTML/CSS/
 
 ## Layout
 
-The site is a single page: `index.html` holds every section as a white card (`.op-card`) on a grey page (`body.onepage`): About, logos, News, Publications, Education & experience, Projects, Skills, Honors & awards, Notes, Contact, Visitors (MapMyVisitors map, account 1c9zj). `about.html`, `projects.html`, `blog.html`, `books.html` (Reading was removed) and `contact.html` are redirect stubs to their `index.html#section`; do not add content to them. Blog posts in `blog/` remain separate pages.
+The site is a single page: `index.html` holds every section as a white card (`.op-card`) on a grey page (`body.onepage`): About, logos, News, Publications, Education & experience, Projects, Skills, Honors & awards, Contact, Visitors (MapMyVisitors map, account 1c9zj). `about.html`, `projects.html`, `blog.html`, `books.html` (Reading was removed) and `contact.html` are redirect stubs to their `index.html#section`; do not add content to them. Blog posts in `blog/` remain separate pages.
 
 ## Critical gotchas
 
@@ -14,7 +14,7 @@ The site is a single page: `index.html` holds every section as a white card (`.o
 
 ## Adding a page or blog post
 
-Every page head must include: the inline theme script (sets `data-theme` from localStorage/prefers-color-scheme before first paint), IBM Plex + Font Awesome + Academicons CDN links, and the nav/footer placeholders. Blog posts go in `blog/` and use `../`-prefixed asset links; `components.js` auto-detects the `blog/` path prefix. Add new posts to the Notes card (`#notes`) in `index.html`.
+Every page head must include: the inline theme script (sets `data-theme` from localStorage/prefers-color-scheme before first paint), IBM Plex + Font Awesome + Academicons CDN links, and the nav/footer placeholders. Blog posts go in `blog/` and use `../`-prefixed asset links; `components.js` auto-detects the `blog/` path prefix. The Notes card was removed from the home page (Dec 2026); posts in `blog/` remain reachable by URL.
 
 ## Conventions
 

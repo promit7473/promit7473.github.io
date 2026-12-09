@@ -57,7 +57,6 @@
                 ${desktop}
                 <a href="${sub}${CV_PATH}" target="_blank" rel="noopener" class="link-chip"><i class="fas fa-file-lines"></i> CV</a>
             </nav>
-            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fas fa-moon"></i></button>
             <button class="nav-toggle" id="mobile-menu-btn" aria-label="Menu"><i class="fas fa-bars"></i></button>
         </div>
         <div id="mobile-menu">
@@ -68,7 +67,6 @@
 
         placeholder.outerHTML = nav;
         initMobileMenu();
-        initThemeToggle();
     }
 
     function initThemeToggle() {

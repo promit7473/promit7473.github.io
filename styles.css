@@ -341,19 +341,20 @@ section { padding: 0; }
    ========================================================= */
 .pub {
     display: grid;
-    grid-template-columns: 150px 1fr;
-    gap: 22px;
-    padding: 22px 0;
+    grid-template-columns: 210px 1fr;
+    gap: 24px;
+    padding: 24px 0;
     border-bottom: 1px solid var(--border);
 }
 .pub:last-child { border-bottom: none; }
 .pub-thumb {
-    width: 150px;
-    border-radius: 8px;
+    width: 210px;
+    border-radius: 10px;
     border: 1px solid var(--border);
     background: var(--bg-soft);
     overflow: hidden;
-    aspect-ratio: 600 / 255;
+    aspect-ratio: 4 / 3;
+    align-self: start;
 }
 .pub-thumb video {
     width: 100%; height: 100%; object-fit: cover; display: block;
@@ -364,7 +365,27 @@ section { padding: 0; }
 .pub-title { font-size: 1.08rem; font-weight: 600; font-family: var(--font-sans); letter-spacing: -0.01em; margin-bottom: 4px; }
 .pub-authors { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 2px; }
 .pub-authors .me { color: var(--text); font-weight: 600; }
-.pub-venue { font-size: 0.9rem; color: var(--text-faint); font-style: italic; margin-bottom: 8px; }
+.pub-venue { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 8px; line-height: 1.5; }
+.pub-venue strong { color: var(--text); font-weight: 600; }
+.pub-summary { font-size: 0.93rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 10px; }
+/* Status badge at the start of the venue line */
+.badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 1px 7px;
+    margin-right: 6px;
+    border-radius: 4px;
+    vertical-align: 1px;
+    border: 1px solid transparent;
+}
+.badge--accepted { color: #1f6b3a; background: #e5f3e9; border-color: #bfe0c9; }
+.badge--review   { color: #8a5a00; background: #fdf1d8; border-color: #f0d9a4; }
+:root[data-theme="dark"] .badge--accepted { color: #8fd6a6; background: #15281c; border-color: #244a31; }
+:root[data-theme="dark"] .badge--review   { color: #f0c66e; background: #2c2412; border-color: #4f3f1c; }
 .pub-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .pub-links a {
     font-size: 0.8rem;
@@ -396,7 +417,7 @@ section { padding: 0; }
     font-size: 0.95rem;
 }
 /* Thumbnail that loops a robot clip and crossfades to the poster on hover */
-.pub-thumb--swap { position: relative; aspect-ratio: 4 / 3; align-self: start; }
+.pub-thumb--swap { position: relative; }
 .pub-thumb--swap > a { display: block; width: 100%; height: 100%; }
 .pub-thumb--swap .pub-thumb-alt {
     position: absolute; inset: 0;
@@ -411,7 +432,7 @@ section { padding: 0; }
 }
 @media (max-width: 640px) {
     .pub { grid-template-columns: 1fr; gap: 12px; }
-    .pub-thumb { width: 100%; max-width: 260px; }
+    .pub-thumb { width: 100%; max-width: 320px; }
 }
 
 /* Status line under the Research heading */
@@ -505,9 +526,9 @@ section { padding: 0; }
          hyphenate-limit  avoids stranding one or two letters
          overflow-wrap    last resort for a token wider than the column
          text-wrap:pretty lets the browser look ahead when choosing breaks */
-    text-align: justify;
-    hyphens: auto;
-    -webkit-hyphens: auto;
+    text-align: left;
+    hyphens: manual;
+    -webkit-hyphens: manual;
     -webkit-hyphenate-limit-before: 3;
     -webkit-hyphenate-limit-after: 3;
     hyphenate-limit-chars: 6 3 3;
@@ -600,6 +621,13 @@ section { padding: 0; }
 main { text-align: justify; hyphens: auto; }
 main h1, main h2, main h3, main h4,
 .pub-title, .section-title, .nav-links, .card-foot { text-align: left; }
+/* Narrow columns (papers, news, cards) read better ragged-right: justification
+   stretches short lines into rivers, so only the wide bio prose stays justified. */
+.pub, .news, .card-body, .highlights {
+    text-align: left;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+}
 .prose h2 { font-size: 1.35rem; margin: 32px 0 14px; }
 .prose ul { margin: 0 0 16px 1.2em; }
 .prose li { margin-bottom: 6px; }

@@ -419,8 +419,10 @@ section { padding: 0; }
 }
 .badge--accepted { color: #1f6b3a; background: #e5f3e9; border-color: #bfe0c9; }
 .badge--review   { color: #8a5a00; background: #fdf1d8; border-color: #f0d9a4; }
+.badge--oral     { color: #fff; background: var(--accent); border-color: var(--accent); }
 :root[data-theme="dark"] .badge--accepted { color: #8fd6a6; background: #15281c; border-color: #244a31; }
 :root[data-theme="dark"] .badge--review   { color: #f0c66e; background: #2c2412; border-color: #4f3f1c; }
+:root[data-theme="dark"] .badge--oral     { color: #0f1216; }
 .pub-links { display: flex; flex-wrap: wrap; gap: 8px; }
 .pub-links a {
     font-size: 0.8rem;
@@ -469,6 +471,24 @@ section { padding: 0; }
     .pub { grid-template-columns: 1fr; gap: 12px; }
     .pub-thumb { width: 100%; max-width: 320px; }
 }
+
+/* Affiliation logo strip on the home page */
+.affils { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
+.affils-label {
+    font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--text-faint); margin-right: 4px;
+}
+.affil {
+    height: 48px; padding: 8px 14px;
+    background: #fff; border: 1px solid var(--border); border-radius: 10px;
+    display: flex; align-items: center;
+    filter: grayscale(1); opacity: 0.8;
+    transition: filter 0.2s ease, opacity 0.2s ease, border-color 0.2s ease;
+}
+.affil img { height: 100%; width: auto; display: block; }
+.affil-name { margin-left: 10px; font-size: 0.88rem; font-weight: 600; color: #1b1b1a; white-space: nowrap; }
+.affil:hover, .affil:focus-visible { filter: none; opacity: 1; border-color: var(--border-strong); }
+:root[data-theme="dark"] .affil { opacity: 0.85; }
 
 /* Status line under the Research heading */
 .status-line {
@@ -658,7 +678,7 @@ main h1, main h2, main h3, main h4,
 .pub-title, .section-title, .nav-links, .card-foot { text-align: left; }
 /* Narrow columns (papers, news, cards) read better ragged-right: justification
    stretches short lines into rivers, so only the wide bio prose stays justified. */
-.pub, .news, .card-body, .highlights {
+.pub, .news, .card-body, .highlights, .entry {
     text-align: left;
     hyphens: manual;
     -webkit-hyphens: manual;
@@ -687,6 +707,28 @@ main h1, main h2, main h3, main h4,
 .entry .what h3 { font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 2px; }
 .entry .what .org { color: var(--accent); font-size: 0.95rem; }
 .entry .what p { color: var(--text-muted); font-size: 0.93rem; margin-top: 6px; }
+/* Organization mark beside each entry: logo tile, or initials where no logo is available */
+.entry .what:has(.org-mark) { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; }
+.entry .what:has(.org-mark) > :not(.org-mark) { grid-column: 2; }
+.org-mark {
+    grid-column: 1; grid-row: 1 / span 3;
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    padding: 4px;
+}
+.org-mark img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.org-mark--text {
+    background: var(--bg-soft);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
 @media (max-width: 640px) {
     .entry { grid-template-columns: 1fr; gap: 4px; }
 }

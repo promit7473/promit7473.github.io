@@ -66,7 +66,7 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-    <link rel="stylesheet" href="styles.css?v=20261211b">
+    <link rel="stylesheet" href="styles.css?v=20261211c">
 </head>
 <body class="onepage">
     <div id="nav-placeholder"></div>
@@ -196,9 +196,10 @@
                         <a href="assets/posters/iros2026_escape_without_a_recipe_poster.pdf" target="_blank" rel="noopener"><i class="fas fa-image"></i> Poster</a>
                     </div>
                     <p class="pub-summary">
-                        Wheel entrapment in loose regolith has crippled real planetary missions (e.g., NASA's Spirit rover).
-                        We learn a maneuver-agnostic recovery policy in deformable granular dynamics, restoring mobility
-                        without a prescribed escape recipe.
+                        In a grain-level granular simulation of Mars regolith, a recurrent policy trained without any
+                        prescribed escape maneuver frees a deeply trapped rover in 26 of 32 trials, against 7 of 32 for the
+                        best of ten scripted recovery controllers. A matched-noise ablation escapes 0 of 32, so the recovery
+                        comes from learned action structure, not wheel motion alone.
                     </p>
                 </div>
             </div>
@@ -310,7 +311,7 @@
             <div class="entry">
                 <span class="org-mark"><img src="assets/images/logos/ieee_ras.png" alt="IEEE RAS logo" loading="lazy"></span>
                 <div class="what">
-                    <h3>Chair, IEEE Robotics &amp; Automation Society</h3>
+                    <h3>Chair, IEEE RAS Student Branch Chapter</h3>
                     <div class="org">University of Dhaka (Chair 2025–2026; Student Activity Secretary 2023–2024)</div>
                     <div class="when">2023 – 2026</div>
                     <p>Led chapter activities, events, and research collaborations promoting robotics and automation among students.</p>
@@ -337,7 +338,7 @@
                     <div class="card-media"><img src="assets/images/skylink_f405_revc.jpg" alt="SkyLink F405 Rev C, an 8-layer connected flight-controller PCB, 3D render" loading="lazy"></div>
                     <div class="card-body">
                         <h3>SkyLink F405: 8-Layer Connected Flight Controller</h3>
-                        <p>A 75 x 75 mm flight controller that flies (STM32F405, ArduPilot), encodes 1080p30 H.264 video (Rockchip RV1106) and stays online over 4G LTE (Quectel EG25-G), so AI experiments run from a laptop over the internet with no companion computer. Eight impedance-controlled layers, fabrication-ready: zero DRC violations with schematic parity, USB 2.0 high-speed skew 17.9 ps against a 25 ps limit.</p>
+                        <p>A 75 x 75 mm flight controller designed to fly ArduPilot (STM32F405), encode 1080p30 H.264 video (Rockchip RV1106) and stay online over 4G LTE (Quectel EG25-G), so AI experiments can run from a laptop over the internet with no companion computer. Eight impedance-controlled layers. Status: layout verified and fabrication-ready, not yet built: zero DRC violations with schematic parity, USB 2.0 high-speed skew 17.9 ps against a 25 ps limit.</p>
                         <div class="tags"><span class="tag">KiCad</span><span class="tag">8-layer PCB</span><span class="tag">4G LTE</span><span class="tag">ArduPilot</span></div>
                         <div class="card-foot"><span class="wip">Fabrication-ready</span><a href="https://github.com/promit7473/skylink-f405" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                     </div>
@@ -388,7 +389,7 @@
                                 <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/warehouse_benchmark.jpg" aria-label="Mobile robot navigating a simulated warehouse"><source src="assets/gifs/warehouse_benchmark.mp4" type="video/mp4"></video></div>
                                 <div class="card-body">
                                     <h3>WarehouseBenchmark</h3>
-                                    <p>A 31.8 × 54 m digital-twin warehouse benchmarking PPO, SAC, and TD3 for autonomous navigation on a Clearpath Jackal with realistic LiDAR perception and localization noise. Curriculum learning and domain randomization close the sim-to-real gap.</p>
+                                    <p>A 31.8 × 54 m digital-twin warehouse benchmarking PPO, SAC, and TD3 for autonomous navigation on a Clearpath Jackal with realistic LiDAR perception and localization noise. Curriculum learning and domain randomization target sim-to-real transfer; all results so far are in simulation.</p>
                                     <div class="tags"><span class="tag">Deep RL</span><span class="tag">Isaac Lab</span><span class="tag">ROS 2</span><span class="tag">PPO/SAC/TD3</span></div>
                                     <div class="card-foot"><span></span><a href="https://github.com/promit7473/WarehouseBenchmark" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                                 </div>
@@ -397,7 +398,7 @@
                                 <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/iiwa_planning.jpg" aria-label="Robot arm following an RRT* planned path around obstacles"><source src="assets/gifs/iiwa_planning.mp4" type="video/mp4"></video></div>
                                 <div class="card-body">
                                     <h3>RRT* Motion Planning in 7-DOF Configuration Space</h3>
-                                    <p>Asymptotically optimal RRT* for a redundant KUKA iiwa, written from first principles in NumPy. The arm carries a mug past a non-convex mesh obstacle, searching the full 7-D joint space with the payload checked as moving geometry, not just the arm. Converges to within 0.16% of the analytic optimum.</p>
+                                    <p>Asymptotically optimal RRT* for a redundant KUKA iiwa, written from first principles in NumPy. The arm carries a mug past a non-convex mesh obstacle, searching the full 7-D joint space with the payload checked as moving geometry, not just the arm. On a 2-D test with a known optimum it converges to within 0.16% at 8,000 samples; in 7-D, with a practical budget, nearly all improvement comes from shortcutting, which I report rather than hide.</p>
                                     <div class="tags"><span class="tag">RRT*</span><span class="tag">Motion Planning</span><span class="tag">Redundancy</span><span class="tag">PyBullet</span><span class="tag">7-DOF</span></div>
                                     <div class="card-foot"><span></span><a href="https://github.com/promit7473/manipulator_motion_planning" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                                 </div>
@@ -439,7 +440,7 @@
         <section class="op-card" id="awards">
             <h2 class="op-heading">Honors &amp; awards</h2>
             <ul class="news">
-                <li><span class="date">2026</span><span class="item"><span class="org-text">Selected</span>, University of Tokyo GCI World, Matsuo-Iwasawa Lab data-science course (from 25,000+ applicants in 120+ countries).</span></li>
+                <li><span class="date">2026</span><span class="item"><span class="org-text">Selected</span>, University of Tokyo GCI World, Matsuo-Iwasawa Lab data-science course (Sep to Dec 2026).</span></li>
                 <li><span class="date">2025</span><span class="item"><span class="org-text">8th place</span>, DU AI Challenge, University of Dhaka.</span></li>
                 <li><span class="date">2021</span><span class="item"><span class="org-text">4th place</span>, Bangladesh Olympiad on Astronomy &amp; Astrophysics.</span></li>
                 <li><span class="date">2021</span><span class="item"><span class="org-text">Rank 62</span>, HSC examination, Sylhet Board.</span></li>

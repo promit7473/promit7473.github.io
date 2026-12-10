@@ -1275,7 +1275,7 @@ body.onepage .op-btn {
 }
 body.onepage .op-btn:hover { color: #fff; transform: translateY(-1px); filter: brightness(1.06); }
 body.onepage .op-btn--dark { background: linear-gradient(180deg, #3a4048, #24292f); }
-body.onepage .op-btn--orange { background: linear-gradient(180deg, #d96d20, #C45A0E); }
+body.onepage .op-btn--orange { background: linear-gradient(180deg, #c25a12, #a84a08); }
 body.onepage .op-btn-ic {
     width: 30px; height: 30px; flex: none; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
@@ -1283,7 +1283,7 @@ body.onepage .op-btn-ic {
 }
 body.onepage .op-btn-txt { display: flex; flex-direction: column; line-height: 1.15; flex: 1; }
 body.onepage .op-btn-title { font-size: 0.82rem; font-weight: 700; }
-body.onepage .op-btn-sub { font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; }
+body.onepage .op-btn-sub { font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.95; }
 body.onepage .op-btn-arrow { opacity: 0.75; font-size: 0.85rem; }
 body.onepage .op-note { font-size: 0.72rem; color: #777; max-width: 230px; margin: 6px auto 0; line-height: 1.45; }
 

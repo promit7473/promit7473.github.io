@@ -8,9 +8,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <title>Meraj Hossain Promit</title>
+    <title>Meraj Hossain Promit | Robotics &amp; Robot Learning</title>
     <meta name="description" content="Meraj Hossain Promit, robotics and mechatronics researcher working on reinforcement learning for locomotion, learning-based control, and Sim2Real robot learning. Prospective PhD student.">
-    <meta name="keywords" content="reinforcement learning, robot learning, Sim2Real, locomotion, safe RL, ROS2, Isaac Lab, PhD applicant, University of Dhaka, MARVEL Lab">
+    <meta name="keywords" content="reinforcement learning, robot learning, Sim2Real, locomotion, safe RL, ROS 2, Isaac Lab, PhD applicant, University of Dhaka, MARVEL Lab">
     <meta name="author" content="Meraj Hossain Promit">
     <link rel="canonical" href="https://promit7473.github.io/">
 
@@ -23,7 +23,7 @@
     <meta property="og:site_name" content="Meraj Hossain Promit">
 
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Meraj Hossain Promit - Robotics & RL Researcher">
     <meta name="twitter:description" content="Robotics and mechatronics researcher working on reinforcement learning for locomotion, learning-based control, and Sim2Real robot learning.">
     <meta name="twitter:image" content="https://promit7473.github.io/assets/images/promit_port_drone.jpg">
@@ -41,10 +41,6 @@
             "@type": "Organization",
             "name": "MARVEL Lab, University of Dhaka"
         },
-        "alumniOf": {
-            "@type": "CollegeOrUniversity",
-            "name": "University of Dhaka"
-        },
         "email": "merajhossainpromit@gmail.com",
         "sameAs": [
             "https://github.com/promit7473",
@@ -58,7 +54,7 @@
             "Sim2Real Transfer",
             "Locomotion",
             "Safe RL",
-            "ROS2",
+            "ROS 2",
             "Isaac Lab",
             "Learning-based Control"
         ]
@@ -70,7 +66,7 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-    <link rel="stylesheet" href="styles.css?v=20261211a">
+    <link rel="stylesheet" href="styles.css?v=20261211b">
 </head>
 <body class="onepage">
     <div id="nav-placeholder"></div>
@@ -240,11 +236,11 @@
                     <div class="org">University of Dhaka &middot; Supervisor: Dr. Sejuti Rahman</div>
                     <div class="when">Apr 2025 – Present</div>
                     <p>
-                        Lead author on DRL controllers that recover rover mobility in deformable Mars regolith. Designed
-                        yaw-projected reward shaping with entrapment-gated slip penalties (a safety-style constraint) and
-                        built large-scale, multi-GPU training and evaluation pipelines. The resulting paper,
-                        <em>Escape Without a Recipe: Maneuver-Agnostic Mars Rover Recovery from Granular Entrapment</em>, was
-                        accepted to the Space Robotics Workshop at IEEE/RSJ IROS 2026 (poster).
+                        Three lines of work on making robots act safely when their own estimates may be wrong.
+                        Lead author on DRL recovery policies for a Mars rover trapped in deformable regolith, trained on multi-GPU
+                        pipelines I built (IROS 2026 Space Robotics Workshop, poster); co-first author on onboard look-ahead risk for
+                        humanoid tool use (Humanoids 2026 workshop, oral); and lead author on TrustLoc, deciding when a
+                        map match can be trusted for GPS-denied UAV localization (RSS 2027, under review).
                     </p>
                 </div>
             </div>
@@ -299,7 +295,7 @@
                     <h3>ROS Development Intern</h3>
                     <div class="org">Karthikesh Robotics Pvt. Ltd., Chennai (Remote)</div>
                     <div class="when">Jun 2025 – Aug 2025</div>
-                    <p>Developed autonomous robots for industrial and educational use with ROS2 navigation and perception stacks.</p>
+                    <p>Developed autonomous robots for industrial and educational use with ROS 2 navigation and perception stacks.</p>
                 </div>
             </div>
             <div class="entry">
@@ -331,7 +327,7 @@
                     <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/skylock_real_flight.jpg" aria-label="Real drone following a locked person, operator console view"><source src="assets/gifs/skylock_real_flight.mp4" type="video/mp4"></video></div>
                     <div class="card-body">
                         <h3>SkyLock: Latency-Robust Person Following with Offboard Perception</h3>
-                        <p>Click a person in the drone's video and a real PX4 drone follows them. The detector runs on an office GPU server while the drone flies in the field: video and commands cross radio and a Tailscale VPN, with a 0.23 s measured command round trip. Perception (YOLO11-L, camera-motion compensation, ByteTrack with colour re-ID) runs at about 40 Hz; timestamps, prediction and a watchdog at every hop keep the loop safe.</p>
+                        <p>Click a person in the drone's video and a real PX4 drone follows them. The detector runs on an office GPU server while the drone flies in the field: video and commands cross radio and a Tailscale VPN, with a 0.23 s measured command round trip. Perception (YOLO11-L, camera-motion compensation, ByteTrack with color re-ID) runs at about 40 Hz; timestamps, prediction and a watchdog at every hop keep the loop safe.</p>
                         <div class="tags"><span class="tag">ROS 2</span><span class="tag">PX4</span><span class="tag">YOLO11</span><span class="tag">ByteTrack</span><span class="tag">Tailscale</span><span class="tag">Real flight</span></div>
                         <div class="card-foot"><span></span><a href="https://github.com/promit7473/skylock" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                     </div>
@@ -348,16 +344,16 @@
                 </article>
 
                 <article class="card" data-category="nav control" data-reveal>
-                                <div class="card-media"><img src="assets/gifs/albatross_maritime.gif" alt="ALBATROSS demo" loading="lazy"></div>
+                                <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/albatross_maritime.jpg" aria-label="Simulated patrol drone flying over Chattogram port, ground-station view"><source src="assets/gifs/albatross_maritime.mp4" type="video/mp4"></video></div>
                                 <div class="card-body">
                                     <h3>ALBATROSS: Autonomous Maritime Patrol UAV</h3>
                                     <p>A software-in-the-loop autonomous maritime-patrol drone for Chattogram port. PX4 SITL and Gazebo render the flight over real satellite terrain while a ROS 2 planner builds exclusion-aware waypoints with an A* search that keeps the aircraft out of every no-fly zone, even when a target is dropped inside one. A browser ground station adds a live 2D and 3D map, a multi-waypoint mission editor with per-waypoint height, and a real-time chase-camera feed rendered from the simulator.</p>
-                                    <div class="tags"><span class="tag">PX4</span><span class="tag">Gazebo</span><span class="tag">ROS2</span><span class="tag">MAVLink</span><span class="tag">Path planning</span><span class="tag">Web GCS</span></div>
+                                    <div class="tags"><span class="tag">PX4</span><span class="tag">Gazebo</span><span class="tag">ROS 2</span><span class="tag">MAVLink</span><span class="tag">Path planning</span><span class="tag">Web GCS</span></div>
                                     <div class="card-foot"><span></span><a href="https://github.com/promit7473/ALBATROSS" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                                 </div>
                             </article>
                 <article class="card" data-category="control" data-reveal>
-                                <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/stm32_flight_controller.mp4" type="video/mp4"></video></div>
+                                <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/stm32_flight_controller.jpg" aria-label="Quadcopter on the bare-metal STM32 flight controller lifting off a grass field"><source src="assets/gifs/stm32_flight_controller.mp4" type="video/mp4"></video></div>
                                 <div class="card-body">
                                     <h3>STM32 Quadcopter Flight Controller</h3>
                                     <p>A bare-metal flight controller on an STM32F103, closing six control loops at 250 Hz with no RTOS and no flight stack. Gyro, accelerometer, magnetometer, barometer and GPS are fused by a complementary filter into an attitude and position estimate, feeding a rate-PID cascade and motor mixer. Built in 2023 and flown, re-tuned and upgraded across my undergraduate years.</p>
@@ -376,29 +372,29 @@
                     </div>
                 </article>
                 <article class="card" data-category="manipulation control" data-reveal>
-                                <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/iiwa_kinematics.mp4" type="video/mp4"></video></div>
+                                <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/iiwa_kinematics.jpg" aria-label="Simulated robot arm tracking a target with its kinematics solver"><source src="assets/gifs/iiwa_kinematics.mp4" type="video/mp4"></video></div>
                                 <div class="card-body">
                                     <h3>Manipulator Kinematics and Dynamics from Scratch</h3>
                                     <p>From-scratch kinematics and dynamics in NumPy for two arms, a 6-DOF UR5e and a 7-DOF KUKA iiwa, validated against official URDFs to 1.5e-7. Caught a sign error in the UR5e DH table that left the model 1.998 m off. Numerical IK with damped least squares, Cartesian paths via quintic blending and quaternion slerp. No MoveIt, KDL, or Pinocchio.</p>
-                                    <div class="tags"><span class="tag">ROS2</span><span class="tag">Kinematics</span><span class="tag">Numerical IK</span><span class="tag">Redundancy</span><span class="tag">Dynamics</span><span class="tag">PyBullet</span></div>
+                                    <div class="tags"><span class="tag">ROS 2</span><span class="tag">Kinematics</span><span class="tag">Numerical IK</span><span class="tag">Redundancy</span><span class="tag">Dynamics</span><span class="tag">PyBullet</span></div>
                                     <div class="card-foot"><span></span><a href="https://github.com/promit7473/manipulator_math2sim" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                                 </div>
                             </article>
             </div>
             <details class="op-more">
-                <summary>Show all 10 projects</summary>
+                <summary>Show 4 more projects</summary>
                 <div class="card-grid card-grid-3">
                 <article class="card" data-category="rl nav" data-reveal>
-                                <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/warehouse_benchmark.mp4" type="video/mp4"></video></div>
+                                <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/warehouse_benchmark.jpg" aria-label="Mobile robot navigating a simulated warehouse"><source src="assets/gifs/warehouse_benchmark.mp4" type="video/mp4"></video></div>
                                 <div class="card-body">
                                     <h3>WarehouseBenchmark</h3>
                                     <p>A 31.8 × 54 m digital-twin warehouse benchmarking PPO, SAC, and TD3 for autonomous navigation on a Clearpath Jackal with realistic LiDAR perception and localization noise. Curriculum learning and domain randomization close the sim-to-real gap.</p>
-                                    <div class="tags"><span class="tag">Deep RL</span><span class="tag">Isaac Lab</span><span class="tag">ROS2</span><span class="tag">PPO/SAC/TD3</span></div>
+                                    <div class="tags"><span class="tag">Deep RL</span><span class="tag">Isaac Lab</span><span class="tag">ROS 2</span><span class="tag">PPO/SAC/TD3</span></div>
                                     <div class="card-foot"><span></span><a href="https://github.com/promit7473/WarehouseBenchmark" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                                 </div>
                             </article>
                 <article class="card" data-category="manipulation control" data-reveal>
-                                <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/iiwa_planning.mp4" type="video/mp4"></video></div>
+                                <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/iiwa_planning.jpg" aria-label="Robot arm following an RRT* planned path around obstacles"><source src="assets/gifs/iiwa_planning.mp4" type="video/mp4"></video></div>
                                 <div class="card-body">
                                     <h3>RRT* Motion Planning in 7-DOF Configuration Space</h3>
                                     <p>Asymptotically optimal RRT* for a redundant KUKA iiwa, written from first principles in NumPy. The arm carries a mug past a non-convex mesh obstacle, searching the full 7-D joint space with the payload checked as moving geometry, not just the arm. Converges to within 0.16% of the analytic optimum.</p>
@@ -407,7 +403,7 @@
                                 </div>
                             </article>
                     <article class="card" data-category="control" data-reveal>
-                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/intelis_drone_sim.mp4" type="video/mp4"></video></div>
+                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/intelis_drone_sim.jpg" aria-label="Hexacopter flying in simulation"><source src="assets/gifs/intelis_drone_sim.mp4" type="video/mp4"></video></div>
                                     <div class="card-body">
                                         <h3>Hexacopter Power and Endurance Model</h3>
                                         <p>A power and endurance model for a Tarot 680 hexacopter, published as a calculator you can fly in the browser. Momentum theory with Glauert inflow splits the battery-side draw into induced, profile, parasite and avionics terms, so the forward-flight power dip falls out of the physics rather than a curve fit. Anchored to a measured 3.25 A per motor at hover, and it pulls live wind and temperature to recompute range along a chosen track.</p>
@@ -416,10 +412,10 @@
                                     </div>
                                 </article>
                     <article class="card" data-category="swarm" data-reveal>
-                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata"><source src="assets/gifs/swarm_robotics.mp4" type="video/mp4"></video></div>
+                                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/swarm_robotics.jpg" aria-label="Boids flocking around obstacles in a 2D simulation"><source src="assets/gifs/swarm_robotics.mp4" type="video/mp4"></video></div>
                                     <div class="card-body">
                                         <h3>Reynolds Swarm</h3>
-                                        <p>A vectorised Python flocking simulation implementing Craig Reynolds' boid model with five steering rules — separation, alignment, cohesion, obstacle avoidance, and boundary — plus measured order parameters (polarization, milling, nearest-neighbour distance). Boids are coloured by heading so the order parameter is visible: a disordered flock is a rainbow, an aligned one collapses to a single hue. 94 tests, zero obstacle penetrations.</p>
+                                        <p>A vectorized Python flocking simulation implementing Craig Reynolds' boid model with five steering rules (separation, alignment, cohesion, obstacle avoidance, and boundary) plus measured order parameters (polarization, milling, nearest-neighbor distance). Boids are colored by heading so the order parameter is visible: a disordered flock is a rainbow, an aligned one collapses to a single hue. 94 tests, zero obstacle penetrations.</p>
                                         <div class="tags"><span class="tag">Swarm</span><span class="tag">Multi-agent</span><span class="tag">Flocking</span><span class="tag">NumPy</span></div>
                                         <div class="card-foot"><span></span><a href="https://github.com/promit7473/reynolds-swarm" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                                     </div>
@@ -432,9 +428,9 @@
             <h2 class="op-heading">Skills</h2>
             <ul class="skill-lines">
                 <li><b>Robot learning:</b> PyTorch, NVIDIA Isaac Lab, PPO / SAC / TD3, reward shaping, domain randomization, curriculum learning, Sim2Real</li>
-                <li><b>Robotics &amp; simulation:</b> ROS2, Gazebo, Nav2, MoveIt, SLAM, OpenCV</li>
+                <li><b>Robotics &amp; simulation:</b> ROS 2, Gazebo, Nav2, MoveIt, SLAM, OpenCV</li>
                 <li><b>Drones &amp; UAVs:</b> DJI Dock 3, Matrice 4TD, DJI FlightHub 2, registered DJI Developer, PX4, MAVLink</li>
-                <li><b>Programming &amp; systems:</b> Python, C / C++ (learning CUDA), Bash, Git, Linux</li>
+                <li><b>Programming &amp; systems:</b> Python, C / C++, Bash, Git, Linux</li>
                 <li><b>Hardware &amp; CAD:</b> STM32, Raspberry Pi, Fusion 360, ANSYS, PCB design</li>
                 <li><b>Coursework:</b> Artificial Intelligence, Intelligent Systems &amp; Robotics, Advanced Robotics, Control Systems Design, Robot Vision &amp; Image Processing, DSP, Linear Algebra, Probability &amp; Statistics</li>
             </ul>
@@ -443,6 +439,7 @@
         <section class="op-card" id="awards">
             <h2 class="op-heading">Honors &amp; awards</h2>
             <ul class="news">
+                <li><span class="date">2026</span><span class="item"><span class="org-text">Selected</span>, University of Tokyo GCI World, Matsuo-Iwasawa Lab data-science course (from 25,000+ applicants in 120+ countries).</span></li>
                 <li><span class="date">2025</span><span class="item"><span class="org-text">8th place</span>, DU AI Challenge, University of Dhaka.</span></li>
                 <li><span class="date">2021</span><span class="item"><span class="org-text">4th place</span>, Bangladesh Olympiad on Astronomy &amp; Astrophysics.</span></li>
                 <li><span class="date">2021</span><span class="item"><span class="org-text">Rank 62</span>, HSC examination, Sylhet Board.</span></li>

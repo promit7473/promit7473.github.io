@@ -101,6 +101,7 @@
             </div>
             <div class="footer-social">
                 <a href="https://github.com/promit7473" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://scholar.google.com/citations?user=z-VDe10AAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a>
                 <a href="https://linkedin.com/in/mhpromit7473" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
                 <a href="mailto:merajhossainpromit@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
                 <a href="${sub}${CV_PATH}" target="_blank" rel="noopener" aria-label="CV"><i class="fas fa-file-lines"></i></a>

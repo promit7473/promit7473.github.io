@@ -5,7 +5,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Gentle fade-in for cards / entries as they enter the viewport
     const revealables = document.querySelectorAll('[data-reveal]');
-    if (revealables.length && 'IntersectionObserver' in window) {
+    const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (revealables.length && 'IntersectionObserver' in window && !reduceMotion) {
         const io = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (entry.isIntersecting) {

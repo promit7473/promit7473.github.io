@@ -30,8 +30,8 @@
 
         const links = [
             ['index.html#about',        'About',        'about'],
-            ['index.html#publications', 'Publications', 'publications'],
             ['index.html#news',         'News',         'news'],
+            ['index.html#publications', 'Publications', 'publications'],
             ['index.html#experience',   'Experience',   'experience'],
             ['index.html#projects',     'Projects',     'projects'],
             ['index.html#contact',      'Contact',      'contact'],

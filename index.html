@@ -66,7 +66,7 @@
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
-    <link rel="stylesheet" href="styles.css?v=20261211c">
+    <link rel="stylesheet" href="styles.css?v=20261211f">
 </head>
 <body class="onepage">
     <div id="nav-placeholder"></div>
@@ -93,7 +93,6 @@
                 <h1 class="op-name">Meraj Hossain Promit</h1>
                 <div class="op-role">Robotics @ <a class="org-link" href="https://www.du.ac.bd/" target="_blank" rel="noopener">University of Dhaka</a></div>
                 <div class="op-affil">Embedded Systems Engineer &amp; Drone Pilot @ <a class="org-link" href="https://intelissolution.com/" target="_blank" rel="noopener">Intelis</a></div>
-                <div class="op-affil">Registered AI Developer @ <a class="org-link" href="https://developer.dji.com/" target="_blank" rel="noopener">DJI</a></div>
                 <div class="op-email">Email: <a href="mailto:merajhossainpromit@gmail.com">merajhossainpromit@gmail.com</a></div>
                 <div class="op-cta">
                     <a class="op-btn op-btn--dark" href="cv/Meraj_Hossain_Promit_CV.pdf" target="_blank" rel="noopener">
@@ -115,7 +114,6 @@
                 <a class="affil" href="https://www.du.ac.bd/" target="_blank" rel="noopener" title="University of Dhaka"><img src="assets/images/logos/dhaka.png" alt="University of Dhaka"></a>
                 <a class="affil affil--wide" href="https://marvel-lab-du.github.io/" target="_blank" rel="noopener" title="MARVEL Lab, University of Dhaka"><img src="assets/images/logos/marvel.png" alt="MARVEL Lab"></a>
                 <a class="affil" href="https://intelissolution.com/" target="_blank" rel="noopener" title="Intelis Solution Ltd."><img src="assets/images/logos/intelis.png" alt="Intelis Solution Ltd."></a>
-                <a class="affil" href="https://developer.dji.com/" target="_blank" rel="noopener" title="Registered DJI Developer"><img src="assets/images/logos/dji.png" alt="DJI Developer"></a>
                 <a class="affil" href="https://www.ieee.org/" target="_blank" rel="noopener" title="IEEE"><img src="assets/images/logos/ieee.png" alt="IEEE"></a>
                 <a class="affil affil--wide" href="https://www.ieee-ras.org/" target="_blank" rel="noopener" title="IEEE Robotics and Automation Society"><img src="assets/images/logos/ieee_ras_full.png" alt="IEEE Robotics and Automation Society"></a>
                 <span class="affil" title="Sylhet MC College"><img src="assets/images/logos/mc_college.png" alt="Sylhet MC College"></span>
@@ -145,19 +143,7 @@
 
         <section class="op-card" id="publications">
             <h2 class="op-heading">Publications</h2>
-            <div class="pub" id="pub-trustloc" data-reveal>
-                <div class="pub-thumb"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/trustloc_four_flights.jpg" aria-label="Four real fixed-wing flights after GPS is cut, over town, park, city and mixed terrain, with the TrustLoc estimate tracking the true path"><source src="assets/gifs/trustloc_four_flights.mp4" type="video/mp4"></video></div>
-                <div>
-                    <div class="pub-title"><span class="hl">Trust</span>Loc: Deciding Which Map Matches to Trust in GPS-Denied UAV Self-Localization</div>
-                    <div class="pub-authors"><span class="me">Meraj Hossain Promit</span>, Hirat Rahman Rahi, and Sejuti Rahman</div>
-                    <div class="pub-venue"><span class="venue-chip">Robotics: Science and Systems (RSS), 2027</span> <span class="status-red">(Under Review)</span></div>
-                    <p class="pub-summary">
-                        A UAV that loses GPS can locate itself by matching its camera view to a map, but one false match
-                        can throw it a hundred meters off. TrustLoc admits a match only when it agrees with its own
-                        prediction, holding 3.3 to 5.9 m RMS error on real fixed-wing flights after GPS is withheld.
-                    </p>
-                </div>
-            </div>
+            <h3 class="op-subheading">Workshop papers</h3>
             <div class="pub" id="pub-imagine" data-reveal>
                 <div class="pub-thumb pub-thumb--swap"><a href="https://imagine-before-you-stop.github.io" target="_blank" rel="noopener" aria-label="Imagine Before You Stop project page">
                     <video autoplay loop muted playsinline preload="metadata" poster="assets/images/imagine_four_scenes.jpg" aria-label="Four tool-use scenes with a simulated Unitree G1 humanoid working at tables"><source src="assets/gifs/imagine_four_scenes.mp4" type="video/mp4"></video>
@@ -205,6 +191,20 @@
             </div>
 
 
+            <h3 class="op-subheading">Under review</h3>
+            <div class="pub" id="pub-trustloc" data-reveal>
+                <div class="pub-thumb"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/trustloc_four_flights.jpg" aria-label="Four real fixed-wing flights after GPS is cut, over town, park, city and mixed terrain, with the TrustLoc estimate tracking the true path"><source src="assets/gifs/trustloc_four_flights.mp4" type="video/mp4"></video></div>
+                <div>
+                    <div class="pub-title"><span class="hl">Trust</span>Loc: Deciding Which Map Matches to Trust in GPS-Denied UAV Self-Localization</div>
+                    <div class="pub-authors"><span class="me">Meraj Hossain Promit</span>, Hirat Rahman Rahi, and Sejuti Rahman</div>
+                    <div class="pub-venue"><span class="venue-chip">Submitted to Robotics: Science and Systems (RSS), 2027</span></div>
+                    <p class="pub-summary">
+                        A UAV that loses GPS can locate itself by matching its camera view to a map, but one false match
+                        can throw it a hundred meters off. TrustLoc admits a match only when it agrees with its own
+                        prediction, holding 3.3 to 5.9 m RMS error on real fixed-wing flights after GPS is withheld.
+                    </p>
+                </div>
+            </div>
         </section>
 
         <section class="op-card" id="experience">
@@ -278,16 +278,8 @@
                     <div class="org">Intelis Solution Ltd.</div>
                     <div class="when">Jul 2026 – Present</div>
                     <p>Fly and operate a <b>DJI Dock 3</b> with the <b>Matrice 4TD</b> for maritime monitoring: automated missions planned, scheduled and run in <b>DJI FlightHub 2</b>, with launch, landing and recharging from the dock.</p>
-                    <p>Develop AI on DJI platforms (Dock 3, Matrice 4TD, FlightHub 2) as a registered DJI Developer.</p>
+                    <p>Develop AI on DJI platforms (Dock 3, Matrice 4TD, FlightHub 2) through the DJI Developer Program.</p>
                     <p>Build custom drones that follow and track a target and land autonomously, on STM32-based platforms with robust firmware, hardened telemetry and weather-resistant sensing.</p>
-                </div>
-            </div>
-            <div class="entry">
-                <span class="org-mark"><img src="assets/images/logos/dji.png" alt="DJI logo" loading="lazy"></span>
-                <div class="what">
-                    <h3>Registered AI Developer</h3>
-                    <div class="org">DJI Developer Program</div>
-                    <p>AI development on DJI platforms (Dock 3, Matrice 4TD, FlightHub 2) through my work at Intelis Solution.</p>
                 </div>
             </div>
             <div class="entry">
@@ -473,10 +465,20 @@
         </section>
 
         <section class="op-card op-visitors" id="visitors" aria-label="Visitor map">
-            <h2 class="op-heading">Visitors</h2>
-            <div class="op-map">
-                <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=QnnroxKH_VYm9sftpiGCH4aiNdhY9idFa1Qs_nvXkq8&amp;cl=dde1e6&amp;w=a&amp;co=ffffff&amp;ct=777777&amp;cmo=C45A0E&amp;cmn=1772d0"></script>
-                <noscript><a href="https://mapmyvisitors.com/web/1c9zj" title="Visit tracker"><img src="https://mapmyvisitors.com/map.png?d=QnnroxKH_VYm9sftpiGCH4aiNdhY9idFa1Qs_nvXkq8&amp;cl=dde1e6&amp;co=ffffff&amp;ct=777777&amp;cmo=C45A0E&amp;cmn=1772d0" alt="Map of site visitors"></a></noscript>
+            <div class="vis-head">
+                <h2 class="op-heading">Visitors</h2>
+                <div class="vis-stats">
+                    <span class="vis-chip"><span class="vis-live" aria-hidden="true"></span><b id="vis-count">Live</b> <span id="vis-unit">map</span></span>
+                    <span class="vis-chip vis-chip--quiet" id="vis-range">last 30 days</span>
+                </div>
+            </div>
+            <div class="op-map vis-panel">
+                <script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=QnnroxKH_VYm9sftpiGCH4aiNdhY9idFa1Qs_nvXkq8&amp;cl=d5dbe3&amp;w=a&amp;co=f4f6f9&amp;ct=8a94a3&amp;cmo=C45A0E&amp;cmn=1772d0"></script>
+                <noscript><a href="https://mapmyvisitors.com/web/1c9zj" title="Visit tracker"><img src="https://mapmyvisitors.com/map.png?d=QnnroxKH_VYm9sftpiGCH4aiNdhY9idFa1Qs_nvXkq8&amp;cl=d5dbe3&amp;co=f4f6f9&amp;ct=8a94a3&amp;cmo=C45A0E&amp;cmn=1772d0" alt="Map of site visitors"></a></noscript>
+            </div>
+            <div class="vis-legend">
+                <span><i class="vis-dot vis-dot--past"></i>Recent visitors</span>
+                <span><i class="vis-dot vis-dot--now"></i>Latest visit</span>
             </div>
         </section>
     </main>

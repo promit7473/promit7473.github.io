@@ -1477,3 +1477,46 @@ body.onepage .op-map { max-width: 680px; margin: 0 auto; }
 }
 html, body { overflow-x: clip; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #1772d0; outline-offset: 2px; border-radius: 3px; }
+/* Slim sticky section nav on the one-page home */
+body.onepage #navbar { display: block; background: rgba(255, 255, 255, 0.9); border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
+body.onepage .nav-inner { max-width: 1120px; padding: 10px 20px; }
+body.onepage .nav-brand { font-family: Arial, 'Lato', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: 0; color: #222; }
+body.onepage .nav-links { gap: 20px; }
+body.onepage .nav-links a { font-family: Arial, 'Lato', sans-serif; font-size: 0.88rem; color: #555; font-weight: 400; }
+body.onepage .nav-links a:hover, body.onepage .nav-links a.active { color: #C45A0E; }
+body.onepage .nav-links a.active::after { background: #C45A0E; height: 2px; margin-top: 2px; }
+body.onepage .nav-links .link-chip { border: 1px solid #ddd; border-radius: 999px; padding: 3px 12px; color: #222; }
+body.onepage .nav-links .link-chip:hover { border-color: #C45A0E; }
+body.onepage #mobile-menu a { font-family: Arial, 'Lato', sans-serif; }
+body.onepage .op-card[id] { scroll-margin-top: 64px; }
+body.onepage .op-subheading { margin-top: 8px; }
+/* Oral badge: quiet amber pill */
+body.onepage .award-bar { background: #fdf3e1; color: #7a4a06; border: 1px solid #ecc98a; box-shadow: none; border-radius: 999px; letter-spacing: 0.05em; }
+/* Visitor card */
+body.onepage .vis-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+body.onepage .vis-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+body.onepage .vis-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: #444; background: #fff; border: 1px solid #e3e7ec; border-radius: 999px; padding: 4px 12px; }
+body.onepage .vis-chip b { color: #222; }
+body.onepage .vis-chip--quiet { color: #6b7280; }
+body.onepage .vis-live { width: 8px; height: 8px; border-radius: 50%; background: #1772d0; box-shadow: 0 0 0 0 rgba(23, 114, 208, 0.5); animation: visPulse 2s infinite; }
+body.onepage .vis-panel { max-width: none; margin: 8px 0 0; padding: 18px; background: #f4f6f9; border: 1px solid #e6eaef; border-radius: 14px; display: flex; justify-content: center; overflow: hidden; }
+body.onepage .vis-panel .mapmyvisitors-map-control { display: block; max-width: 100%; }
+body.onepage .vis-panel .jvectormap-zoomin, body.onepage .vis-panel .jvectormap-zoomout, body.onepage .vis-panel .jvectormap-goback { display: none !important; }
+body.onepage .vis-panel .mapmyvisitors-map-container { background: transparent !important; }
+body.onepage .vis-panel .mpmvs { display: none !important; }
+body.onepage .vis-panel circle.jvectormap-marker { transform-box: fill-box; transform-origin: center; animation: visDot 2.6s ease-in-out infinite; }
+body.onepage .vis-panel circle.jvectormap-marker[fill="#1772d0"] { animation: visNow 1.6s ease-in-out infinite; }
+body.onepage .vis-legend { display: flex; gap: 18px; justify-content: center; margin-top: 12px; font-size: 0.8rem; color: #6b7280; }
+body.onepage .vis-legend span { display: inline-flex; align-items: center; gap: 6px; }
+body.onepage .vis-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+body.onepage .vis-dot--past { background: #C45A0E; opacity: 0.8; }
+body.onepage .vis-dot--now { background: #1772d0; box-shadow: 0 0 0 3px rgba(23, 114, 208, 0.2); }
+@keyframes visPulse { 0% { box-shadow: 0 0 0 0 rgba(23, 114, 208, 0.5); } 70% { box-shadow: 0 0 0 8px rgba(23, 114, 208, 0); } 100% { box-shadow: 0 0 0 0 rgba(23, 114, 208, 0); } }
+@keyframes visDot { 0%, 100% { transform: scale(1); opacity: 0.75; } 50% { transform: scale(1.35); opacity: 1; } }
+@keyframes visNow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.8); } }
+@media (prefers-reduced-motion: reduce) { body.onepage .vis-panel circle.jvectormap-marker, body.onepage .vis-live { animation: none; } }
+@media (max-width: 600px) { body.onepage .vis-panel { padding: 8px; } body.onepage .nav-inner { padding: 8px 14px; } }
+body.onepage .vis-panel circle.jvectormap-marker { r: 5.5px; stroke: #fff; stroke-width: 1.5px; fill-opacity: 0.85; }
+body.onepage .vis-panel circle.jvectormap-marker[fill="#1772d0"] { r: 7px; fill-opacity: 1; }
+body.onepage .vis-panel .mapmyvisitors-map { position: relative; }
+body.onepage .vis-panel .mapmyvisitors-map::after { content: ""; position: absolute; left: 0; bottom: 0; width: 8%; height: 20%; background: #f4f6f9; pointer-events: none; }

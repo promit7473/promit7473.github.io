@@ -39,4 +39,34 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     updateFooterClock();
     setInterval(updateFooterClock, 30000);
+
+    // Visitor card: lift the widget's own counts into the site's chips
+    const visPanel = document.querySelector('.vis-panel');
+    function syncVisitors() {
+        const v = document.querySelector('.mapmyvisitors-visitors');
+        if (!v || !v.textContent.trim()) return false;
+        const m = v.textContent.match(/([\d,]+)\s*(\w+)/);
+        if (m) {
+            document.getElementById('vis-count').textContent = m[1];
+            document.getElementById('vis-unit').textContent = m[2].toLowerCase();
+        }
+        const d = document.querySelector('.mapmyvisitors-date');
+        if (d && d.textContent.trim()) document.getElementById('vis-range').textContent = d.textContent.trim().replace(/\s*-\s*/, ' to ');
+        fitVisitors();
+        return true;
+    }
+    function fitVisitors() {
+        const ctl = document.querySelector('.vis-panel .mapmyvisitors-map-control');
+        const map = document.querySelector('.vis-panel .mapmyvisitors-map');
+        if (!ctl || !map) return;
+        ctl.style.zoom = '';
+        const avail = visPanel.clientWidth - parseFloat(getComputedStyle(visPanel).paddingLeft) * 2;
+        const w = map.offsetWidth;
+        if (w > avail && avail > 0) ctl.style.zoom = (avail / w).toFixed(3);
+    }
+    window.addEventListener('resize', fitVisitors);
+    if (visPanel && !syncVisitors()) {
+        const mo = new MutationObserver(function () { if (syncVisitors()) mo.disconnect(); });
+        mo.observe(visPanel, { childList: true, subtree: true, characterData: true });
+    }
 });

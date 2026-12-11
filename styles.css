@@ -1477,18 +1477,7 @@ body.onepage .op-map { max-width: 680px; margin: 0 auto; }
 }
 html, body { overflow-x: clip; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #1772d0; outline-offset: 2px; border-radius: 3px; }
-/* Slim sticky section nav on the one-page home */
-body.onepage #navbar { display: block; background: rgba(255, 255, 255, 0.9); border-bottom: 1px solid rgba(0, 0, 0, 0.06); }
-body.onepage .nav-inner { max-width: 1120px; padding: 10px 20px; }
-body.onepage .nav-brand { font-family: Arial, 'Lato', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: 0; color: #222; }
-body.onepage .nav-links { gap: 20px; }
-body.onepage .nav-links a { font-family: Arial, 'Lato', sans-serif; font-size: 0.88rem; color: #555; font-weight: 400; }
-body.onepage .nav-links a:hover, body.onepage .nav-links a.active { color: #C45A0E; }
-body.onepage .nav-links a.active::after { background: #C45A0E; height: 2px; margin-top: 2px; }
-body.onepage .nav-links .link-chip { border: 1px solid #ddd; border-radius: 999px; padding: 3px 12px; color: #222; }
-body.onepage .nav-links .link-chip:hover { border-color: #C45A0E; }
-body.onepage #mobile-menu a { font-family: Arial, 'Lato', sans-serif; }
-body.onepage .op-card[id] { scroll-margin-top: 64px; }
+body.onepage .op-card[id] { scroll-margin-top: 16px; }
 body.onepage .op-subheading { margin-top: 8px; }
 /* Oral badge: quiet amber pill */
 body.onepage .award-bar { background: #fdf3e1; color: #7a4a06; border: 1px solid #ecc98a; box-shadow: none; border-radius: 999px; letter-spacing: 0.05em; }
@@ -1515,7 +1504,7 @@ body.onepage .vis-dot--now { background: #1772d0; box-shadow: 0 0 0 3px rgba(23,
 @keyframes visDot { 0%, 100% { transform: scale(1); opacity: 0.75; } 50% { transform: scale(1.35); opacity: 1; } }
 @keyframes visNow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.8); } }
 @media (prefers-reduced-motion: reduce) { body.onepage .vis-panel circle.jvectormap-marker, body.onepage .vis-live { animation: none; } }
-@media (max-width: 600px) { body.onepage .vis-panel { padding: 8px; } body.onepage .nav-inner { padding: 8px 14px; } }
+@media (max-width: 600px) { body.onepage .vis-panel { padding: 8px; } }
 body.onepage .vis-panel circle.jvectormap-marker { r: 5.5px; stroke: #fff; stroke-width: 1.5px; fill-opacity: 0.85; }
 body.onepage .vis-panel circle.jvectormap-marker[fill="#1772d0"] { r: 7px; fill-opacity: 1; }
 body.onepage .vis-panel .mapmyvisitors-map { position: relative; }

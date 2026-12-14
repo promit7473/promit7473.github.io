@@ -1509,3 +1509,11 @@ body.onepage .vis-panel circle.jvectormap-marker { r: 5.5px; stroke: #fff; strok
 body.onepage .vis-panel circle.jvectormap-marker[fill="#1772d0"] { r: 7px; fill-opacity: 1; }
 body.onepage .vis-panel .mapmyvisitors-map { position: relative; }
 body.onepage .vis-panel .mapmyvisitors-map::after { content: ""; position: absolute; left: 0; bottom: 0; width: 8%; height: 20%; background: #f4f6f9; pointer-events: none; }
+
+/* Cosmetic pass, Dec 14 2026 */
+body.onepage .op-intro-text .op-links { text-align: left; }
+body.onepage a.plain-link { color: inherit; font-weight: 400; text-decoration: underline; text-decoration-color: #c9ced6; text-underline-offset: 3px; }
+body.onepage a.plain-link--strong { font-weight: 700; }
+body.onepage a.plain-link:hover { color: #C45A0E; text-decoration-color: currentColor; }
+body.onepage .pub-thumb { border: 1px solid #e3e7ee; border-radius: 12px; background: #f4f6f9; aspect-ratio: 4 / 3; box-shadow: 0 1px 3px rgba(16, 24, 40, 0.06); }
+body.onepage .pub-thumb video, body.onepage .pub-thumb > a > img:not(.pub-thumb-alt), body.onepage .pub-thumb > img { width: 100%; height: 100%; object-fit: cover; }

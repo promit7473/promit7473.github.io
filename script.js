@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const local = now.toLocaleTimeString(undefined, opts);
         const dhaka = now.toLocaleTimeString('en-US', Object.assign({ timeZone: 'Asia/Dhaka' }, opts));
         clocks.forEach(function (el) {
-            el.textContent = `Dhaka ${dhaka}  ·  your time ${local}  ·  © ${now.getFullYear()} Meraj Hossain Promit`;
+            el.textContent = `© ${now.getFullYear()} Meraj Hossain Promit`;
         });
     }
     updateFooterClock();

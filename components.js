@@ -97,7 +97,7 @@
         <div class="footer-inner">
             <div>
                 <div class="footer-brand">Meraj Hossain Promit</div>
-                <div class="footer-tag">Robot learning &middot; Reinforcement learning &middot; Sim2Real</div>
+                <div class="footer-tag">Robot learning &middot; Locomotion &middot; Sim-to-real</div>
             </div>
             <div class="footer-social">
                 <a href="https://github.com/promit7473" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>

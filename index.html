@@ -123,6 +123,7 @@
                 <section class="op-card" id="news">
             <h2 class="op-heading">News</h2>
             <ul class="news">
+                <li><span class="date">Dec 2026</span><span class="item">Deployed an onboard three-class PPE and security-guard detector on a <b>real DJI Matrice 4TD</b> using Gazebo synthetic data; <a class="org-link" href="https://github.com/promit7473/dji-m4td-safety-vest-detection" target="_blank" rel="noopener">code and weights</a> released.</span></li>
                 <li><span class="date">Dec 2026</span><span class="item">Our paper <a class="org-link" href="#pub-trustloc">TrustLoc</a> was submitted to <span class="org-text">RSS 2027</span> and is under review.</span></li>
                 <li><span class="date">Nov 2026</span><span class="item"><a class="org-link" href="https://imagine-before-you-stop.github.io" target="_blank" rel="noopener">Imagine Before You Stop</a> was accepted as an <b>oral</b> and poster at the <span class="org-text">Trustworthy Humanoid Systems Workshop</span> at <span class="org-text">Humanoids 2026</span>.</span></li>
                 <li><span class="date">Oct 2026</span><span class="item"><a class="org-link" href="#projects">SkyLock</a>, my person-tracking system, followed a walking person on a <b>real PX4 drone</b> for the first time.</span></li>
@@ -277,7 +278,7 @@
                     <div class="org">Intelis Solution Ltd.</div>
                     <div class="when">Jul 2026 – Present</div>
                     <p>Fly and operate a <b>DJI Dock 3</b> with the <b>Matrice 4TD</b> for maritime monitoring: automated missions planned, scheduled and run in <b>DJI FlightHub 2</b>, with launch, landing and recharging from the dock.</p>
-                    <p>Develop AI on DJI platforms (Dock 3, Matrice 4TD, FlightHub 2) through the DJI Developer Program.</p>
+                    <p>Develop and deploy onboard AI on DJI platforms (Dock 3, Matrice 4TD, FlightHub 2) through the DJI Developer Program, including a live INT8 safety-vest and guard detector.</p>
                     <p>Build custom drones that follow and track a target and land autonomously, on STM32-based platforms with robust firmware, hardened telemetry and weather-resistant sensing.</p>
                 </div>
             </div>
@@ -325,6 +326,16 @@
                     </div>
                 </article>
 
+                <article class="card" data-category="nav control" data-reveal>
+                    <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/m4td_safety_vest.jpg" aria-label="Live DJI Matrice 4TD camera feed tracking Safety Vest, No Safety Vest, and Security Guard across 2x to 5x zoom"><source src="assets/gifs/m4td_safety_vest.mp4" type="video/mp4"></video></div>
+                    <div class="card-body">
+                        <h3>DJI M4TD Safety Vest Detection</h3>
+                        <p>Onboard three-class safety vest and security guard detection on a real DJI Matrice 4TD NPU. Trained a patched YOLOv8-s 2K model with Gazebo Harmonic split-mesh torso data and INT8 calibration; verified live across 2x to 5x zoom (F1 0.872 on 388 unseen test images).</p>
+                        <div class="tags"><span class="tag">DJI AI Inside</span><span class="tag">YOLOv8</span><span class="tag">Gazebo</span><span class="tag">Sim2Real</span><span class="tag">INT8</span><span class="tag">Real flight</span></div>
+                        <div class="card-foot"><span></span><a href="https://github.com/promit7473/dji-m4td-safety-vest-detection" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
+                    </div>
+                </article>
+
                 <article class="card" data-category="control" data-reveal>
                     <div class="card-media"><img src="assets/images/skylink_f405_revc.jpg" alt="SkyLink F405 Rev C, an 8-layer connected flight-controller PCB, 3D render" loading="lazy"></div>
                     <div class="card-body">
@@ -363,6 +374,10 @@
                         <div class="card-foot"><span></span><a href="https://github.com/promit7473/thermal-drone-detection" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                     </div>
                 </article>
+            </div>
+            <details class="op-more">
+                <summary>Show 5 more projects</summary>
+                <div class="card-grid card-grid-3">
                 <article class="card" data-category="manipulation control" data-reveal>
                                 <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/iiwa_kinematics.jpg" aria-label="Simulated robot arm tracking a target with its kinematics solver"><source src="assets/gifs/iiwa_kinematics.mp4" type="video/mp4"></video></div>
                                 <div class="card-body">
@@ -372,10 +387,6 @@
                                     <div class="card-foot"><span></span><a href="https://github.com/promit7473/manipulator_math2sim" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                                 </div>
                             </article>
-            </div>
-            <details class="op-more">
-                <summary>Show 4 more projects</summary>
-                <div class="card-grid card-grid-3">
                 <article class="card" data-category="rl nav" data-reveal>
                                 <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/warehouse_benchmark.jpg" aria-label="Mobile robot navigating a simulated warehouse"><source src="assets/gifs/warehouse_benchmark.mp4" type="video/mp4"></video></div>
                                 <div class="card-body">
@@ -421,7 +432,7 @@
             <ul class="skill-lines">
                 <li><b>Robot learning:</b> PyTorch, NVIDIA Isaac Lab, PPO / SAC / TD3, reward shaping, domain randomization, curriculum learning, Sim2Real</li>
                 <li><b>Robotics &amp; simulation:</b> ROS 2, Gazebo, Nav2, MoveIt, SLAM, OpenCV</li>
-                <li><b>Drones &amp; UAVs:</b> DJI Dock 3, Matrice 4TD, DJI FlightHub 2, registered DJI Developer, PX4, MAVLink</li>
+                <li><b>Drones &amp; UAVs:</b> DJI Dock 3, Matrice 4TD, DJI FlightHub 2, DJI AI Inside (INT8), registered DJI Developer, PX4, MAVLink</li>
                 <li><b>Programming &amp; systems:</b> Python, C / C++, Bash, Git, Linux</li>
                 <li><b>Hardware &amp; CAD:</b> STM32, Raspberry Pi, Fusion 360, ANSYS, PCB design</li>
                 <li><b>Coursework:</b> Artificial Intelligence, Intelligent Systems &amp; Robotics, Advanced Robotics, Control Systems Design, Robot Vision &amp; Image Processing, DSP, Linear Algebra, Probability &amp; Statistics</li>

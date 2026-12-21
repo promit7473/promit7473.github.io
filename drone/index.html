@@ -2,11 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <script>
-        let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        try { theme = localStorage.getItem('theme') || theme; } catch {}
-        document.documentElement.setAttribute('data-theme', theme);
-    </script>
+    <script>document.documentElement.setAttribute("data-theme","light");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
@@ -69,13 +65,15 @@
         .drone-layout button[aria-pressed="true"] { background: #175fac; border-color: #175fac; color: white; }
         .drone-stage {
             position: relative; overflow: hidden; border-radius: 12px;
-            height: clamp(360px, 56vh, 560px); background: #eef3f6;
+            height: clamp(360px, 56vh, 560px);
+            background: radial-gradient(circle at 50% 48%, #ffffff 0%, #f5f7f9 100%);
+            border: 1px solid var(--border);
         }
         .drone-canvas, .drone-poster, .drone-pins { position: absolute; inset: 0; }
         .drone-canvas canvas, .drone-poster { display: block; width: 100%; height: 100%; }
         .drone-canvas canvas { cursor: grab; }
         .drone-canvas canvas:active { cursor: grabbing; }
-        .drone-poster { object-fit: contain; background: #e3ebed; }
+        .drone-poster { object-fit: contain; background: #ffffff; }
         .drone-pins { pointer-events: none; }
         .drone-stage[data-state="ready"] .drone-poster,
         .drone-stage:not([data-state="ready"]) .drone-pins { display: none; }
@@ -106,6 +104,12 @@
         .drone-detail img { aspect-ratio: 4/3; object-fit: contain; }
         .drone-detail figcaption, .drone-tests figcaption { margin-top: 12px; }
         .drone-detail p, .drone-tests p { margin-top: 4px; font-size: .925rem; color: var(--text-muted); }
+        .drone-feature { max-width: 760px; margin: 0 auto 28px; }
+        .drone-feature video { display: block; width: 100%; height: auto; border-radius: 10px; background: #111; }
+        .drone-feature figcaption { margin-top: 12px; }
+        .drone-feature h3 { font: 600 1.05rem/1.35 var(--font-sans); display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .drone-feature h3 a { font-size: .88rem; font-weight: 500; }
+        .drone-feature p { margin-top: 4px; font-size: .925rem; color: var(--text-muted); }
         .drone-tests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
         .drone-tests video { aspect-ratio: 16/9; background: #111; }
         :root[data-theme="dark"] .op-wrap .op-heading { color: var(--text); }
@@ -178,7 +182,16 @@
         </section>
 
         <section class="op-card" aria-labelledby="tests-title">
-            <h2 class="op-heading" id="tests-title">Bench Build &amp; Flight Tests</h2>
+            <h2 class="op-heading" id="tests-title">Flight Tests &amp; Bench Build</h2>
+            <figure class="drone-feature">
+                <video autoplay loop muted controls playsinline preload="metadata" poster="../assets/images/skylock_real_flight.jpg" aria-label="Real flight operator console showing the quadcopter locking onto and autonomously following a walking person">
+                    <source src="../assets/gifs/skylock_real_flight.mp4" type="video/mp4">
+                </video>
+                <figcaption>
+                    <h3><span>Autonomous person tracking (SkyLock)</span><a class="org-link" href="https://github.com/promit7473/skylock" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></h3>
+                    <p>Real flight on this quadcopter: the operator clicks a person in the live video and PX4 follows them autonomously while YOLO11-L and ByteTrack run on an office GPU over radio and Tailscale (25 ms per frame, 20 Hz control loop, 0.23 s command round trip).</p>
+                </figcaption>
+            </figure>
             <div class="drone-tests">
                 <figure>
                     <video controls playsinline preload="metadata" poster="./assets/collision-test-poster.webp" aria-label="Quadcopter holding its distance from a wall">

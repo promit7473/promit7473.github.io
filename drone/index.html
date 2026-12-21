@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        try { theme = localStorage.getItem('theme') || theme; } catch {}
+        document.documentElement.setAttribute('data-theme', theme);
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <title>Custom Autonomous R&amp;D Quadcopter · Meraj Hossain Promit</title>
+    <meta name="description" content="Explore a custom Pixhawk 6C quadcopter in 3D, inspect eight subsystems, and watch its bench build and LiDAR flight test.">
+    <meta name="author" content="Meraj Hossain Promit">
+    <link rel="canonical" href="https://promit7473.github.io/drone/">
+
+    <meta property="og:title" content="Custom Autonomous R&amp;D Quadcopter">
+    <meta property="og:description" content="Explore eight subsystems in 3D and watch the quadcopter hold its distance from a wall using LiDAR.">
+    <meta property="og:url" content="https://promit7473.github.io/drone/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://promit7473.github.io/assets/images/rd_drone_poster.jpg">
+    <meta property="og:site_name" content="Meraj Hossain Promit">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Custom Autonomous R&amp;D Quadcopter">
+    <meta name="twitter:description" content="Interactive 3D inspector, bench build and flight tests.">
+    <meta name="twitter:image" content="https://promit7473.github.io/assets/images/rd_drone_poster.jpg">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Custom Autonomous R&D Quadcopter",
+        "author": { "@type": "Person", "name": "Meraj Hossain Promit", "url": "https://promit7473.github.io/" },
+        "url": "https://promit7473.github.io/drone/",
+        "dateModified": "2026-12-22"
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="../styles.css?v=20261214c">
+    <style>
+        /* The home page hides the shared header. Keep it on this sub-page. */
+        body.onepage #navbar { display: block; background: var(--nav-bg); }
+        #inspector .back { display: inline-block; margin-bottom: 12px; font-size: .9rem; color: var(--accent); }
+        #inspector .op-heading { margin-bottom: 6px; }
+        #inspector .op-lead { max-width: none; font-size: .95rem; color: var(--text-muted); }
+        .drone-layout { display: grid; grid-template-columns: minmax(0, 1fr) 284px; gap: 24px; }
+        .drone-tools, .drone-mode, .drone-zoom { display: flex; align-items: center; gap: 6px; }
+        .drone-tools { flex-wrap: wrap; justify-content: space-between; margin-bottom: 10px; }
+        .drone-tools[hidden] { display: none; }
+        .drone-mode { border-radius: 24px; background: var(--accent-soft); padding: 3px; gap: 0; }
+        .drone-tools button, .drone-parts button {
+            color: var(--text); background: var(--surface); font-size: .875rem; font-weight: 500;
+            border: 1px solid var(--border-strong); padding: 7px 13px; border-radius: 24px;
+            min-height: 36px; cursor: pointer;
+        }
+        .drone-mode button { border-color: transparent; background: transparent; }
+        .drone-zoom .step { font-size: 1.25rem; width: 36px; padding: 0; }
+        .drone-layout button:disabled { opacity: .6; cursor: default; }
+        .drone-layout button:enabled:hover { border-color: var(--accent); }
+        .drone-layout button[aria-pressed="true"] { background: #175fac; border-color: #175fac; color: white; }
+        .drone-stage {
+            position: relative; overflow: hidden; border-radius: 12px;
+            height: clamp(360px, 56vh, 560px); background: #eef3f6;
+        }
+        .drone-canvas, .drone-poster, .drone-pins { position: absolute; inset: 0; }
+        .drone-canvas canvas, .drone-poster { display: block; width: 100%; height: 100%; }
+        .drone-canvas canvas { cursor: grab; }
+        .drone-canvas canvas:active { cursor: grabbing; }
+        .drone-poster { object-fit: contain; background: #e3ebed; }
+        .drone-pins { pointer-events: none; }
+        .drone-stage[data-state="ready"] .drone-poster,
+        .drone-stage:not([data-state="ready"]) .drone-pins { display: none; }
+        .drone-pin {
+            position: absolute; top: -14px; left: -14px; width: 28px; height: 28px;
+            border: none; background: transparent; cursor: pointer; pointer-events: auto;
+        }
+        .drone-pin::before {
+            content: ""; display: block; margin: auto; width: 10px; height: 10px; border: 2px solid white;
+            background: #1268bc; border-radius: 50%; box-shadow: 0 0 0 3px #125ea53d, 0 1px 4px #122e4966;
+        }
+        .drone-pin:is(:hover, .highlight, .active) { z-index: 1; }
+        .drone-pin:is(:hover, .highlight, .active)::before { background: #c45a0e; box-shadow: 0 0 0 4px #c45a0e44; }
+        .drone-pin span {
+            display: none; position: absolute; left: 100%; top: 50%; transform: translateY(-50%);
+            border-radius: 6px; background: #213645; color: white; padding: 5px 9px;
+            white-space: nowrap; pointer-events: none;
+        }
+        .drone-pin[data-side="left"] span { left: auto; right: 100%; }
+        .drone-pin:is(:hover, .highlight) span { display: block; }
+        .drone-hint { text-align: center; font-size: .83rem; color: var(--text-muted); margin-top: 7px; }
+        .drone-layout h2, .drone-detail h3, .drone-tests h3 { font: 600 1.05rem/1.35 var(--font-sans); }
+        .drone-layout h2 { margin: 9px 0 20px; }
+        .drone-parts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .drone-parts button { padding-inline: 4px; }
+        .drone-detail { margin-top: 20px; }
+        .drone-detail img, .drone-tests video { display: block; width: 100%; height: auto; border-radius: 10px; }
+        .drone-detail img { aspect-ratio: 4/3; object-fit: contain; }
+        .drone-detail figcaption, .drone-tests figcaption { margin-top: 12px; }
+        .drone-detail p, .drone-tests p { margin-top: 4px; font-size: .925rem; color: var(--text-muted); }
+        .drone-tests { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+        .drone-tests video { aspect-ratio: 16/9; background: #111; }
+        :root[data-theme="dark"] .op-wrap .op-heading { color: var(--text); }
+        @media (max-width: 880px) {
+            .drone-layout { grid-template-columns: 100%; gap: 16px; }
+            .drone-layout h2 { margin: 0 0 10px; }
+            .drone-parts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+            .drone-detail { display: grid; grid-template-columns: 38% 1fr; gap: 16px; align-items: center; }
+            .drone-detail figcaption { margin: 0; }
+        }
+        @media (max-width: 600px) {
+            .drone-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .drone-tests, .drone-detail { grid-template-columns: 1fr; }
+            .drone-tools { justify-content: center; }
+            .drone-tools button { padding-inline: 9px; }
+            .drone-parts button { min-height: 40px; }
+        }
+    </style>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body class="onepage">
+    <div id="nav-placeholder"></div>
+
+    <main class="op-wrap">
+        <section class="op-card" id="inspector" aria-labelledby="drone-title">
+            <a class="back" href="../index.html#projects">← Back to Projects</a>
+            <h1 class="op-heading" id="drone-title">Custom Autonomous R&amp;D Quadcopter</h1>
+            <p class="op-lead">Built, wired, and flown at Intelis Solution Ltd. Drag to orbit, toggle exploded view, or select any subsystem to inspect it up close.</p>
+
+            <div class="drone-layout">
+                <div>
+                    <div class="drone-tools" role="group" aria-label="3D inspector controls">
+                        <div class="drone-mode">
+                            <button id="assembled" aria-pressed="true" disabled>Assembled</button>
+                            <button id="apart" aria-pressed="false" disabled>Take apart</button>
+                        </div>
+                        <div class="drone-zoom">
+                            <button class="step" id="zoom-in" aria-label="Zoom in (+)" title="Zoom in" disabled>+</button>
+                            <button class="step" id="zoom-out" aria-label="Zoom out (-)" title="Zoom out" disabled>−</button>
+                            <button id="reset" disabled>Reset view</button>
+                        </div>
+                    </div>
+                    <div class="drone-stage" data-state="loading">
+                        <div class="drone-canvas" role="img" aria-label="Interactive 3D model of the custom R&amp;D quadcopter"></div>
+                        <img class="drone-poster" src="./assets/drone-poster.jpg" alt="Carbon quadcopter with its LiDAR mounted on the top deck" fetchpriority="high">
+                        <div class="drone-pins" aria-hidden="true"></div>
+                    </div>
+                    <p class="drone-hint" role="status">Loading 3D model…</p>
+                </div>
+
+                <div>
+                    <h2 id="parts-title">Subsystems</h2>
+                    <div class="drone-parts" role="group" aria-labelledby="parts-title"></div>
+                    <figure class="drone-detail" aria-live="polite" aria-atomic="true">
+                        <img src="./assets/stack-close-640.webp" alt="Electronics stack between the carbon decks" width="640" height="480">
+                        <figcaption>
+                            <h3>System overview</h3>
+                            <p>The ESP32 sends obstacle distances from the spinning LiDAR to the Pixhawk 6C. PX4 uses those readings to limit motion toward obstacles.</p>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="op-card" aria-labelledby="tests-title">
+            <h2 class="op-heading" id="tests-title">Bench Build &amp; Flight Tests</h2>
+            <div class="drone-tests">
+                <figure>
+                    <video controls playsinline preload="metadata" poster="./assets/collision-test-poster.webp" aria-label="Quadcopter holding its distance from a wall">
+                        <source src="./assets/collision-test.mp4" type="video/mp4">
+                    </video>
+                    <figcaption>
+                        <h3>In-flight collision prevention</h3>
+                        <p>The pilot holds the stick forward. Using LiDAR distances from the ESP32, PX4 keeps the quadcopter a steady distance from the wall.</p>
+                    </figcaption>
+                </figure>
+                <figure>
+                    <video controls playsinline preload="metadata" poster="./assets/bench-build-poster.webp" aria-label="Quadcopter electronics and wiring on the workbench">
+                        <source src="./assets/bench-build.mp4" type="video/mp4">
+                    </video>
+                    <figcaption>
+                        <h3>Workbench integration</h3>
+                        <p>The carbon airframe, Pixhawk 6C electronics stack, and telemetry wiring are visible before the top LiDAR deck goes on.</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="../components.js"></script>
+    <script src="../script.js"></script>
+    <script type="module">
+        import { PARTS, createDroneScene } from './drone-viewer.js';
+
+        const stage = document.querySelector('.drone-stage');
+        const host = stage.querySelector('.drone-canvas');
+        const pins = stage.querySelector('.drone-pins');
+        const hint = document.querySelector('.drone-hint');
+        const selectors = document.querySelector('.drone-parts');
+        const photo = document.querySelector('.drone-detail img');
+        const title = document.querySelector('.drone-detail h3');
+        const description = document.querySelector('.drone-detail p');
+        const overview = {
+            name: title.textContent, detail: description.textContent,
+            photo: photo.getAttribute('src'), alt: photo.alt
+        };
+        const markers = new Map();
+        let scene;
+        let active = null;
+
+        function showPart(part) {
+            active = part;
+            const info = part || overview;
+            photo.src = info.photo;
+            photo.alt = info.alt;
+            title.textContent = info.name;
+            description.textContent = info.detail;
+            for (const button of selectors.children) {
+                const selected = button.dataset.part === part?.id;
+                button.setAttribute('aria-pressed', selected);
+                markers.get(button.dataset.part).classList.toggle('active', selected);
+            }
+        }
+
+        for (const part of PARTS) {
+            const select = () => {
+                showPart(active === part ? null : part);
+                scene?.focus(active);
+            };
+            const pin = document.createElement('button');
+            pin.className = 'drone-pin';
+            pin.tabIndex = -1;
+            pin.appendChild(document.createElement('span')).textContent = part.short || part.name;
+            pin.addEventListener('click', select);
+            markers.set(part.id, pin);
+            pins.appendChild(pin);
+
+            const chip = document.createElement('button');
+            chip.dataset.part = part.id;
+            chip.textContent = part.short || part.name;
+            chip.setAttribute('aria-pressed', 'false');
+            chip.addEventListener('click', select);
+            chip.addEventListener('pointerenter', () => pin.classList.add('highlight'));
+            chip.addEventListener('pointerleave', () => pin.classList.remove('highlight'));
+            selectors.appendChild(chip);
+        }
+
+        function assemble(apart) {
+            showPart(null);
+            document.getElementById('assembled').setAttribute('aria-pressed', !apart);
+            document.getElementById('apart').setAttribute('aria-pressed', apart);
+            scene.takeApart(apart);
+        }
+        document.getElementById('assembled').onclick = () => assemble(false);
+        document.getElementById('apart').onclick = () => assemble(true);
+        document.getElementById('reset').onclick = () => assemble(false);
+        document.getElementById('zoom-in').onclick = () => scene.zoom(0.78);
+        document.getElementById('zoom-out').onclick = () => scene.zoom(1.28);
+
+        const visibility = new IntersectionObserver(entries => scene?.setVisible(entries.at(-1).isIntersecting));
+        function fallback() {
+            visibility.disconnect();
+            scene?.dispose();
+            scene = null;
+            stage.dataset.state = 'failed';
+            document.querySelector('.drone-tools').hidden = true;
+            hint.textContent = '3D view unavailable. Select a subsystem to see its photo and description.';
+        }
+        async function start() {
+            scene = await createDroneScene(host, PARTS, markers, {
+                reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches
+            });
+            if (active) scene.focus(active);
+            host.querySelector('canvas').addEventListener('webglcontextlost', fallback, { once: true });
+            visibility.observe(stage);
+            stage.dataset.state = 'ready';
+            document.querySelectorAll('.drone-tools button').forEach(button => button.disabled = false);
+            hint.textContent = matchMedia('(pointer: coarse)').matches
+                ? 'Drag sideways to orbit · Pinch to zoom'
+                : 'Drag to orbit · Ctrl + scroll to zoom';
+        }
+        start().catch(error => {
+            console.warn('3D inspector unavailable', error);
+            fallback();
+        });
+    </script>
+</body>
+</html>

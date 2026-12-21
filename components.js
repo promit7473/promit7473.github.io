@@ -8,6 +8,7 @@
     function getActivePage() {
         const path = window.location.pathname;
         if (/\/blog\//.test(path))         return 'blog';
+        if (/\/drone\//.test(path))        return 'projects';
         if (/\/about\.html/.test(path))    return 'about';
         if (/\/projects\.html/.test(path)) return 'projects';
         if (/\/blog\.html/.test(path))     return 'blog';
@@ -26,7 +27,7 @@
         if (!placeholder) return;
 
         const active = getActivePage();
-        const sub = /\/blog\//.test(window.location.pathname) ? '../' : '';
+        const sub = /\/(blog|drone)\//.test(window.location.pathname) ? '../' : '';
 
         const links = [
             ['index.html#about',        'About',        'about'],
@@ -90,7 +91,7 @@
         const placeholder = document.getElementById('footer-placeholder');
         if (!placeholder) return;
 
-        const sub = /\/blog\//.test(window.location.pathname) ? '../' : '';
+        const sub = /\/(blog|drone)\//.test(window.location.pathname) ? '../' : '';
 
         const footer = `
     <footer>

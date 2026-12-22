@@ -9,21 +9,21 @@
     <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
     <link rel="apple-touch-icon" href="../apple-touch-icon.png">
     <title>Port Digital Twin &amp; Container-Stack Alert · Meraj Hossain Promit</title>
-    <meta name="description" content="Explore a gap-filled RTK 3D port digital twin in the browser, inspect Gazebo Harmonic simulation renders, and see occlusion-aware synthetic data for container-stack intrusion alerts.">
+    <meta name="description" content="Explore a gap-filled RTK 3D port digital twin in the browser, watch the simulated container-alley intrusion alert demo, and compare YOLO11s-seg against detection.">
     <meta name="author" content="Meraj Hossain Promit">
     <link rel="canonical" href="https://promit7473.github.io/port/">
 
     <meta property="og:title" content="Port Digital Twin &amp; Container-Stack Alert">
-    <meta property="og:description" content="Interactive 3D port reconstruction from 108 RTK-FIX Matrice 4TD images, rebuilt for Gazebo Harmonic simulation and container-alley person alerting.">
+    <meta property="og:description" content="Interactive 3D port reconstruction from 108 RTK-FIX Matrice 4TD images, rebuilt for Gazebo Harmonic simulation and container-alley person segmentation.">
     <meta property="og:url" content="https://promit7473.github.io/port/">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://promit7473.github.io/assets/images/port_digital_twin_poster.jpg">
+    <meta property="og:image" content="https://promit7473.github.io/port/assets/demo-poster.jpg">
     <meta property="og:site_name" content="Meraj Hossain Promit">
 
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Port Digital Twin &amp; Container-Stack Alert">
-    <meta name="twitter:description" content="Interactive 3D port reconstruction, Gazebo Harmonic world, and container-alley intrusion dataset.">
-    <meta name="twitter:image" content="https://promit7473.github.io/assets/images/port_digital_twin_poster.jpg">
+    <meta name="twitter:description" content="Interactive 3D port reconstruction, Gazebo Harmonic world, and YOLO11s-seg container-alley intrusion alert demo.">
+    <meta name="twitter:image" content="https://promit7473.github.io/port/assets/demo-poster.jpg">
 
     <script type="application/ld+json">
     {
@@ -103,13 +103,24 @@
             margin: 0; background: var(--surface); border: 1px solid var(--border);
             border-radius: 12px; overflow: hidden;
         }
-        .port-figure img { display: block; width: 100%; height: auto; }
+        .port-figure img, .port-figure video { display: block; width: 100%; height: auto; }
         .port-figure figcaption {
             padding: 12px 14px; font-size: .88rem; color: var(--text-muted); line-height: 1.55;
             border-top: 1px solid var(--border);
         }
         .port-figure figcaption strong { color: var(--text); }
         .port-figure--wide { max-width: 920px; margin: 0 auto 20px; }
+        .bench-wrap { overflow-x: auto; margin-top: 16px; }
+        .bench-table {
+            width: 100%; border-collapse: collapse; font-size: .88rem;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+        }
+        .bench-table th, .bench-table td {
+            padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border);
+        }
+        .bench-table th { background: #f5f7fa; font-weight: 600; color: var(--text); }
+        .bench-table tr:last-child td { border-bottom: none; }
+        .bench-note { margin: 12px 0 0; font-size: .85rem; color: var(--text-muted); line-height: 1.55; }
         @media (max-width: 860px) {
             .port-layout { grid-template-columns: 1fr; }
             .port-grid { grid-template-columns: 1fr; }
@@ -131,7 +142,7 @@
         <section class="op-card" id="inspector">
             <a class="back" href="../index.html#projects">← Back to Projects</a>
             <h1 class="op-heading">Port Digital Twin &amp; Container-Stack Alert</h1>
-            <p class="op-lead">Reconstructed from 108 RTK-FIX DJI Matrice 4TD mapping images (0.077 m RMSE), gap-filled and scrubbed of baked-in workers for Gazebo Harmonic simulation and container-alley person alerting. Drag to orbit, scroll to zoom, or jump to a viewpoint.</p>
+            <p class="op-lead">Reconstructed from 108 RTK-FIX DJI Matrice 4TD mapping images (0.077 m RMSE), gap-filled and scrubbed of 404 baked-in workers for Gazebo Harmonic simulation and container-alley person alerting. Drag to orbit, scroll to zoom, or jump to a viewpoint.</p>
 
             <div class="port-layout">
                 <div>
@@ -147,7 +158,7 @@
                     </div>
 
                     <div class="port-stage" id="stage">
-                        <img class="port-poster" src="../assets/images/port_digital_twin_poster.jpg" alt="Gazebo Harmonic aerial render of the reconstructed container port">
+                        <img class="port-poster" src="../assets/images/port_digital_twin_poster.jpg?v=20261222b" alt="3D aerial render of the reconstructed container port">
                         <div class="port-canvas" id="canvas-wrap"></div>
                         <div class="port-loading" id="loading">Loading 3D port model (11 MB)...</div>
                         <p class="port-hint">Drag to orbit · Right-drag to pan · Scroll to zoom</p>
@@ -168,14 +179,47 @@
                         <dl>
                             <dt>Input scan</dt><dd>108 RTK-FIX M4TD frames</dd>
                             <dt>Accuracy</dt><dd>0.077 m georeferencing RMSE</dd>
-                            <dt>Cleanup</dt><dd>Gaps filled; 295 static people erased</dd>
-                            <dt>Simulator</dt><dd>Gazebo Harmonic (Ogre2)</dd>
-                            <dt>Dataset</dt><dd>1,600 frames (125 actor variants)</dd>
-                            <dt>Classes</dt><dd>person_in_stack vs. person_open</dd>
+                            <dt>Cleanup</dt><dd>Gaps 0.7-24.5% to 0.01%; 404 erased</dd>
+                            <dt>Dataset</dt><dd>1,600 frames, 5,068 people</dd>
+                            <dt>YOLO11s-seg</dt><dd>0.964 box / 0.933 mask mAP50 (sim)</dd>
+                            <dt>Speed</dt><dd>14 ms/img on RTX 5060 Ti</dd>
                         </dl>
                     </div>
                 </aside>
             </div>
+        </section>
+
+        <section class="op-card" id="demo">
+            <h2 class="op-heading">Simulated Intrusion-Alert Flyover &amp; Benchmarks</h2>
+            <p class="op-lead">Live inference of the trained YOLO11s-seg model on a 600-frame simulated drone flyover over a held-out container yard zone never seen during training. Red contours alert on workers inside narrow between-stack alleys; green contours track workers on open aprons without false alarms.</p>
+            <figure class="port-figure port-figure--wide">
+                <video controls autoplay loop muted playsinline preload="metadata" poster="./assets/demo-poster.jpg">
+                    <source src="./assets/port-intrusion-demo.mp4" type="video/mp4">
+                </video>
+                <figcaption><strong>20 s simulated patrol flyover (held-out test zone).</strong> Every mask and box is raw YOLO11s-seg output on that frame; light tracking only steadies the label. Per-frame scores on this 600-frame flight: 96.3% recall / 98.2% precision for people between containers, and 98.2% recall / 98.3% precision in open areas.</figcaption>
+            </figure>
+
+            <div class="bench-wrap">
+                <table class="bench-table">
+                    <thead>
+                        <tr>
+                            <th>Metric (held-out simulated test split, 1024 px)</th>
+                            <th>YOLO11s-seg (Recommended)</th>
+                            <th>YOLO11s Detection</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Box mAP50 / mAP50-95</td><td><strong>0.964</strong> / <strong>0.777</strong></td><td>0.906 / 0.706</td></tr>
+                        <tr><td>Mask mAP50 / mAP50-95</td><td><strong>0.933</strong> / <strong>0.565</strong></td><td>Not applicable</td></tr>
+                        <tr><td>Person in stack (ALERT) P / R / F1</td><td>0.946 / 0.885 / <strong>0.914</strong></td><td>0.967 / 0.835 / 0.896</td></tr>
+                        <tr><td>Person open (SAFE) P / R / F1</td><td>0.945 / 0.963 / <strong>0.954</strong></td><td>0.883 / 0.981 / 0.930</td></tr>
+                        <tr><td>Frames with an intruder but no alert</td><td><strong>2 / 52</strong></td><td>5 / 52</td></tr>
+                        <tr><td>Empty frames with a false detection</td><td>1 / 15 (6.7%)</td><td><strong>0 / 15 (0%)</strong></td></tr>
+                        <tr><td>Inference latency (RTX 5060 Ti)</td><td>14 ms / image</td><td><strong>10 ms / image</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="bench-note"><strong>Why segmentation won:</strong> On the same images and box labels (with zero spatial overlap within 130 m between train, val, and test splits), YOLO11s-seg outperformed box-only detection by +0.071 box mAP50-95 (95% bootstrap CI +0.014 to +0.134) and missed fewer intruders (2 vs. 5 of 52 frames). Rotation augmentation was removed from detection after finding that rotating box-only labels inflated boxes by about 1 px per side. <strong>Scope limit:</strong> all scores above are on simulated images; real drone footage must be labeled and tested before operational safety use.</p>
         </section>
 
         <section class="op-card" id="reconstruction">
@@ -183,22 +227,22 @@
             <p class="op-lead">Raw aerial photogrammetry leaves missing ground faces between tight container stacks and bakes real port workers into the static texture. Both issues break synthetic supervision unless fixed before spawning simulated actors.</p>
             <div class="port-grid">
                 <figure class="port-figure">
-                    <img src="./assets/before-after.jpg" alt="Before and after hole filling on the reconstructed port 3D mesh" loading="lazy">
-                    <figcaption><strong>Gap filling and perimeter skirt.</strong> Inner holes between stacks and perimeter voids are bridged with matched concrete textures so oblique drone viewpoints never see black or sky gaps.</figcaption>
+                    <img src="./assets/before-after.jpg?v=20261222b" alt="Before and after hole filling on the reconstructed port 3D mesh" loading="lazy">
+                    <figcaption><strong>Gap filling and 220 m concrete skirt.</strong> 1,599 new faces bridge 6,732 m² of holes and overhangs while 171 floating noise pieces are removed, dropping black voids across check views from 0.7-24.5% down to 0-0.01%.</figcaption>
                 </figure>
                 <figure class="port-figure">
-                    <img src="./assets/erase-people.jpg" alt="Before and after crops showing 295 baked-in static workers erased from the port textures" loading="lazy">
-                    <figcaption><strong>Baked-in worker erasure (295 spots).</strong> Scanning the raw textures revealed 295 real workers frozen into the ground mesh. Inpainting them out prevents unlabeled false negatives in empty-alley training frames.</figcaption>
+                    <img src="./assets/erase-people.jpg" alt="Before and after crops showing baked-in static workers erased from the port textures" loading="lazy">
+                    <figcaption><strong>Baked-in worker erasure (404 spots).</strong> Multi-pass detection (including a final pass with a port-trained model) found 404 real people, riders, and shadows frozen in the scan. Inpainting them out eliminated unlabeled false negatives.</figcaption>
                 </figure>
             </div>
         </section>
 
         <section class="op-card" id="dataset">
             <h2 class="op-heading">Gazebo World, Hazard Zones &amp; Synthetic Data</h2>
-            <p class="op-lead">The repaired mesh replaces the generic port terrain inside Gazebo Harmonic. Elevation analysis isolates container stacks (2.2 to 14 m), narrow alleys between stacks (up to 9 m wide, triggering an alert), and open aprons (safe hard negatives).</p>
+            <p class="op-lead">The repaired mesh replaces the generic port terrain inside Gazebo Harmonic (60k-face collision mesh). Elevation analysis isolates container stacks (2.2 to 14 m), narrow alleys between stacks (up to 9 m wide, triggering an alert), and open aprons (safe hard negatives).</p>
             <figure class="port-figure port-figure--wide">
                 <img src="./assets/hazard-map.jpg" alt="Top-down container-yard hazard map showing container stacks in blue, between-stack alert alleys in red, and open roads in green" loading="lazy">
-                <figcaption><strong>Automated 3D container-yard hazard map.</strong> Container stacks (blue) define narrow between-stack corridors (red, ALERT) versus open concrete roads and aprons (green, SAFE). The pond and out-of-bounds areas are masked out.</figcaption>
+                <figcaption><strong>Automated 3D container-yard hazard map.</strong> Container stacks (blue) define narrow between-stack corridors (red, ALERT) versus open concrete roads and aprons (green, SAFE), with zero spatial overlap within 130 m across train, val, and test camera zones.</figcaption>
             </figure>
             <div class="port-grid">
                 <figure class="port-figure">
@@ -207,7 +251,7 @@
                 </figure>
                 <figure class="port-figure">
                     <img src="./assets/synth-pilot.jpg" alt="Pilot synthetic dataset showing pixel-tight occlusion masks for workers between containers in red and open aprons in green" loading="lazy">
-                    <figcaption><strong>Occlusion-aware instance masks (1,600-frame dataset).</strong> Red contours mark workers partially or fully inside narrow container alleys (ALERT); green contours mark workers on open ground (SAFE). YOLO11s-seg and YOLO11s detection models are training on this split.</figcaption>
+                    <figcaption><strong>Occlusion-aware instance masks (1,600 frames, 5,068 people).</strong> Rendered at 1024 px across 18-60 m altitude and 35-85° pitch with 270 empty-alley hard negatives (16.9%). People under 15% visible are never left unlabeled.</figcaption>
                 </figure>
             </div>
         </section>

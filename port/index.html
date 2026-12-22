@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script>document.documentElement.setAttribute("data-theme","light");</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="../favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <title>Port Digital Twin &amp; Container-Stack Alert · Meraj Hossain Promit</title>
+    <meta name="description" content="Explore a gap-filled RTK 3D port digital twin in the browser, inspect Gazebo Harmonic simulation renders, and see occlusion-aware synthetic data for container-stack intrusion alerts.">
+    <meta name="author" content="Meraj Hossain Promit">
+    <link rel="canonical" href="https://promit7473.github.io/port/">
+
+    <meta property="og:title" content="Port Digital Twin &amp; Container-Stack Alert">
+    <meta property="og:description" content="Interactive 3D port reconstruction from 108 RTK-FIX Matrice 4TD images, rebuilt for Gazebo Harmonic simulation and container-alley person alerting.">
+    <meta property="og:url" content="https://promit7473.github.io/port/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://promit7473.github.io/assets/images/port_digital_twin_poster.jpg">
+    <meta property="og:site_name" content="Meraj Hossain Promit">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Port Digital Twin &amp; Container-Stack Alert">
+    <meta name="twitter:description" content="Interactive 3D port reconstruction, Gazebo Harmonic world, and container-alley intrusion dataset.">
+    <meta name="twitter:image" content="https://promit7473.github.io/assets/images/port_digital_twin_poster.jpg">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Port Digital Twin & Container-Stack Alert",
+        "author": { "@type": "Person", "name": "Meraj Hossain Promit", "url": "https://promit7473.github.io/" },
+        "url": "https://promit7473.github.io/port/",
+        "dateModified": "2026-12-22"
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+    <link rel="stylesheet" href="../styles.css?v=20261214c">
+    <style>
+        body.onepage #navbar { display: block; background: var(--nav-bg); }
+        #inspector .back { display: inline-block; margin-bottom: 12px; font-size: .9rem; color: var(--accent); }
+        #inspector .op-heading { margin-bottom: 6px; }
+        #inspector .op-lead { max-width: none; font-size: .95rem; color: var(--text-muted); }
+        .port-layout { display: grid; grid-template-columns: minmax(0, 1fr) 284px; gap: 24px; }
+        .port-tools, .port-zoom { display: flex; align-items: center; gap: 6px; }
+        .port-tools { flex-wrap: wrap; justify-content: space-between; margin-bottom: 10px; }
+        .port-tools button, .port-views button {
+            color: var(--text); background: var(--surface); font-size: .875rem; font-weight: 500;
+            border: 1px solid var(--border-strong); padding: 7px 13px; border-radius: 24px;
+            min-height: 36px; cursor: pointer;
+        }
+        .port-zoom .step { font-size: 1.25rem; width: 36px; padding: 0; }
+        .port-layout button:disabled { opacity: .6; cursor: default; }
+        .port-layout button:enabled:hover { border-color: var(--accent); }
+        .port-layout button[aria-pressed="true"] { background: #175fac; border-color: #175fac; color: white; }
+        .port-stage {
+            position: relative; overflow: hidden; border-radius: 12px;
+            height: clamp(360px, 56vh, 560px);
+            background: radial-gradient(circle at 50% 48%, #ffffff 0%, #eef3f8 100%);
+            border: 1px solid var(--border);
+        }
+        .port-canvas, .port-poster { position: absolute; inset: 0; }
+        .port-canvas canvas, .port-poster { display: block; width: 100%; height: 100%; }
+        .port-canvas canvas { cursor: grab; }
+        .port-canvas canvas:active { cursor: grabbing; }
+        .port-poster { object-fit: cover; pointer-events: none; transition: opacity .35s ease; }
+        .port-stage.live .port-poster { opacity: 0; }
+        .port-loading {
+            position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+            padding: 8px 16px; border-radius: 24px; background: rgba(255,255,255,.92);
+            border: 1px solid var(--border-strong); font-size: .85rem; color: var(--text);
+            box-shadow: 0 4px 16px rgba(15,23,42,.1); pointer-events: none;
+        }
+        .port-stage.live .port-loading { display: none; }
+        .port-hint {
+            position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+            margin: 0; padding: 5px 12px; border-radius: 24px;
+            background: rgba(255,255,255,.9); border: 1px solid var(--border);
+            font-size: .78rem; color: var(--text-muted); white-space: nowrap; pointer-events: none;
+            transition: opacity .3s ease;
+        }
+        .port-stage.used .port-hint { opacity: 0; }
+        .port-status { margin: 8px 0 0; font-size: .84rem; color: var(--text-muted); min-height: 1.3em; }
+        .port-side h2 { font-size: .95rem; font-weight: 600; margin: 0 0 10px; color: var(--text); }
+        .port-views { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+        .port-views button { text-align: left; border-radius: 10px; padding: 9px 13px; }
+        .port-specs {
+            padding: 14px; border-radius: 10px; background: var(--surface);
+            border: 1px solid var(--border); font-size: .85rem; line-height: 1.55; color: var(--text-muted);
+        }
+        .port-specs strong { color: var(--text); }
+        .port-specs dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 5px 10px; }
+        .port-specs dt { font-weight: 600; color: var(--text); }
+        .port-specs dd { margin: 0; }
+        .port-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+        .port-figure {
+            margin: 0; background: var(--surface); border: 1px solid var(--border);
+            border-radius: 12px; overflow: hidden;
+        }
+        .port-figure img { display: block; width: 100%; height: auto; }
+        .port-figure figcaption {
+            padding: 12px 14px; font-size: .88rem; color: var(--text-muted); line-height: 1.55;
+            border-top: 1px solid var(--border);
+        }
+        .port-figure figcaption strong { color: var(--text); }
+        .port-figure--wide { max-width: 920px; margin: 0 auto 20px; }
+        @media (max-width: 860px) {
+            .port-layout { grid-template-columns: 1fr; }
+            .port-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://cdn.jsdelivr.net/npm/three@0.174.0/build/three.module.js",
+                "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.174.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body class="onepage">
+    <div id="nav-placeholder"></div>
+
+    <main class="op-wrap">
+        <section class="op-card" id="inspector">
+            <a class="back" href="../index.html#projects">← Back to Projects</a>
+            <h1 class="op-heading">Port Digital Twin &amp; Container-Stack Alert</h1>
+            <p class="op-lead">Reconstructed from 108 RTK-FIX DJI Matrice 4TD mapping images (0.077 m RMSE), gap-filled and scrubbed of baked-in workers for Gazebo Harmonic simulation and container-alley person alerting. Drag to orbit, scroll to zoom, or jump to a viewpoint.</p>
+
+            <div class="port-layout">
+                <div>
+                    <div class="port-tools">
+                        <div class="port-zoom">
+                            <button id="orbit-toggle" aria-pressed="true" disabled>Auto-orbit</button>
+                            <button id="reset-view" disabled>Reset</button>
+                        </div>
+                        <div class="port-zoom">
+                            <button class="step" id="zoom-out" aria-label="Zoom out" disabled>−</button>
+                            <button class="step" id="zoom-in" aria-label="Zoom in" disabled>+</button>
+                        </div>
+                    </div>
+
+                    <div class="port-stage" id="stage">
+                        <img class="port-poster" src="../assets/images/port_digital_twin_poster.jpg" alt="Gazebo Harmonic aerial render of the reconstructed container port">
+                        <div class="port-canvas" id="canvas-wrap"></div>
+                        <div class="port-loading" id="loading">Loading 3D port model (11 MB)...</div>
+                        <p class="port-hint">Drag to orbit · Right-drag to pan · Scroll to zoom</p>
+                    </div>
+                    <p class="port-status" id="status">Interactive WebGL viewer loading reconstructed port geometry and WebP textures.</p>
+                </div>
+
+                <aside class="port-side">
+                    <h2>Camera viewpoints</h2>
+                    <div class="port-views" id="view-buttons">
+                        <button data-view="overview" aria-pressed="true" disabled>Full port overview</button>
+                        <button data-view="stacks" aria-pressed="false" disabled>Container stacks &amp; alleys</button>
+                        <button data-view="patrol" aria-pressed="false" disabled>Low drone patrol angle</button>
+                        <button data-view="apron" aria-pressed="false" disabled>Open aprons &amp; yard roads</button>
+                        <button data-view="ortho" aria-pressed="false" disabled>Top-down ortho view</button>
+                    </div>
+                    <div class="port-specs">
+                        <dl>
+                            <dt>Input scan</dt><dd>108 RTK-FIX M4TD frames</dd>
+                            <dt>Accuracy</dt><dd>0.077 m georeferencing RMSE</dd>
+                            <dt>Cleanup</dt><dd>Gaps filled; 295 static people erased</dd>
+                            <dt>Simulator</dt><dd>Gazebo Harmonic (Ogre2)</dd>
+                            <dt>Dataset</dt><dd>1,600 frames (125 actor variants)</dd>
+                            <dt>Classes</dt><dd>person_in_stack vs. person_open</dd>
+                        </dl>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="op-card" id="reconstruction">
+            <h2 class="op-heading">3D Mesh Repair &amp; Texture Cleanup</h2>
+            <p class="op-lead">Raw aerial photogrammetry leaves missing ground faces between tight container stacks and bakes real port workers into the static texture. Both issues break synthetic supervision unless fixed before spawning simulated actors.</p>
+            <div class="port-grid">
+                <figure class="port-figure">
+                    <img src="./assets/before-after.jpg" alt="Before and after hole filling on the reconstructed port 3D mesh" loading="lazy">
+                    <figcaption><strong>Gap filling and perimeter skirt.</strong> Inner holes between stacks and perimeter voids are bridged with matched concrete textures so oblique drone viewpoints never see black or sky gaps.</figcaption>
+                </figure>
+                <figure class="port-figure">
+                    <img src="./assets/erase-people.jpg" alt="Before and after crops showing 295 baked-in static workers erased from the port textures" loading="lazy">
+                    <figcaption><strong>Baked-in worker erasure (295 spots).</strong> Scanning the raw textures revealed 295 real workers frozen into the ground mesh. Inpainting them out prevents unlabeled false negatives in empty-alley training frames.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="op-card" id="dataset">
+            <h2 class="op-heading">Gazebo World, Hazard Zones &amp; Synthetic Data</h2>
+            <p class="op-lead">The repaired mesh replaces the generic port terrain inside Gazebo Harmonic. Elevation analysis isolates container stacks (2.2 to 14 m), narrow alleys between stacks (up to 9 m wide, triggering an alert), and open aprons (safe hard negatives).</p>
+            <figure class="port-figure port-figure--wide">
+                <img src="./assets/hazard-map.jpg" alt="Top-down container-yard hazard map showing container stacks in blue, between-stack alert alleys in red, and open roads in green" loading="lazy">
+                <figcaption><strong>Automated 3D container-yard hazard map.</strong> Container stacks (blue) define narrow between-stack corridors (red, ALERT) versus open concrete roads and aprons (green, SAFE). The pond and out-of-bounds areas are masked out.</figcaption>
+            </figure>
+            <div class="port-grid">
+                <figure class="port-figure">
+                    <img src="./assets/gazebo-views.jpg" alt="Six aerial camera renders of the reconstructed port running inside Gazebo Harmonic Ogre2" loading="lazy">
+                    <figcaption><strong>Live Gazebo Harmonic renders.</strong> Six drone-perspective camera captures from the reconstructed world in Ogre2, preserving corrugated container faces, yard markings, and shadows.</figcaption>
+                </figure>
+                <figure class="port-figure">
+                    <img src="./assets/synth-pilot.jpg" alt="Pilot synthetic dataset showing pixel-tight occlusion masks for workers between containers in red and open aprons in green" loading="lazy">
+                    <figcaption><strong>Occlusion-aware instance masks (1,600-frame dataset).</strong> Red contours mark workers partially or fully inside narrow container alleys (ALERT); green contours mark workers on open ground (SAFE). YOLO11s-seg and YOLO11s detection models are training on this split.</figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <div id="footer-placeholder"></div>
+    <script src="../components.js?v=20261222b"></script>
+    <script type="module" src="./port-viewer.js?v=20261222"></script>
+</body>
+</html>

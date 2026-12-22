@@ -15,7 +15,7 @@
     <link rel="canonical" href="https://promit7473.github.io/">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Meraj Hossain Promit - Robotics & RL Researcher">
+    <meta property="og:title" content="Meraj Hossain Promit | Robotics &amp; Robot Learning">
     <meta property="og:description" content="Robotics and mechatronics researcher working on reinforcement learning for locomotion, learning-based control, and Sim2Real robot learning.">
     <meta property="og:url" content="https://promit7473.github.io/">
     <meta property="og:type" content="website">
@@ -24,7 +24,7 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Meraj Hossain Promit - Robotics & RL Researcher">
+    <meta name="twitter:title" content="Meraj Hossain Promit | Robotics &amp; Robot Learning">
     <meta name="twitter:description" content="Robotics and mechatronics researcher working on reinforcement learning for locomotion, learning-based control, and Sim2Real robot learning.">
     <meta name="twitter:image" content="https://promit7473.github.io/assets/images/promit_port_drone.jpg">
 
@@ -123,7 +123,7 @@
                 <section class="op-card" id="news">
             <h2 class="op-heading">News</h2>
             <ul class="news">
-                <li><span class="date">Dec 2026</span><span class="item">Deployed an onboard three-class PPE and security-guard detector on a <b>real DJI Matrice 4TD</b> using Gazebo synthetic data; <a class="org-link" href="https://github.com/promit7473/dji-m4td-safety-vest-detection" target="_blank" rel="noopener">code and weights</a> released.</span></li>
+                <li><span class="date">Dec 2026</span><span class="item">I deployed an onboard three-class safety-vest and security-guard detector on a <b>real DJI Matrice 4TD</b> using Gazebo synthetic data; <a class="org-link" href="https://github.com/promit7473/dji-m4td-safety-vest-detection" target="_blank" rel="noopener">code and weights</a> released.</span></li>
                 <li><span class="date">Dec 2026</span><span class="item">Our paper <a class="org-link" href="#pub-trustloc">TrustLoc</a> was submitted to <span class="org-text">RSS 2027</span> and is under review.</span></li>
                 <li><span class="date">Nov 2026</span><span class="item"><a class="org-link" href="https://imagine-before-you-stop.github.io" target="_blank" rel="noopener">Imagine Before You Stop</a> was accepted as an <b>oral</b> and poster at the <span class="org-text">Trustworthy Humanoid Systems Workshop</span> at <span class="org-text">Humanoids 2026</span>.</span></li>
                 <li><span class="date">Oct 2026</span><span class="item"><a class="org-link" href="#projects">SkyLock</a>, my person-tracking system, followed a walking person on a <b>real PX4 drone</b> for the first time.</span></li>
@@ -144,19 +144,6 @@
 
         <section class="op-card" id="publications">
             <h2 class="op-heading">Publications</h2>
-            <div class="pub" id="pub-trustloc" data-reveal>
-                <div class="pub-thumb"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/trustloc_four_flights.jpg" aria-label="Four real fixed-wing flights after GPS is cut, over town, park, city and mixed terrain, with the TrustLoc estimate tracking the true path"><source src="assets/gifs/trustloc_four_flights.mp4" type="video/mp4"></video></div>
-                <div>
-                    <div class="pub-title"><span class="hl">Trust</span>Loc: Deciding Which Map Matches to Trust in GPS-Denied UAV Self-Localization</div>
-                    <div class="pub-authors"><span class="me">Meraj Hossain Promit</span>, Hirat Rahman Rahi, and Sejuti Rahman</div>
-                    <div class="pub-venue"><span class="venue-chip">Robotics: Science and Systems (RSS), 2027</span> <span class="status-red">(Under Review)</span></div>
-                    <p class="pub-summary">
-                        A UAV that loses GPS can locate itself by matching its camera view to a map, but one false match
-                        can throw it a hundred meters off. TrustLoc admits a match only when it agrees with its own
-                        prediction, holding 3.3 to 5.9 m RMS error on real fixed-wing flights after GPS is withheld.
-                    </p>
-                </div>
-            </div>
             <div class="pub" id="pub-imagine" data-reveal>
                 <div class="pub-thumb pub-thumb--swap"><a href="https://imagine-before-you-stop.github.io" target="_blank" rel="noopener" aria-label="Imagine Before You Stop project page">
                     <video autoplay loop muted playsinline preload="metadata" poster="assets/images/imagine_four_scenes.jpg" aria-label="Four tool-use scenes with a simulated Unitree G1 humanoid working at tables"><source src="assets/gifs/imagine_four_scenes.mp4" type="video/mp4"></video>
@@ -165,7 +152,7 @@
                 <div>
                     <div class="pub-title"><span class="hl">Imagine</span> Before You Stop: Onboard Look-Ahead for Safe Humanoid Tool Use</div>
                     <div class="pub-authors"><span class="me">Meraj Hossain Promit</span>*, Hirat Rahman Rahi*, and Sejuti Rahman <span class="small">(*equal contribution)</span></div>
-                    <div class="award-bar"><i class="fas fa-trophy"></i> Oral presentation</div>
+                    <div class="award-bar"><i class="fas fa-microphone"></i> Oral and poster presentation</div>
                     <div class="pub-venue"><span class="venue-chip">IEEE-RAS Humanoids 2026 Workshop: Trustworthy Humanoid Systems</span></div>
                     <div class="pub-links">
                         <a href="https://imagine-before-you-stop.github.io" target="_blank" rel="noopener"><i class="fas fa-globe"></i> Website</a>
@@ -176,7 +163,7 @@
                         A humanoid using a tool works centimeters from tables. Our monitor rolls the whole body and the held
                         tool forward under the policy's plan and three safer alternatives inside an onboard depth map, then
                         learns a calibrated risk for each. On a simulated Unitree G1 it predicts hazards with 0.836 AUROC
-                        against 0.694 for current clearance, and needs 26% interventions instead of 66% at the same safety.
+                        against 0.694 for current clearance, and cuts the intervention rate from 66% to 26% at matched safety.
                     </p>
                 </div>
             </div>
@@ -195,11 +182,25 @@
                         <a href="assets/posters/iros2026_escape_without_a_recipe_poster.pdf" target="_blank" rel="noopener"><i class="fas fa-image"></i> Poster</a>
                     </div>
                     <p class="pub-summary">
-                        In a grain-level granular simulation of Mars regolith, a recurrent policy trained without any
+                        In a Material Point Method (MPM) simulation of Mars regolith, a recurrent policy trained without any
                         prescribed escape maneuver frees a deeply trapped rover in 62.5% of trials on average across five
                         training seeds (best seed 26 of 32), against 21.9% for the best of ten scripted controllers; every
                         seed beats that baseline. Random actions escape 0 of 32, so recovery comes from learned action
                         structure, not wheel motion alone.
+                    </p>
+                </div>
+            </div>
+            <div class="pub" id="pub-trustloc" data-reveal>
+                <div class="pub-thumb"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/trustloc_four_flights.jpg" aria-label="Offline replays of four real fixed-wing flights with GPS withheld, over town, park, city and mixed terrain, with the TrustLoc estimate tracking the true path"><source src="assets/gifs/trustloc_four_flights.mp4" type="video/mp4"></video></div>
+                <div>
+                    <div class="pub-title"><span class="hl">Trust</span>Loc: Deciding Which Map Matches to Trust in GPS-Denied UAV Self-Localization</div>
+                    <div class="pub-authors"><span class="me">Meraj Hossain Promit</span>, Hirat Rahman Rahi, and Sejuti Rahman</div>
+                    <div class="pub-venue"><span class="venue-chip">Robotics: Science and Systems (RSS), 2027</span> <span class="status-red">(Under Review)</span></div>
+                    <p class="pub-summary">
+                        A UAV that loses GPS can locate itself by matching its camera view to a map, but one false match
+                        can throw it a hundred meters off. TrustLoc admits a match only when it agrees with its own
+                        prediction, holding 3.3 to 5.9 m RMS error over 340 s in offline replays of real fixed-wing flights
+                        with GPS withheld.
                     </p>
                 </div>
             </div>
@@ -238,9 +239,9 @@
                     <div class="when">Apr 2025 – Present &middot; Supervisor: Dr. Sejuti Rahman</div>
                     <p>
                         Three lines of work on making robots act safely when their own estimates may be wrong.
-                        Lead author on DRL recovery policies for a Mars rover trapped in deformable regolith, trained on multi-GPU
+                        First author on DRL recovery policies for a Mars rover trapped in deformable regolith, trained on multi-GPU
                         pipelines I built (IROS 2026 Space Robotics Workshop, poster); co-first author on onboard look-ahead risk for
-                        humanoid tool use (Humanoids 2026 workshop, oral); and lead author on TrustLoc, deciding when a
+                        humanoid tool use (Humanoids 2026 workshop, oral); and first author on TrustLoc, deciding when a
                         map match can be trusted for GPS-denied UAV localization (RSS 2027, under review).
                     </p>
                 </div>
@@ -277,9 +278,9 @@
                     <h3>Embedded Systems Engineer &amp; Drone Pilot (Full-time)</h3>
                     <div class="org">Intelis Solution Ltd.</div>
                     <div class="when">Jul 2026 – Present</div>
-                    <p>Fly and operate a <b>DJI Dock 3</b> with the <b>Matrice 4TD</b> for maritime monitoring: automated missions planned, scheduled and run in <b>DJI FlightHub 2</b>, with launch, landing and recharging from the dock.</p>
+                    <p>Operate a <b>DJI Dock 3</b> and <b>Matrice 4TD</b> for maritime monitoring, planning and scheduling automated missions in <b>DJI FlightHub 2</b> with launch, landing, and recharging at the dock.</p>
                     <p>Develop and deploy onboard AI on DJI platforms (Dock 3, Matrice 4TD, FlightHub 2) through the DJI Developer Program, including a live INT8 safety-vest and guard detector.</p>
-                    <p>Build custom drones that follow and track a target and land autonomously, on STM32-based platforms with robust firmware, hardened telemetry and weather-resistant sensing.</p>
+                    <p>Build custom PX4 and STM32 drones, with vision-based person following and LiDAR collision prevention tested in flight.</p>
                 </div>
             </div>
             <div class="entry">
@@ -297,7 +298,7 @@
                     <h3>Project Lead: Mohakashchari Rover Team</h3>
                     <div class="org">University of Dhaka</div>
                     <div class="when">2025 – 2026</div>
-                    <p>Proposed the concept at IEEE SB DU and led design, frame integration, and fundraising for a competition-ready rover platform.</p>
+                    <p>Proposed the project through the IEEE Student Branch and led design, frame integration, and fundraising for a student-built rover.</p>
                 </div>
             </div>
             <div class="entry">
@@ -330,7 +331,7 @@
                     <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/m4td_safety_vest.jpg" aria-label="Live DJI Matrice 4TD camera feed tracking Safety Vest, No Safety Vest, and Security Guard across 2x to 5x zoom"><source src="assets/gifs/m4td_safety_vest.mp4" type="video/mp4"></video></div>
                     <div class="card-body">
                         <h3>DJI M4TD Safety Vest Detection</h3>
-                        <p>Onboard three-class safety vest and security guard detection on a real DJI Matrice 4TD NPU. Trained a patched YOLOv8-s 2K model with Gazebo Harmonic split-mesh torso data and INT8 calibration; verified live across 2x to 5x zoom (F1 0.872 on 388 unseen test images).</p>
+                        <p>Onboard three-class safety vest and security guard detection on a real DJI Matrice 4TD NPU. Trained a patched YOLOv8s 2K model with Gazebo Harmonic split-mesh torso data, reaching F1 0.872 on 388 held-out real ground-level images before INT8 quantization. The deployed INT8 model was checked live at 2x to 5x zoom.</p>
                         <div class="tags"><span class="tag">DJI AI Inside</span><span class="tag">YOLOv8</span><span class="tag">Gazebo</span><span class="tag">Sim2Real</span><span class="tag">INT8</span><span class="tag">Real flight</span></div>
                         <div class="card-foot"><span></span><a href="https://github.com/promit7473/dji-m4td-safety-vest-detection" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                     </div>
@@ -349,8 +350,8 @@
                 <article class="card" data-category="nav control" data-reveal>
                     <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/dock3_port_ops.jpg" aria-label="DJI Dock 3 bay doors opening on a rooftop followed by a Matrice 4TD launch over a container port"><source src="assets/gifs/dock3_port_ops.mp4" type="video/mp4"></video></div>
                     <div class="card-body">
-                        <h3>DJI Dock 3 Automated Port Surveillance</h3>
-                        <p>Automated dock-to-dock maritime surveillance using DJI Dock 3 and Matrice 4TD aircraft managed through DJI FlightHub 2. Scheduled rooftop launch, recovery, and charging paired with visible, thermal, and onboard AI monitoring.</p>
+                        <h3>DJI Dock 3 Automated Port Monitoring</h3>
+                        <p>Automated maritime monitoring with a DJI Dock 3 and Matrice 4TD, managed through DJI FlightHub 2. Scheduled rooftop launch, recovery, and charging paired with visible, thermal, and onboard AI monitoring.</p>
                         <div class="tags"><span class="tag">DJI Dock 3</span><span class="tag">Matrice 4TD</span><span class="tag">FlightHub 2</span><span class="tag">Real flight</span></div>
                         <div class="card-foot"><span class="wip">Industry deployment</span><a href="https://github.com/promit7473/dji-m4td-safety-vest-detection" target="_blank" rel="noopener"><i class="fab fa-github"></i> AI Model</a></div>
                     </div>
@@ -360,7 +361,7 @@
                     <div class="card-media"><img src="assets/images/skylink_f405_revc.jpg" alt="SkyLink F405 Rev C, an 8-layer connected flight-controller PCB, 3D render" loading="lazy"></div>
                     <div class="card-body">
                         <h3>SkyLink F405: 8-Layer Connected Flight Controller</h3>
-                        <p>An 8-layer, 75 × 75 mm flight controller that runs ArduPilot, encodes 1080p30 video and stays online over 4G LTE, so AI experiments run from a laptop with no companion computer. Layout verified with zero DRC violations; not yet built.</p>
+                        <p>An 8-layer, 75 × 75 mm flight controller designed to run ArduPilot, encode 1080p30 video, and connect over 4G LTE without a separate companion computer. Layout passes DRC with zero violations; not yet built.</p>
                         <div class="tags"><span class="tag">KiCad</span><span class="tag">8-layer PCB</span><span class="tag">4G LTE</span><span class="tag">ArduPilot</span></div>
                         <div class="card-foot"><span class="wip">Fabrication-ready</span><a href="https://github.com/promit7473/skylink-f405" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                     </div>
@@ -370,7 +371,7 @@
                                 <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/stm32_flight_controller.jpg" aria-label="Quadcopter on the bare-metal STM32 flight controller lifting off a grass field"><source src="assets/gifs/stm32_flight_controller.mp4" type="video/mp4"></video></div>
                                 <div class="card-body">
                                     <h3>STM32 Quadcopter Flight Controller</h3>
-                                    <p>A bare-metal STM32F103 flight controller closing six control loops at 250 Hz with no RTOS. A complementary filter fuses IMU, magnetometer, barometer and GPS into a PID cascade. Built in 2023 and flown ever since.</p>
+                                    <p>A bare-metal STM32F103 flight controller closing six control loops at 250 Hz with no RTOS. A complementary filter estimates attitude from the IMU with tilt-compensated magnetometer heading, while barometer and GPS close the altitude and position loops. Built in 2023 and flown ever since.</p>
                                     <div class="tags"><span class="tag">STM32</span><span class="tag">Bare metal</span><span class="tag">Sensor fusion</span><span class="tag">PID</span><span class="tag">Embedded C</span></div>
                                     <div class="card-foot"><span></span><a href="https://github.com/promit7473/stm32_flight_controller" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                                 </div>
@@ -392,8 +393,8 @@
                 <article class="card" data-category="nav" data-reveal>
                     <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/thermal_detection.jpg" aria-label="Live thermal camera detection of a person, raw thermal and heat-map views side by side"><source src="assets/gifs/thermal_detection.mp4" type="video/mp4"></video></div>
                     <div class="card-body">
-                        <h3>Thermal Drone Detection</h3>
-                        <p>Thermal detection of people and vehicles for night-time maritime search and rescue. YOLO11s fine-tuned on HIT-UAV aerial thermal data reaches person mAP50 0.88 and car 0.96, running live at 7 to 17 fps on a laptop CPU.</p>
+                        <h3>Thermal Person and Vehicle Detection from UAVs</h3>
+                        <p>Detects people and vehicles in aerial thermal video, aimed at night-time search and rescue. YOLO11s fine-tuned on HIT-UAV aerial thermal data reaches person mAP50 0.88 and car 0.96, running live at 7 to 17 fps on a laptop CPU.</p>
                         <div class="tags"><span class="tag">YOLO11</span><span class="tag">Thermal IR</span><span class="tag">OpenCV</span></div>
                         <div class="card-foot"><span></span><a href="https://github.com/promit7473/thermal-drone-detection" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                     </div>
@@ -403,7 +404,7 @@
                                 <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/iiwa_kinematics.jpg" aria-label="Simulated robot arm tracking a target with its kinematics solver"><source src="assets/gifs/iiwa_kinematics.mp4" type="video/mp4"></video></div>
                                 <div class="card-body">
                                     <h3>Manipulator Kinematics and Dynamics from Scratch</h3>
-                                    <p>Kinematics and dynamics for a 6-DOF UR5e and 7-DOF KUKA iiwa from scratch in NumPy, matching official URDFs to 1.5e-7. Found a DH sign error that put the model 1.998 m off. No MoveIt, KDL or Pinocchio.</p>
+                                    <p>Kinematics and dynamics for a 6-DOF UR5e and 7-DOF KUKA iiwa from scratch in NumPy. Max SE(3) transform error against official URDFs is 1.5e-7, and two dynamics methods agree to 1.6e-11 Nm. Found a DH sign error that put the model 1.998 m off. No MoveIt, KDL or Pinocchio.</p>
                                     <div class="tags"><span class="tag">ROS 2</span><span class="tag">Kinematics</span><span class="tag">Numerical IK</span><span class="tag">Redundancy</span><span class="tag">Dynamics</span><span class="tag">PyBullet</span></div>
                                     <div class="card-foot"><span></span><a href="https://github.com/promit7473/manipulator_math2sim" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                                 </div>
@@ -421,7 +422,7 @@
                                 <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/iiwa_planning.jpg" aria-label="Robot arm following an RRT* planned path around obstacles"><source src="assets/gifs/iiwa_planning.mp4" type="video/mp4"></video></div>
                                 <div class="card-body">
                                     <h3>RRT* Motion Planning in 7-DOF Configuration Space</h3>
-                                    <p>RRT* from first principles for a 7-DOF KUKA iiwa carrying a mug past a non-convex obstacle, checking the payload as moving geometry. Within 0.16% of the optimum on a 2-D test; in 7-D, most gains come from shortcutting, which I report.</p>
+                                    <p>RRT* from first principles for a 7-DOF KUKA iiwa carrying a mug past a non-convex obstacle, checking the payload as moving geometry. Within 0.16% of the optimum on a 2-D test; in 7-D, most of the improvement comes from shortcutting rather than RRT* rewiring.</p>
                                     <div class="tags"><span class="tag">RRT*</span><span class="tag">Motion Planning</span><span class="tag">Redundancy</span><span class="tag">PyBullet</span><span class="tag">7-DOF</span></div>
                                     <div class="card-foot"><span></span><a href="https://github.com/promit7473/manipulator_motion_planning" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                                 </div>
@@ -430,7 +431,7 @@
                                     <div class="card-media"><video autoplay loop muted playsinline preload="metadata" poster="assets/images/intelis_drone_sim.jpg" aria-label="Hexacopter flying in simulation"><source src="assets/gifs/intelis_drone_sim.mp4" type="video/mp4"></video></div>
                                     <div class="card-body">
                                         <h3>Hexacopter Power and Endurance Model</h3>
-                                        <p>A browser calculator for Tarot 680 hexacopter endurance. Momentum theory with Glauert inflow splits power into induced, profile, parasite and avionics terms, anchored to a measured 3.25 A hover draw and live wind data.</p>
+                                        <p>A browser calculator for Tarot 680 hexacopter endurance. Momentum theory with Glauert inflow splits power into induced, profile, parasite and avionics terms, anchored to a measured 430 W hover point (3.25 A per motor) and live wind data.</p>
                                         <div class="tags"><span class="tag">Aerodynamics</span><span class="tag">Momentum theory</span><span class="tag">Energy budget</span><span class="tag">Live demo</span><span class="tag">JavaScript</span></div>
                                         <div class="card-foot"><span></span><a href="https://promit7473.github.io/intelis_drone_sim/" target="_blank" rel="noopener">Live demo →</a><a href="https://github.com/promit7473/intelis_drone_sim" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a></div>
                                     </div>
@@ -465,7 +466,7 @@
             <ul class="news">
                 <li><span class="date">2026</span><span class="item"><span class="org-text">Selected</span>, University of Tokyo GCI World, Matsuo-Iwasawa Lab data-science course (Sep to Dec 2026).</span></li>
                 <li><span class="date">2025</span><span class="item"><span class="org-text">8th place</span>, DU AI Challenge, University of Dhaka.</span></li>
-                <li><span class="date">2021</span><span class="item"><span class="org-text">4th place</span>, Bangladesh Olympiad on Astronomy &amp; Astrophysics.</span></li>
+                <li><span class="date">2021</span><span class="item"><span class="org-text">4th place (National Winner)</span>, Bangladesh Olympiad on Astronomy &amp; Astrophysics; national training camp.</span></li>
                 <li><span class="date">2021</span><span class="item"><span class="org-text">Rank 62</span>, HSC examination, Sylhet Board.</span></li>
             </ul>
         </section>

@@ -191,12 +191,12 @@
 
         <section class="op-card" id="demo">
             <h2 class="op-heading">Simulated Intrusion-Alert Flyover &amp; Benchmarks</h2>
-            <p class="op-lead">Live inference of the trained YOLO11s-seg model on a 600-frame simulated drone flyover over a held-out container yard zone never seen during training. Red contours alert on workers inside narrow between-stack alleys; green contours track workers on open aprons without false alarms.</p>
+            <p class="op-lead">Live inference of the trained YOLO11s-seg model on a 600-frame simulated drone flyover over a held-out container yard zone never seen during training. Red contours alert on workers inside narrow between-stack alleys; green contours track workers on open aprons.</p>
             <figure class="port-figure port-figure--wide">
-                <video controls autoplay loop muted playsinline preload="metadata" poster="./assets/demo-poster.jpg">
-                    <source src="./assets/port-intrusion-demo.mp4" type="video/mp4">
+                <video controls autoplay loop muted playsinline preload="metadata" poster="./assets/demo-poster.jpg?v=20261224">
+                    <source src="./assets/port-intrusion-demo.mp4?v=20261224" type="video/mp4">
                 </video>
-                <figcaption><strong>20 s simulated patrol flyover (held-out test zone).</strong> Every mask and box is raw YOLO11s-seg output on that frame; light tracking only steadies the label. Per-frame scores on this 600-frame flight: 96.3% recall / 98.2% precision for people between containers, and 98.2% recall / 98.3% precision in open areas.</figcaption>
+                <figcaption><strong>20 s simulated patrol flyover (held-out test zone).</strong> Every mask and box is raw YOLO11s-seg output on that frame; light tracking only steadies the label. Per-frame scores on this 600-frame flight (14 walkers): 89.6% recall / 93.5% precision for people between containers, and 83.3% recall / 96.8% precision in open areas.</figcaption>
             </figure>
 
             <div class="bench-wrap">
